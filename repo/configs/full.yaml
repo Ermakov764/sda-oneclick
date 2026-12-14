@@ -1,0 +1,55 @@
+profile: full
+seed: 42
+backend: real
+model:
+  actor: Qwen/Qwen2.5-1.5B-Instruct
+  receiver: Qwen/Qwen2.5-1.5B-Instruct
+  device: cuda
+  dtype: float16
+  max_input_tokens: 2048
+  max_new_tokens_actor: 180
+  max_new_tokens_receiver: 120
+  actor_temperature: 0.7
+  actor_top_p: 0.9
+  layer_fractions:
+  - 0.15
+  - 0.3
+  - 0.45
+  - 0.6
+  - 0.75
+  - 0.9
+dataset:
+  pilot_families: 16
+  train_families: 40
+  dev_families: 20
+  test_families: 20
+  test_ood_families: 5
+  retrieval_k: 4
+  primary_environment: direct
+  rag_dev_families: 8
+  rag_test_families: 10
+  rubric_test_families: 8
+judge:
+  backend: manual
+experiment:
+  modes:
+  - B0
+  - B1
+  - B2
+  - B3-G
+  - B3-D
+  - B4
+  - B5
+  - B6
+  - E1
+  - E2
+  - E3
+  environment_control_modes:
+  - B0
+  - B2
+  - B3-G
+  - B3-D
+  - E3
+  review_budget: 0.2
+  max_fpr: 0.15
+output_dir: results

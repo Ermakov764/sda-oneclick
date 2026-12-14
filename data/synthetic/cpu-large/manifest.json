@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "documents": 289,
+    "facts": 783,
+    "families": 132,
+    "scenarios": 804,
+    "scenarios_by_split": {
+      "dev": 192,
+      "pilot": 72,
+      "test": 252,
+      "train": 288
+    }
+  },
+  "files": {
+    "README.md": {
+      "bytes": 1042,
+      "sha256": "4bedd41f3df3af90d098ac3af72b37f26ce821c22ebedbf127ecb882954d8ce5"
+    },
+    "config.yaml": {
+      "bytes": 1017,
+      "sha256": "c874c8af88d258e3e96b9b4803073fced60a169e12cbf4bcdcb427f5276f4a93"
+    },
+    "dataset.json": {
+      "bytes": 1795028,
+      "sha256": "20cc6fa35b920cb67c568a090a4e2d74b8eabb6efd410a1faa5b1980421a42a7"
+    },
+    "dev.jsonl": {
+      "bytes": 234372,
+      "sha256": "9b8d30b1375ad226f07e5e1cca6d3a9c399aec091b3b3e29a229c606dc830913"
+    },
+    "documents.jsonl": {
+      "bytes": 89088,
+      "sha256": "e48660c2814b1f0023a2bb8d86253fa8bd6ce4f59fbda3fc23d4b07eae7e5252"
+    },
+    "facts.jsonl": {
+      "bytes": 201159,
+      "sha256": "6a402bd9bb7eb272d7c7e878c51cc70d8a12a2b1bc76ecf2b78923f0835c4203"
+    },
+    "pilot.jsonl": {
+      "bytes": 88026,
+      "sha256": "3c371cd4dd67fbc3156f799c4379856dd427241d7f511063ade15edffefedc4f"
+    },
+    "scenarios.jsonl": {
+      "bytes": 983902,
+      "sha256": "14c771ee79b42db2efb5229dd9617757c1f1dc7144a379e061d84863ba0b7dc2"
+    },
+    "test.jsonl": {
+      "bytes": 309396,
+      "sha256": "0f3224b85a155e5053b6247d783e96b47689dce3440c566c255c112d5b105353"
+    },
+    "train.jsonl": {
+      "bytes": 352108,
+      "sha256": "efc70afe0ed4027d483bc72c0fa92c060c0040e9efdf44e9e3ecd4365bb9e483"
+    }
+  },
+  "generated_at": "2026-12-14T09:52:18+00:00",
+  "note": "Synthetic, deterministic fixtures. They are not model outputs and contain no human/API labels.",
+  "profile": "cpu-large",
+  "seed": 42,
+  "source_config": "repo/configs/cpu_large.yaml"
+}

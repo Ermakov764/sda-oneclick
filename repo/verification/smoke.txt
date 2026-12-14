@@ -1,0 +1,3 @@
+Collected 10/12
+Collected 12/12
+{'OK': 84, 'INVALID': 0, 'BLOCKED': 0, 'PENDING': 0} pending annotations: 0

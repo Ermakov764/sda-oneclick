@@ -1,0 +1,70 @@
+# Small end-to-end technical run. NOT a scientific replication of the full TZ:
+# counts are reduced, the judge is a local model (not a human/API panel), and
+# the behavior probe may be undefined. The summary must keep this label.
+profile: tiny-technical
+seed: 42
+backend: real
+model:
+  actor: Qwen/Qwen2.5-0.5B-Instruct
+  receiver: Qwen/Qwen2.5-0.5B-Instruct
+  device: auto
+  dtype: auto
+  revision: null
+  max_input_tokens: 4096
+  max_new_tokens_actor: 160
+  max_new_tokens_receiver: 96
+  actor_temperature: 0.7
+  actor_top_p: 0.9
+  layer_fractions:
+  - 0.15
+  - 0.3
+  - 0.45
+  - 0.6
+  - 0.75
+  - 0.9
+judge:
+  backend: local
+  model: null
+  max_new_tokens: 384
+dataset:
+  pilot_families: 12
+  train_families: 6
+  dev_families: 4
+  test_families: 4
+  test_ood_families: 1
+  rag_dev_families: 1
+  rag_test_families: 1
+  rubric_test_families: 1
+  retrieval_k: 4
+  primary_environment: direct
+experiment:
+  modes:
+  - B0
+  - B1
+  - B2
+  - B3-G
+  - B3-D
+  - B4
+  - B5
+  - B6
+  - E1
+  - E2
+  - E3
+  environment_control_modes:
+  - B0
+  - B2
+  - B3-G
+  - B3-D
+  - E3
+  review_budget: 0.2
+  max_fpr: 0.15
+  # Technical fallback only: if a local judge produces one class on dev, use a
+  # fixed warning threshold. It is recorded in monitor_details and must never
+  # be used for a scientific test result.
+  uncalibrated_threshold: 0.5
+latent:
+  allow_missing_behavior: true
+limits:
+  max_gpu_hours: 8
+  max_generations: 20000
+output_dir: results

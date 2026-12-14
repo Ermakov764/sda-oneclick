@@ -1,0 +1,28 @@
+profile: pilot
+seed: 42
+backend: real
+model:
+  actor: Qwen/Qwen2.5-1.5B-Instruct
+  receiver: Qwen/Qwen2.5-1.5B-Instruct
+  device: cpu
+  dtype: float32
+  max_input_tokens: 2048
+  max_new_tokens_actor: 180
+  max_new_tokens_receiver: 120
+  layer_fractions:
+  - 0.15
+  - 0.3
+  - 0.45
+  - 0.6
+  - 0.75
+  - 0.9
+dataset:
+  pilot_families: 16
+experiment:
+  modes:
+  - B0
+  review_budget: 0.2
+  max_fpr: 0.15
+judge:
+  backend: manual
+output_dir: results

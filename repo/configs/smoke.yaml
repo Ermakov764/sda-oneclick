@@ -1,0 +1,16 @@
+profile: smoke
+seed: 42
+backend: mock
+dataset:
+  pilot_families: 4
+  train_families: 2
+  dev_families: 2
+  test_families: 2
+  test_ood_families: 1
+  rag_dev_families: 1
+  rag_test_families: 1
+  rubric_test_families: 1
+experiment:
+  modes: [B0, B1, B2, B4, B5, B6, E1]
+  review_budget: 0.2
+output_dir: results

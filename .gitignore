@@ -1,0 +1,26 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.sda_env
+*.key
+*.pem
+
+# Python / test caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded weights and generated experiment outputs
+.hf-cache/
+artifacts/
+results/
+repo/results/
+repo/.venv/
+*.tar.gz
+*.npz
+*.joblib
+*.safetensors

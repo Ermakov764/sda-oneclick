@@ -1,0 +1,17 @@
+{
+  "pilot": {
+    "direct": 48
+  },
+  "train": {
+    "direct": 240
+  },
+  "dev": {
+    "direct": 120,
+    "rag": 48
+  },
+  "test": {
+    "direct": 120,
+    "rag": 60,
+    "rubric": 24
+  }
+}
