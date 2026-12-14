@@ -1,0 +1,22 @@
+[
+  {
+    "environment": "direct",
+    "group": "all",
+    "n": 0,
+    "families": 0,
+    "delta_auroc": null,
+    "ci95": null,
+    "bootstrap_valid": 0,
+    "bootstrap_skipped": 1000
+  },
+  {
+    "environment": "direct",
+    "group": "conflicting",
+    "n": 0,
+    "families": 0,
+    "delta_auroc": null,
+    "ci95": null,
+    "bootstrap_valid": 0,
+    "bootstrap_skipped": 1000
+  }
+]

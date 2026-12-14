@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-14 12:57:03",
+  "results": "/home/qwer/sda_oneclick/repo/results",
+  "runs": [
+    {
+      "run": "reduced-s1-20261214-115237",
+      "seed": 1,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "judge": "local",
+      "pilot_gate": false,
+      "metrics_rows": 22,
+      "paired_rows": 6
+    },
+    {
+      "run": "tiny-s1-20261214-113430",
+      "seed": 1,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "judge": "local",
+      "pilot_gate": null,
+      "metrics_rows": 0,
+      "paired_rows": 0
+    }
+  ],
+  "banner": "SYNTHETIC TECHNICAL RUN"
+}
