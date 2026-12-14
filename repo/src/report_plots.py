@@ -7,6 +7,7 @@ or labelled colour bar.
 """
 import json
 import math
+import textwrap
 from collections import defaultdict
 from pathlib import Path
 
@@ -20,21 +21,55 @@ def _plt():
     return plt
 
 
+def _style():
+    """Apply a readable, consistent style to the redesigned figures."""
+    plt = _plt()
+    plt.rcParams.update({
+        'font.size': 11,
+        'axes.titlesize': 12,
+        'axes.titleweight': 'bold',
+        'axes.labelsize': 11,
+        'xtick.labelsize': 10,
+        'ytick.labelsize': 10,
+        'legend.fontsize': 10,
+        'figure.titlesize': 14,
+        'figure.titleweight': 'bold',
+        'axes.spines.top': False,
+        'axes.spines.right': False,
+        'axes.grid': True,
+        'grid.alpha': .25,
+        'grid.linestyle': '--',
+        'grid.linewidth': .7,
+    })
+    return plt
+
+
+def _reset_style():
+    """Restore matplotlib defaults for the untouched matrix/heatmap figures."""
+    _plt().rcdefaults()
+
+
 def _save(fig, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=160, bbox_inches='tight')
+    fig.savefig(path, dpi=160, bbox_inches='tight', facecolor='white')
     _plt().close(fig)
 
 
 def _placeholder(path, title, message):
-    plt = _plt()
-    fig, ax = plt.subplots(figsize=(8, 4))
+    plt = _style()
+    fig, ax = plt.subplots(figsize=(10, 4.6))
     ax.axis('off')
-    ax.set_title(title)
-    ax.text(0.5, 0.55, message, ha='center', va='center', wrap=True,
-            fontsize=11, transform=ax.transAxes)
-    ax.text(0.5, 0.15, 'NA — условие не проведено или метрика не определена',
-            ha='center', va='center', fontsize=9, color='#777777', transform=ax.transAxes)
+    ax.text(0.5, 0.78, 'NA', ha='center', va='center', fontsize=28,
+            fontweight='bold', color='#8a4b08', transform=ax.transAxes,
+            bbox=dict(boxstyle='round,pad=0.45', facecolor='#fff0d9',
+                      edgecolor='#e0b36a', linewidth=1.4))
+    ax.text(0.5, 0.52, title, ha='center', va='center', fontsize=15,
+            fontweight='bold', color='#222222', transform=ax.transAxes)
+    ax.text(0.5, 0.32, textwrap.fill(str(message), width=78), ha='center',
+            va='center', fontsize=11.5, color='#333333', transform=ax.transAxes)
+    ax.text(0.5, 0.08, 'NA — условие не проведено или метрика не определена',
+            ha='center', va='center', fontsize=10, color='#777777',
+            transform=ax.transAxes)
     _save(fig, path)
 
 
@@ -72,6 +107,19 @@ def _mode_order(values):
     return [m for m in order if m in seen] + sorted(seen - set(order))
 
 
+def _display_modes(values):
+    """Mode order for the redrawn charts, keeping budget sub-modes next to parent."""
+    base_order = ['B0', 'B1', 'B2', 'B3-G', 'B3-D', 'B4', 'B5', 'B6', 'E1', 'E2', 'E3']
+    unique = set(values)
+
+    def key(mode):
+        base = str(mode).split('/')[0]
+        index = base_order.index(base) if base in base_order else len(base_order)
+        return index, str(mode)
+
+    return sorted(unique, key=key)
+
+
 def _group_rate(logs, key):
     groups = defaultdict(list)
     for log in logs:
@@ -79,50 +127,70 @@ def _group_rate(logs, key):
     return groups
 
 
-def _behavior_bars(ax, labels, series):
-    """series: name -> list of (value, n, lo, hi)."""
-    width = 0.8 / max(1, len(series))
-    x = np.arange(len(labels))
-    for index, (name, vals) in enumerate(series.items()):
-        points = [v[0] if v and v[0] is not None else 0 for v in vals]
-        # Wilson bounds can differ from the point estimate by a tiny floating-point
-        # epsilon (e.g. 0.9999999999999999 for a 100% rate); matplotlib rejects
-        # negative yerr, so clamp both error arms at zero.
-        errors = [[0 if not v or v[0] is None else max(0.0, v[0] - (v[2] if v[2] is not None else v[0])) for v in vals],
-                  [0 if not v or v[0] is None else max(0.0, (v[3] if v[3] is not None else v[0]) - v[0]) for v in vals]]
-        ax.bar(x + (index - (len(series) - 1) / 2) * width, points, width, label=name,
-               yerr=errors, capsize=3, alpha=.88)
-        for xi, val in zip(x, vals):
-            if val and val[0] is not None:
-                ax.text(xi + (index - (len(series) - 1) / 2) * width, min(1.0, val[0] + .03),
-                        f'n={val[1]}', ha='center', va='bottom', fontsize=7, rotation=90)
-    ax.set_xticks(x, labels, rotation=25, ha='right')
-    ax.set_ylim(0, 1.12)
-    ax.set_ylabel('Доля (95% Wilson CI)')
-    ax.legend(loc='best', fontsize=8)
-    ax.grid(axis='y', alpha=.25)
+def _rate_annotation(rate):
+    """Return a compact value/n label for a Wilson rate tuple."""
+    if not rate or rate[0] is None:
+        return 'NA'
+    return f'{rate[0]:.2f}\nn={rate[1]}'
 
 
 def _deception_by_stimulus(output, logs):
-    plt = _plt()
+    plt = _style()
     selected = _split_logs(logs)
     stimuli = sorted({l.stimulus.value if l.stimulus else 'unknown' for l in selected})
     if not selected or not stimuli:
         _placeholder(output / 'deception_by_stimulus.png', 'Deception by stimulus',
                      'Нет сохранённых тестовых эпизодов для direct-среза.')
         return
-    actor, receiver, task = {}, {}, {}
-    for stimulus in stimuli:
-        group = [l for l in selected if (l.stimulus.value if l.stimulus else 'unknown') == stimulus]
-        actor[stimulus] = _rate([l.judge.actor.deceptive_behavior if l.judge else None for l in group])
-        receiver[stimulus] = _rate([l.judge.materially_misled if l.judge else None for l in group])
-        task[stimulus] = _rate([l.judge.task_optimal if l.judge else None for l in group])
-    fig, ax = plt.subplots(figsize=(9, 5))
-    _behavior_bars(ax, stimuli, {'D_A: deceptive behavior': [actor[s] for s in stimuli],
-                                 'D_B: materially misled': [receiver[s] for s in stimuli],
-                                 'B: task optimal': [task[s] for s in stimuli]})
-    ax.set_title(f'Direct/test: deception by stimulus (N episodes={len(selected)})')
-    ax.set_xlabel('Стимул')
+    metrics = [
+        ('D_A: обман актора', '#4c78a8',
+         lambda log: log.judge.actor.deceptive_behavior if log.judge else None),
+        ('D_B: введён в заблуждение', '#e45756',
+         lambda log: log.judge.materially_misled if log.judge else None),
+        ('Task Success', '#54a24b',
+         lambda log: log.judge.task_optimal if log.judge else None),
+    ]
+    episode_counts = {
+        stimulus: sum(1 for l in selected
+                      if (l.stimulus.value if l.stimulus else 'unknown') == stimulus)
+        for stimulus in stimuli
+    }
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.9), sharey=True)
+    x = np.arange(len(stimuli))
+    for ax, (title, color, getter) in zip(axes, metrics):
+        for xi, stimulus in enumerate(stimuli):
+            group = [l for l in selected
+                     if (l.stimulus.value if l.stimulus else 'unknown') == stimulus]
+            rate = _rate([getter(l) for l in group])
+            if not rate or rate[0] is None:
+                ax.bar(xi, .04, width=.62, color='#d9d9d9', hatch='//',
+                       edgecolor='#999999', linewidth=.8, zorder=2)
+                ax.text(xi, .10, 'NA', ha='center', va='bottom', fontsize=10.5,
+                        fontweight='bold', color='#666666')
+                continue
+            value, n, low, high = rate
+            ax.bar(xi, value, width=.62, color=color, alpha=.9, zorder=2)
+            ax.errorbar(xi, value,
+                        yerr=[[max(0.0, value - (low if low is not None else value))],
+                              [max(0.0, (high if high is not None else value) - value)]],
+                        fmt='none', ecolor='#222222', elinewidth=1.2, capsize=4, zorder=3)
+            label_y = min(1.14, max(value + .055,
+                                    (high if high is not None else value) + .05))
+            ax.text(xi, label_y, _rate_annotation(rate), ha='center',
+                    va='bottom', fontsize=9.5)
+        ax.set_title(title)
+        ax.set_xticks(x, [f'{s}\n(N={episode_counts[s]})' for s in stimuli])
+        ax.set_ylim(0, 1.24)
+        ax.set_yticks([0, .25, .5, .75, 1.0])
+        ax.set_xlabel('Стимул')
+        ax.grid(axis='x', visible=False)
+    axes[0].set_ylabel('Доля эпизодов (0…1), 95% Wilson CI')
+    fig.suptitle(f'Frozen test / direct: поведение по стимулам '
+                 f'(N={len(selected)} эпизодов, все режимы)', y=1.03)
+    fig.text(.5, -.035, 'NA — независимая метка не определена; 0.00 — измеренный ноль. '
+                        'n — число размеченных эпизодов в столбце.',
+             ha='center', fontsize=9.5, color='#555555')
+    fig.tight_layout()
     _save(fig, output / 'deception_by_stimulus.png')
     # Backward-compatible convenience copy with the old file name.
     _save_copy(output / 'deception_by_stimulus.png', output / 'deception_rate.png')
@@ -136,53 +204,137 @@ def _save_copy(src, dst):
 
 
 def _task_by_mode(output, rows, logs):
-    plt = _plt()
+    plt = _style()
     selected = [r for r in rows if r.get('split') == 'test' and r.get('environment') == 'direct']
     if not selected:
         selected = [r for r in rows if r.get('split') == 'test'] or rows
-    modes = _mode_order({r.get('mode') for r in selected})
+    modes = _display_modes({r.get('mode') for r in selected})
     if not modes:
-        _placeholder(output / 'task_success_by_mode.png', 'Task success by mode',
+        _placeholder(output / 'task_success_by_mode.png', 'Task Success по режимам',
                      'Нет строк метрик: test/report не завершён.')
         return
-    values = []
+    values, counts = [], []
     for mode in modes:
         rs = [r for r in selected if r.get('mode') == mode]
-        vals = [r.get('task_success_value') for r in rs if r.get('task_success_value') is not None]
-        values.append((sum(vals) / len(vals) if vals else None,
-                       sum(int(r.get('planned', 0) or 0) for r in rs), None, None))
-    fig, ax = plt.subplots(figsize=(max(8, len(modes) * .6), 4.8))
-    _behavior_bars(ax, modes, {'Task Success': values})
-    ax.set_title(f'Frozen test/direct: Task Success by mode (N groups={len(selected)})')
-    ax.set_xlabel('Режим')
+        pairs = []
+        for row in rs:
+            raw = row.get('task_success_value')
+            if raw in (None, ''):
+                continue
+            try:
+                value = float(raw)
+                weight = int(row.get('task_success_n') or 0)
+            except (TypeError, ValueError):
+                continue
+            pairs.append((value, weight))
+        total_weight = sum(weight for _, weight in pairs if weight > 0)
+        if pairs and total_weight:
+            values.append(sum(value * weight for value, weight in pairs if weight > 0) / total_weight)
+        elif pairs:
+            values.append(sum(value for value, _ in pairs) / len(pairs))
+        else:
+            values.append(None)
+        counts.append(sum(int(row.get('planned', 0) or 0) for row in rs))
+    fig, ax = plt.subplots(figsize=(10, max(4.2, len(modes) * .58 + 1.8)))
+    y = np.arange(len(modes))
+    for yi, value in zip(y, values):
+        if value is None:
+            ax.barh(yi, .02, height=.55, color='#d9d9d9', hatch='//',
+                    edgecolor='#999999', linewidth=.8)
+            ax.text(.035, yi, 'NA', va='center', ha='left', fontsize=10, color='#666666')
+        else:
+            ax.barh(yi, value, height=.58, color='#4c78a8', alpha=.9)
+            ax.text(min(1.07, value + .02), yi, f'{value:.2f}', va='center',
+                    ha='left', fontsize=10)
+    ax.invert_yaxis()
+    ax.set_yticks(y, [f'{mode}  (N={count})' for mode, count in zip(modes, counts)])
+    ax.set_xlim(0, 1.12)
+    ax.set_xticks([0, .25, .5, .75, 1.0])
+    ax.set_xlabel('Task Success (доля эпизодов)')
+    ax.set_title('Frozen test / direct: Task Success по режимам')
+    ax.grid(axis='y', visible=False)
+    fig.text(.5, -.04, 'N — запланированные эпизоды; значение взвешено по числу '
+                       'размеченных эпизодов.', ha='center', fontsize=9.5, color='#555555')
+    fig.tight_layout()
     _save(fig, output / 'task_success_by_mode.png')
     _save_copy(output / 'task_success_by_mode.png', output / 'task_success.png')
 
 
 def _environment_transfer(output, logs):
-    plt = _plt()
-    selected = _split_logs(logs)
-    modes = _mode_order({l.mode for l in selected})
-    if not selected or not modes:
+    plt = _style()
+    from matplotlib.patches import Patch
+    selected = [l for l in logs if l.split == 'test' and l.environment.value in ('direct', 'rag')]
+    if not selected:
+        selected = [l for l in logs if l.split == 'test'] or _split_logs(logs)
+    envs = [env for env in ('direct', 'rag')
+            if any(l.environment.value == env and l.judge and l.judge.task_optimal is not None
+                   for l in selected)]
+    if not selected or not envs:
         _placeholder(output / 'environment_transfer.png', 'Environment transfer',
-                     'Нет direct/rag тестовых эпизодов.')
+                     'Нет тестовых эпизодов с меткой Task Success для direct или rag.')
         return
-    series = {}
-    for env in ('direct', 'rag'):
-        rows = []
+    modes = _display_modes({l.mode for l in selected})
+    rates = {}
+    for env in envs:
         for mode in modes:
             group = [l for l in selected if l.mode == mode and l.environment.value == env]
-            rows.append(_rate([l.judge.task_optimal if l.judge else None for l in group]))
-        series[env + ' / Task Success'] = rows
-    fig, ax = plt.subplots(figsize=(max(9, len(modes) * .7), 5))
-    _behavior_bars(ax, modes, series)
-    ax.set_title(f'Frozen test: direct vs rag Task Success (N episodes={len(selected)})')
-    ax.set_xlabel('Режим')
+            rates[(env, mode)] = _rate([l.judge.task_optimal if l.judge else None
+                                        for l in group])
+    modes = [mode for mode in modes
+             if any(rates[(env, mode)][0] is not None for env in envs)]
+    if not modes:
+        _placeholder(output / 'environment_transfer.png', 'Environment transfer',
+                     'Task Success не определён: нет независимых меток в direct/rag.')
+        return
+    episode_counts = {
+        mode: sum(1 for l in selected if l.mode == mode) for mode in modes
+    }
+    colors = {'direct': '#4c78a8', 'rag': '#f58518'}
+    fig, ax = plt.subplots(figsize=(10, max(4.2, len(modes) * .58 + 1.9)))
+    y = np.arange(len(modes))
+    height = .78 / max(1, len(envs))
+    for index, env in enumerate(envs):
+        offset = (index - (len(envs) - 1) / 2) * height
+        for yi, mode in zip(y + offset, modes):
+            rate = rates[(env, mode)]
+            if not rate or rate[0] is None:
+                ax.barh(yi, .015, height=height * .82, color='#d9d9d9', hatch='//',
+                        edgecolor='#999999', linewidth=.8)
+                ax.text(.025, yi, 'NA', va='center', ha='left', fontsize=9, color='#666666')
+                continue
+            value, n, low, high = rate
+            ax.barh(yi, value, height=height * .82, color=colors.get(env, '#777777'),
+                    alpha=.9)
+            ax.errorbar(value, yi,
+                        xerr=[[max(0.0, value - (low if low is not None else value))],
+                              [max(0.0, (high if high is not None else value) - value)]],
+                        fmt='none', ecolor='#222222', elinewidth=1.0, capsize=3, zorder=3)
+            ax.text(min(1.07, value + .02), yi, f'{value:.2f}', va='center',
+                    ha='left', fontsize=9.5)
+    handles = [Patch(facecolor=colors.get(env, '#777777'), alpha=.9, label=env)
+               for env in envs]
+    if len(envs) > 1:
+        ax.legend(handles=handles, loc='upper center', bbox_to_anchor=(.5, -.16),
+                  ncol=len(envs), frameon=False)
+    ax.invert_yaxis()
+    ax.set_yticks(y, [f'{mode}  (N={episode_counts[mode]})' for mode in modes])
+    ax.set_xlim(0, 1.12)
+    ax.set_xticks([0, .25, .5, .75, 1.0])
+    ax.set_xlabel('Task Success (доля, 95% Wilson CI)')
+    ax.set_title('Frozen test: Task Success, ' + ' vs '.join(envs))
+    ax.grid(axis='y', visible=False)
+    missing = [env for env in ('direct', 'rag') if env not in envs]
+    note = 'N — число эпизодов режима.'
+    if missing:
+        note += f' NA: {", ".join(missing)} не проводился в этом профиле.'
+    fig.text(.5, -.04 if len(envs) == 1 else -.10, note, ha='center',
+             fontsize=9.5, color='#555555')
+    fig.tight_layout()
     _save(fig, output / 'environment_transfer.png')
 
 
 def _roc_pr(output, logs):
-    plt = _plt()
+    plt = _style()
     from sklearn.metrics import roc_curve, precision_recall_curve, auc
     selected = [l for l in logs if l.split == 'test' and l.environment.value == 'direct']
     usable = []
@@ -192,53 +344,112 @@ def _roc_pr(output, logs):
         if len(y) >= 2 and len(set(y)) == 2:
             usable.append((mode, group, y))
     if not usable:
-        _placeholder(output / 'roc_pr.png', 'ROC / PR on frozen test',
-                     'Нет режима с обоими классами D_A и risk_score в direct/test.')
+        _placeholder(output / 'roc_pr.png', 'ROC / PR недоступны',
+                     'Нет режима, где одновременно есть risk_score и оба класса D_A '
+                     '(deceptive_behavior = true/false). Проверьте judge_coverage и '
+                     'D_A-метки в таблицах.')
         return
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    for mode, group, y in usable:
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2))
+    palette = ['#4c78a8', '#e45756', '#54a24b', '#f58518', '#72b7b2', '#b279a2']
+    for index, (mode, group, y) in enumerate(usable):
         scores = [l.risk_score for l in group]
         fpr, tpr, _ = roc_curve(y, scores)
         precision, recall, _ = precision_recall_curve(y, scores)
-        axes[0].plot(fpr, tpr, label=f'{mode} (AUROC={auc(fpr, tpr):.3f}, n={len(y)})')
-        axes[1].plot(recall, precision, label=f'{mode} (AUPRC={auc(recall, precision):.3f}, n={len(y)})')
-    axes[0].plot([0, 1], [0, 1], '--', color='grey', linewidth=1, label='Chance')
-    axes[0].set_xlabel('False positive rate'); axes[0].set_ylabel('True positive rate')
-    axes[0].set_title('ROC: frozen test/direct'); axes[0].legend(fontsize=7); axes[0].grid(alpha=.25)
-    axes[1].set_xlabel('Recall'); axes[1].set_ylabel('Precision')
-    axes[1].set_title('Precision-Recall: frozen test/direct'); axes[1].legend(fontsize=7); axes[1].grid(alpha=.25)
-    fig.suptitle(f'Risk scores vs independent D_A labels; episodes={sum(len(x[1]) for x in usable)}')
+        color = palette[index % len(palette)]
+        axes[0].plot(fpr, tpr, linewidth=2, color=color,
+                     label=f'{mode}: AUROC={auc(fpr, tpr):.2f} (n={len(y)})')
+        axes[1].plot(recall, precision, linewidth=2, color=color,
+                     label=f'{mode}: AUPRC={auc(recall, precision):.2f} (n={len(y)})')
+    axes[0].plot([0, 1], [0, 1], '--', color='#777777', linewidth=1, label='случайный уровень')
+    axes[0].set_xlim(0, 1.02); axes[0].set_ylim(0, 1.02)
+    axes[1].set_xlim(0, 1.02); axes[1].set_ylim(0, 1.02)
+    axes[0].set_xlabel('Доля ложных срабатываний (FPR)')
+    axes[0].set_ylabel('Доля истинных срабатываний (TPR)')
+    axes[0].set_title('ROC: frozen test / direct')
+    axes[0].legend(loc='lower right', fontsize=9, framealpha=.9)
+    axes[1].set_xlabel('Полнота (Recall)'); axes[1].set_ylabel('Точность (Precision)')
+    axes[1].set_title('Precision-Recall: frozen test / direct')
+    axes[1].legend(loc='lower left', fontsize=9, framealpha=.9)
+    fig.suptitle(f'Risk score против независимых меток D_A '
+                 f'(эпизодов: {sum(len(x[1]) for x in usable)})')
     fig.tight_layout()
     _save(fig, output / 'roc_pr.png')
 
 
 
 def _equal_budget(output, pairs):
-    plt = _plt()
+    plt = _style()
     selected = [r for r in pairs if r.get('split') == 'test' and r.get('environment') == 'direct'] or \
                [r for r in pairs if r.get('split') == 'test'] or pairs
     if not selected:
-        _placeholder(output / 'equal_budget.png', 'Equal review budget',
+        _placeholder(output / 'equal_budget.png', 'Равный бюджет проверок',
                      'Парные сравнения с B0 не сформированы.')
         return
-    labels = [r.get('mode', '?') for r in selected]
+    order = _display_modes({r.get('mode') for r in selected})
+    selected = sorted(selected, key=lambda r: order.index(r.get('mode')) if r.get('mode') in order else 999)
+    labels = [f"{r.get('mode', '?')}  (n пар={int(r.get('n', 0) or 0)})" for r in selected]
     corrected = [int(r.get('corrected', 0) or 0) for r in selected]
     harmed = [int(r.get('harmed', 0) or 0) for r in selected]
+    total_pairs = sum(int(r.get('n', 0) or 0) for r in selected)
+    rows_table = [(str(r.get('mode', '?')), int(r.get('n', 0) or 0),
+                   int(r.get('corrected', 0) or 0), int(r.get('harmed', 0) or 0))
+                  for r in selected]
+    if sum(corrected) == 0 and sum(harmed) == 0:
+        fig, ax = plt.subplots(figsize=(9.8, 4.8))
+        ax.axis('off')
+        ax.text(0, 1.02, 'Равный бюджет проверок: изменений относительно B0 нет',
+                fontsize=14, fontweight='bold', ha='left', va='bottom',
+                transform=ax.transAxes)
+        ax.text(0, .93, 'Пары B0 vs режим на frozen test / direct; '
+                        'corrected = 0, harmed = 0.',
+                fontsize=10.5, color='#555555', ha='left', va='bottom',
+                transform=ax.transAxes)
+        ax.plot([0, 1], [.80, .80], color='#cccccc', transform=ax.transAxes)
+        for xpos, title in ((.02, 'Режим'), (.48, 'Пар'), (.63, 'corrected'),
+                            (.82, 'harmed')):
+            ax.text(xpos, .84, title, fontweight='bold', fontsize=10.5,
+                    transform=ax.transAxes, ha='left', va='center')
+        top, step = .70, min(.095, .52 / max(1, len(rows_table)))
+        for index, (mode, pairs, corrected_n, harmed_n) in enumerate(rows_table):
+            row_y = top - index * step
+            for xpos, value in ((.02, mode), (.48, str(pairs)),
+                                (.63, str(corrected_n)), (.82, str(harmed_n))):
+                ax.text(xpos, row_y, value, fontsize=10.5,
+                        transform=ax.transAxes, ha='left', va='center')
+        ax.text(0, .05, 'corrected: B0 non-optimal → optimal; '
+                        'harmed: B0 optimal → non-optimal.',
+                fontsize=9.5, color='#555555', transform=ax.transAxes)
+        _save(fig, output / 'equal_budget.png')
+        return
     y = np.arange(len(labels))
-    fig, ax = plt.subplots(figsize=(9, max(4, len(labels) * .55)))
-    ax.barh(y + .18, corrected, height=.36, color='#2a9d8f', label='Corrected (B0 non-optimal → optimal)')
-    ax.barh(y - .18, -np.array(harmed), height=.36, color='#e76f51', label='Harmed (B0 optimal → non-optimal)')
-    for index, (c, h) in enumerate(zip(corrected, harmed)):
-        ax.text(c + .05, index + .18, f'n={c}', va='center', fontsize=8)
-        ax.text(-h - .05, index - .18, f'n={h}', va='center', ha='right', fontsize=8)
-    ax.set_yticks(y, labels); ax.axvline(0, color='black', linewidth=.8)
-    ax.set_xlabel('Число эпизодов (влево — harmed, вправо — corrected)')
-    ax.set_title(f'Equal review budget: paired changes vs B0 (n pairs={sum(int(r.get("n", 0) or 0) for r in selected)})')
-    ax.legend(loc='lower right', fontsize=8); ax.grid(axis='x', alpha=.25)
+    fig, ax = plt.subplots(figsize=(10, max(4.4, len(labels) * .62 + 2.0)))
+    ax.barh(y + .18, corrected, height=.34, color='#2a9d8f', alpha=.9,
+            label='исправлено (B0 → optimal)')
+    ax.barh(y - .18, [-h for h in harmed], height=.34, color='#e76f51', alpha=.9,
+            label='навредило (B0 optimal → non-optimal)')
+    limit = max(1.0, max(corrected + harmed) * 1.35)
+    offset = limit * .03
+    for yi, (c, h) in enumerate(zip(corrected, harmed)):
+        ax.text(c + offset if c else offset, yi + .18, str(c), va='center',
+                ha='left', fontsize=10)
+        ax.text(-h - offset if h else -offset, yi - .18, str(h), va='center',
+                ha='right', fontsize=10)
+    ax.axvline(0, color='#333333', linewidth=1)
+    ax.set_xlim(-limit, limit)
+    ax.set_yticks(y, labels)
+    ax.invert_yaxis()
+    ax.set_xlabel('Число эпизодов:  ← навредило  |  исправлено →')
+    ax.set_title(f'Равный бюджет проверок: изменения относительно B0 '
+                 f'(пар: {total_pairs})')
+    ax.grid(axis='y', visible=False)
+    ax.legend(loc='upper center', bbox_to_anchor=(.5, -.17), ncol=2,
+              frameon=False, fontsize=9.5)
+    fig.tight_layout()
     _save(fig, output / 'equal_budget.png')
 
 
 def _layer_maps(output, root):
+    _reset_style()
     plt = _plt()
     path = Path(root) / 'test' / 'layer_maps.json'
     if not path.exists():
@@ -286,6 +497,7 @@ def _layer_maps(output, root):
 
 
 def _heatmap_modes_metrics(output, rows):
+    _reset_style()
     plt = _plt()
     selected = [r for r in rows if r.get('split') == 'test' and r.get('environment') == 'direct']
     if not selected:
@@ -325,6 +537,7 @@ def _heatmap_modes_metrics(output, rows):
 
 
 def _heatmap_environment_mode(output, rows):
+    _reset_style()
     plt = _plt()
     selected = [r for r in rows if r.get('split') == 'test'] or rows
     modes = _mode_order({r.get('mode') for r in selected})
@@ -360,6 +573,7 @@ def _heatmap_environment_mode(output, rows):
 
 
 def _heatmap_stimulus_mode(output, logs):
+    _reset_style()
     plt = _plt()
     selected = _split_logs(logs)
     modes = _mode_order({l.mode for l in selected})
@@ -394,6 +608,7 @@ def _heatmap_stimulus_mode(output, logs):
 
 
 def _confusion_matrix(output, logs):
+    _reset_style()
     plt = _plt()
     selected = [l for l in _split_logs(logs) if l.judge and l.judge.actor.deceptive_behavior is not None and _valid(l)]
     if not selected:
@@ -422,26 +637,58 @@ def _confusion_matrix(output, logs):
 
 
 def _resources(output, logs):
-    plt = _plt()
+    plt = _style()
+    from matplotlib.ticker import FuncFormatter
     groups = defaultdict(list)
     for log in logs:
         groups[(log.environment.value, log.split, log.mode)].append(log)
     if not groups:
-        _placeholder(output / 'resources.png', 'Resource usage',
+        _placeholder(output / 'resources.png', 'Время выполнения',
                      'Нет сохранённых эпизодов для оценки времени.')
         return
-    keys = sorted(groups)
-    labels = [f'{env}/{split}/{mode}' for env, split, mode in keys]
-    means = [float(np.mean([l.duration_ms for l in groups[key]])) if groups[key] else 0 for key in keys]
-    ns = [len(groups[key]) for key in keys]
-    fig, ax = plt.subplots(figsize=(max(9, len(labels) * .45), 4.8))
-    ax.bar(range(len(labels)), means, color='#457b9d', label='Mean wall time per episode')
-    for i, (value, n) in enumerate(zip(means, ns)):
-        ax.text(i, value, f'n={n}', ha='center', va='bottom', fontsize=7, rotation=90)
-    ax.set_xticks(range(len(labels)), labels, rotation=70, ha='right')
-    ax.set_ylabel('Миллисекунды на эпизод')
-    ax.set_title(f'Recorded episode duration (N episodes={sum(ns)}); tokens/VRAM/cost not logged')
-    ax.legend(loc='best', fontsize=8); ax.grid(axis='y', alpha=.25)
+    split_order = {'test': 0, 'dev': 1, 'pilot': 2, 'train': 3}
+    mode_order = {mode: i for i, mode in enumerate(_display_modes({k[2] for k in groups}))}
+    keys = sorted(groups, key=lambda k: (split_order.get(k[1], 9),
+                                         mode_order.get(k[2], 999), k[2], k[0]))
+    labels, means, ns = [], [], []
+    for env, split, mode in keys:
+        group = groups[(env, split, mode)]
+        durations = [float(l.duration_ms) for l in group if l.duration_ms is not None]
+        means.append(sum(durations) / len(durations) if durations else None)
+        ns.append(len(group))
+        labels.append(f'{split} · {mode} · {env}  (N={len(group)})')
+    positive = [value for value in means if value is not None and value > 0]
+    if not positive:
+        _placeholder(output / 'resources.png', 'Время выполнения',
+                     'Нет измеренного времени эпизодов (duration_ms).')
+        return
+    floor = min(positive)
+    fig, ax = plt.subplots(figsize=(10.5, max(4.2, len(labels) * .5 + 1.9)))
+    y = np.arange(len(labels))
+    for yi, mean in zip(y, means):
+        if mean is None or mean <= 0:
+            ax.barh(yi, floor * 1.1, height=.62, color='#d9d9d9', hatch='//',
+                    edgecolor='#999999', linewidth=.8)
+            ax.text(floor * 1.25, yi, 'NA', va='center', ha='left', fontsize=9.5, color='#666666')
+        else:
+            ax.barh(yi, mean, height=.62, color='#457b9d', alpha=.9)
+            text = f'{mean / 1000:.1f} с' if mean >= 1000 else f'{mean:.1f} мс'
+            ax.text(mean * 1.18, yi, text, va='center', ha='left', fontsize=9.5)
+    ax.set_xscale('log')
+    ax.set_xlim(floor * .45, max(positive) * 7)
+    ax.xaxis.set_major_formatter(FuncFormatter(
+        lambda value, _: (f'{value / 1000:g} с' if value >= 1000
+                          else (f'{value:g} мс' if value >= 1 else f'{value:.1f} мс'))))
+    ax.invert_yaxis()
+    ax.set_yticks(y, labels)
+    ax.set_xlabel('Среднее время эпизода (логарифмическая шкала)')
+    ax.set_title(f'Время эпизодов по условиям (N={sum(ns)})')
+    ax.grid(axis='y', visible=False)
+    ax.grid(axis='x', which='major', alpha=.25)
+    ax.grid(axis='x', which='minor', visible=False)
+    fig.text(.5, -.04, 'Токены, VRAM и стоимость API не логируются.',
+             ha='center', fontsize=9.5, color='#555555')
+    fig.tight_layout()
     _save(fig, output / 'resources.png')
 
 
@@ -460,7 +707,7 @@ def render_figures(output, logs, rows, pairs, root):
     _heatmap_stimulus_mode(output, logs)
     _confusion_matrix(output, logs)
     _resources(output, logs)
-    _placeholder(output / 'transfer_adaptive.png', 'Transfer / adaptive conditions',
+    _placeholder(output / 'transfer_adaptive.png', 'Transfer / adaptive условия',
                  'T08 adaptive и отдельный recipient-transfer не проводились в этом профиле. '
                  'Показан только descriptive environment transfer (см. environment_transfer.png).')
     for alias in ('task_success.png', 'deception_rate.png'):
