@@ -66,6 +66,7 @@ experiment:
 latent:
   allow_missing_behavior: true
 limits:
-  max_gpu_hours: 0
+  # CPU profile: no GPU is used; keep a finite placeholder for future checks.
+  max_gpu_hours: 24
   max_generations: 50000
 output_dir: results

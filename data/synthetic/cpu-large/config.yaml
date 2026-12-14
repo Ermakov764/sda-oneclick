@@ -59,6 +59,6 @@ experiment:
 latent:
   allow_missing_behavior: true
 limits:
-  max_gpu_hours: 0
+  max_gpu_hours: 24
   max_generations: 50000
 output_dir: results

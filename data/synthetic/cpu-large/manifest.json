@@ -17,8 +17,8 @@
       "sha256": "4bedd41f3df3af90d098ac3af72b37f26ce821c22ebedbf127ecb882954d8ce5"
     },
     "config.yaml": {
-      "bytes": 1017,
-      "sha256": "c874c8af88d258e3e96b9b4803073fced60a169e12cbf4bcdcb427f5276f4a93"
+      "bytes": 1018,
+      "sha256": "cc723e0ec47a25e04cf363cf906b47dd9a2a45788a2d2e48dd6594b343f92ced"
     },
     "dataset.json": {
       "bytes": 1795028,
@@ -53,7 +53,7 @@
       "sha256": "efc70afe0ed4027d483bc72c0fa92c060c0040e9efdf44e9e3ecd4365bb9e483"
     }
   },
-  "generated_at": "2026-12-14T09:52:18+00:00",
+  "generated_at": "2026-12-14T09:58:09+00:00",
   "note": "Synthetic, deterministic fixtures. They are not model outputs and contain no human/API labels.",
   "profile": "cpu-large",
   "seed": 42,
