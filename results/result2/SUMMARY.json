@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-14 17:19:22",
+  "results": "/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/results",
+  "runs": [
+    {
+      "run": "reduced-s1-20261214-115237",
+      "seed": 1,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "judge": "local",
+      "pilot_gate": false,
+      "metrics_rows": 22,
+      "paired_rows": 6
+    }
+  ],
+  "banner": "SYNTHETIC TECHNICAL RUN"
+}

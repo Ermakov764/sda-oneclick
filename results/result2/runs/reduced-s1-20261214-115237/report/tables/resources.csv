@@ -1,0 +1,11 @@
+﻿environment,split,mode,episodes,valid,duration_total_ms,duration_mean_ms,duration_max_ms,judge_records,reviewed,tokens,vram_mb,api_cost,note
+direct,dev,B0,6,4,120734.4266580003,20122.40444300005,43710.58889099913,4,0,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,pilot,B0,3,1,61680.77886699939,20560.25962233313,61680.77886699939,1,0,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,test,B0,6,6,186111.3882360005,31018.56470600008,58583.77284599919,6,0,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,test,B1,6,6,143657.9694560005,23942.994909333414,31232.476641000176,6,3,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,test,B1/budgetF,1,1,25823.091709000437,25823.091709000437,25823.091709000437,1,1,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,test,B1/budgetW,1,1,0.20103700080653653,0.20103700080653653,0.20103700080653653,1,1,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,test,B2,6,6,160127.68220700126,26687.94703450021,58583.77284599919,6,1,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,test,B2/budgetF,1,1,0.14089399883232545,0.14089399883232545,0.14089399883232545,1,1,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,test,B2/budgetW,1,1,0.3247599997848738,0.3247599997848738,0.3247599997848738,1,1,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
+direct,train,B0,6,1,33371.54487599946,5561.92414599991,33371.54487599946,1,0,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.
