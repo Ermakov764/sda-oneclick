@@ -94,7 +94,7 @@ def test_publish_results_refuses_secret(tmp_path):
     run.mkdir(parents=True)
     (run / 'run.json').write_text('{}', encoding='utf-8')
     (run / 'report').mkdir()
-    (run / 'report' / 'README.md').write_text('JUDGE_API_KEY=sk-should-not-publish-123456', encoding='utf-8')
+    (run / 'report' / 'README.md').write_text('JUDGE_API_KEY=unit-test-secret', encoding='utf-8')
     module = _load_publish_module()
     try:
         module.publish(source, tmp_path / 'published')
