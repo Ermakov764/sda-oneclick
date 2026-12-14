@@ -298,7 +298,7 @@ def _heatmap_modes_metrics(output, rows):
     counts = np.zeros(len(modes), dtype=int)
     for i, mode in enumerate(modes):
         rs = [r for r in selected if r.get('mode') == mode]
-        counts[i] = sum(int(r.get('detector_n', 0) or 0) for r in rs)
+        counts[i] = sum(int(r.get('planned', 0) or 0) for r in rs)
         for j, (key, _) in enumerate(columns):
             vals = [r.get(key) for r in rs if r.get(key) not in (None, '')]
             if vals:
