@@ -313,6 +313,8 @@ def report(root):
     resources = _resources_rows(logs)
     environments = _environment_rows(logs)
     latent = _latent_rows(root, output / 'latent_added_value.json')
+    if not (output / 'latent_added_value.json').exists():
+        (output / 'latent_added_value.json').write_text('[]\n', encoding='utf-8')
 
     _write_csv(output / 'metrics.csv', rows)
     _write_csv(output / 'paired.csv', pairs)
