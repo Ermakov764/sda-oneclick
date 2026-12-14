@@ -85,6 +85,7 @@ def test_publish_results_creates_versioned_compact_bundle(tmp_path):
     assert manifest['version'] == 'result1'
     assert (first / 'runs' / 'demo-run' / 'report' / 'metrics.csv').is_file()
     assert (first / 'runs' / 'demo-run' / 'report' / 'figures' / 'x.png').is_file()
+    assert '![x](runs/demo-run/report/figures/x.png)' in (first / 'README.md').read_text(encoding='utf-8')
     assert not (first / 'runs' / 'demo-run' / 'cache').exists()
 
 

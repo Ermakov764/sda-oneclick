@@ -212,7 +212,7 @@ main() {
     fi
 
     run_stage report; rc=$?
-    [ $rc -eq 0 ] || log "WARNING: report stage rc=$rc"
+    [ $rc -eq 0 ] || { log "ERROR: report stage rc=$rc"; overall=1; }
   done
 
   log "Building summary"

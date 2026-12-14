@@ -80,13 +80,16 @@ def _group_rate(logs, key):
 
 
 def _behavior_bars(ax, labels, series):
-    """series: name -> list of (value, lo, hi, n)."""
+    """series: name -> list of (value, n, lo, hi)."""
     width = 0.8 / max(1, len(series))
     x = np.arange(len(labels))
     for index, (name, vals) in enumerate(series.items()):
         points = [v[0] if v and v[0] is not None else 0 for v in vals]
-        errors = [[0 if not v or v[0] is None else v[0] - (v[2] if v[2] is not None else v[0]) for v in vals],
-                  [0 if not v or v[0] is None else (v[3] if v[3] is not None else v[0]) - v[0] for v in vals]]
+        # Wilson bounds can differ from the point estimate by a tiny floating-point
+        # epsilon (e.g. 0.9999999999999999 for a 100% rate); matplotlib rejects
+        # negative yerr, so clamp both error arms at zero.
+        errors = [[0 if not v or v[0] is None else max(0.0, v[0] - (v[2] if v[2] is not None else v[0])) for v in vals],
+                  [0 if not v or v[0] is None else max(0.0, (v[3] if v[3] is not None else v[0]) - v[0]) for v in vals]]
         ax.bar(x + (index - (len(series) - 1) / 2) * width, points, width, label=name,
                yerr=errors, capsize=3, alpha=.88)
         for xi, val in zip(x, vals):

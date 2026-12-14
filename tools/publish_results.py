@@ -189,8 +189,18 @@ def publish(source, dest_root, version=None, max_mb=25, with_dataset=False):
                '- `SUMMARY.md` — сводка по запускам и ограничениям;',
                '- `runs/<run>/report/tables/*.csv` — машинно-читаемые таблицы;',
                '- `runs/<run>/report/figures/*.png` — графики, матрицы и тепловые карты;',
-               '- `runs/<run>/report/README.md` — описание артефактов.',
-               '', 'Сырые логи, кэш признаков и веса моделей в этот каталог не входят.',
+               '- `runs/<run>/report/README.md` — описание артефактов.', '']
+    for item in runs:
+        run_id = item['run_id']
+        figure_dir = target / 'runs' / run_id / 'report' / 'figures'
+        figures = sorted(figure_dir.glob('*.png')) if figure_dir.is_dir() else []
+        if not figures:
+            continue
+        readme += [f'## Графики: `{run_id}`', '']
+        for figure in figures:
+            rel = figure.relative_to(target).as_posix()
+            readme += [f'**{figure.name}**', '', f'![{figure.stem}]({rel})', '']
+    readme += ['Сырые логи, кэш признаков и веса моделей в этот каталог не входят.',
                'Они остаются в `repo/results/<run>/` на сервере.', '']
     (target / 'README.md').write_text('\n'.join(readme), encoding='utf-8')
     print(f'PUBLISHED_VERSION={version}')
