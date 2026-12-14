@@ -252,6 +252,10 @@ main() {
   fi
   printf '  сводка:   %s\n' "$results_abs/SUMMARY.md"
   printf '  запуски:  %s\n' "$results_abs"
+  local report_hint
+  for report_hint in "$results_abs"/*/report; do
+    [ -d "$report_hint" ] && printf '  отчёт:    %s\n' "$report_hint" && break
+  done
   if [ -n "$archive" ]; then printf '  архив:    %s\n' "$archive"; fi
   if [ -n "$published" ]; then printf '  GitHub:   %s\n' "$published"; fi
   printf '============================================================\n'
