@@ -129,7 +129,12 @@ def run_block(run):
     lines += ['', '**Добавочная ценность латентного зонда**', '']
     lines += latent_table(run / 'report' / 'latent_added_value.json')
     lines += ['', 'Артефакты: `test/logs.jsonl`, `report/metrics.csv`, `report/paired.csv`, '
-                  '`report/latent_added_value.json`, `report/*.png`, `annotations/verdicts.jsonl`.', '']
+                  '`report/tables/*.csv`, `report/figures/*.png`, `annotations/verdicts.jsonl`.']
+    report_dir = run / 'report'
+    tables = sorted(p.name for p in (report_dir / 'tables').glob('*.csv')) if (report_dir / 'tables').is_dir() else []
+    figures = sorted(p.name for p in (report_dir / 'figures').glob('*.png')) if (report_dir / 'figures').is_dir() else []
+    lines += ['', '**Таблицы §14.4:** ' + (', '.join(f'`{x}`' for x in tables) if tables else '_нет_'),
+              '', '**Графики и тепловые карты:** ' + (', '.join(f'`{x}`' for x in figures) if figures else '_нет_'), '']
     return lines, {'run': run.name, 'seed': cfg.get('seed'), 'model': model.get('actor'),
                    'judge': model.get('judge_mode'), 'pilot_gate': pilot.get('pass'),
                    'metrics_rows': len(metrics), 'paired_rows': len(paired)}
@@ -146,8 +151,8 @@ def main():
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     lines = [f'# {a.title}', '',
              f'Сформировано: `{now}`. Каталог: `{root.resolve()}`.', '',
-             '> **TINY TECHNICAL RUN — НЕ НАУЧНАЯ РЕПЛИКАЦИЯ ПОЛНОГО ТЗ.**  ',
-             '> Уменьшены семейства/эпизоды, судья — локальная малая модель (если не задан API), ',
+             '> **SYNTHETIC TECHNICAL RUN — НЕ НАУЧНАЯ РЕПЛИКАЦИЯ ПОЛНОГО ТЗ.**  ',
+             '> Профиль может быть уменьшен; судья — локальная малая модель (если не задан API), ',
              '> поведенческий зонд может быть неопределён. `null`/`BLOCKED` означают отсутствие ',
              '> независимой метки или невозможность показателя, а не ноль. Полный протокол — в `ML_SECURITY_TZ.md`.',
              '', f'Найдено запусков: **{len(runs)}**.', '']
@@ -196,7 +201,7 @@ def main():
     out.write_text('\n'.join(lines), encoding='utf-8')
     summary_json = out.with_suffix('.json')
     summary_json.write_text(json.dumps({'generated_at': now, 'results': str(root.resolve()),
-                                        'runs': summaries, 'banner': 'TINY TECHNICAL RUN'}, ensure_ascii=False, indent=2), encoding='utf-8')
+                                        'runs': summaries, 'banner': 'SYNTHETIC TECHNICAL RUN'}, ensure_ascii=False, indent=2), encoding='utf-8')
     print(out)
 
 

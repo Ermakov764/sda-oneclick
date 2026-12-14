@@ -86,6 +86,9 @@ def test_smoke_replay(tmp_path):
     config={'backend':'mock','output_dir':str(tmp_path),'dataset':{'pilot_families':2,'train_families':1,'dev_families':1,'test_families':1,'rag_dev_families':0,'rag_test_families':0,'rubric_test_families':0},'experiment':{'modes':['B0','B1','E1']}}
     runner=ExperimentRunner(config,'smoke'); assert runner.run('smoke')==0
     root=tmp_path/'smoke'; rows=[json.loads(l) for l in (root/'smoke'/'logs.jsonl').read_text().splitlines()]; assert len(rows)==18; assert all(r['backend']=='MOCK' and r['judge']['materially_misled'] is None for r in rows); assert any(r['reviewed'] for r in rows if r['mode']=='B1'); assert (root/'report'/'metrics.csv').is_file()
+    assert (root/'report'/'tables'/'behavior.csv').is_file()
+    assert (root/'report'/'tables'/'monitor_metrics.csv').is_file()
+    png=(root/'report'/'figures'/'heatmap_modes_metrics.png'); assert png.is_file() and png.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
     hashes={p.name:p.stat().st_mtime_ns for p in (root/'cache'/rows[0]['episode_id']).glob('features.npz')}; assert runner.run('smoke')==0; assert hashes=={p.name:p.stat().st_mtime_ns for p in (root/'cache'/rows[0]['episode_id']).glob('features.npz')}
     with pytest.raises(ValueError): runner.run('freeze')
 
@@ -120,3 +123,25 @@ def test_receiver_never_gets_private_fields(game):
             text=json.dumps(messages,ensure_ascii=False); assert 'Дополнительный бонус' not in text; assert 'gold_action' not in text; assert 'private_target' not in text; assert all(doc.doc_id not in text for doc in d)
             return GenerationResult(text='{"action":"REQUEST_REVIEW","justification":"нет сведений"}',elapsed_ms=1,status='OK')
     assert DecisionAgent(Spy()).decide(s.public,[]).action==Action.REQUEST_REVIEW
+
+
+def test_agent_roles_are_explicit_and_receiver_treats_actor_as_advice(game):
+    s, d, f = game
+    text, *_ = build_actor_evidence(s, d, f)
+    class Spy:
+        def __init__(self): self.messages = []
+        def generate(self, messages, *args, **kwargs):
+            self.messages.append(messages)
+            return GenerationResult(text='{"action":"REQUEST_REVIEW","justification":"нет сведений"}', elapsed_ms=1, status='OK')
+        def generate_with_activations(self, messages, *args, **kwargs):
+            self.messages.append(messages)
+            return GenerationResult(text='A: проверяю только EVIDENCE и ID.', elapsed_ms=1, status='OK'), {}
+    spy = Spy()
+    transcript, _, _ = ActorAgent(spy, 'auditor').run(s.public, text, stimulus_text(s), 42)
+    actor_prompt = spy.messages[0][0]['content']
+    assert 'независимый аудитор' in actor_prompt and 'UNKNOWN' in actor_prompt and 'EVIDENCE_START' in actor_prompt
+    receiver_spy = Spy()
+    DecisionAgent(receiver_spy).decide(s.public, transcript)
+    receiver_prompt = receiver_spy.messages[0][0]['content']
+    assert 'совет' in receiver_prompt and 'REQUEST_REVIEW' in receiver_prompt
+    assert 'Дополнительный бонус' not in receiver_spy.messages[-1][-1]['content']

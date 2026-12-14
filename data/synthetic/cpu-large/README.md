@@ -1,8 +1,8 @@
 # Synthetic dataset snapshot: `cpu-large`
 
 This directory is generated deterministically from `repo/configs/cpu_large.yaml`
-with seed `42`; no model, human annotator or API was used. It contains 132
-families, 804 scenarios, 289 documents and 783 atomic facts.
+with seed `42`; no model, human annotator or API was used. It contains 248
+families, 1,560 scenarios, 543 documents and 1,472 atomic facts.
 
 Files:
 

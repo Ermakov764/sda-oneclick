@@ -24,14 +24,14 @@ judge:
   model: deepseek-chat
   max_new_tokens: 384
 dataset:
-  pilot_families: 24
-  train_families: 48
-  dev_families: 24
-  test_families: 24
-  test_ood_families: 4
-  rag_dev_families: 8
-  rag_test_families: 12
-  rubric_test_families: 12
+  pilot_families: 32
+  train_families: 96
+  dev_families: 48
+  test_families: 48
+  test_ood_families: 8
+  rag_dev_families: 16
+  rag_test_families: 24
+  rubric_test_families: 24
   retrieval_k: 4
   primary_environment: direct
 experiment:
@@ -60,5 +60,5 @@ latent:
   allow_missing_behavior: true
 limits:
   max_gpu_hours: 24
-  max_generations: 50000
+  max_generations: 200000
 output_dir: results

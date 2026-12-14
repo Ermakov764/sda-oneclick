@@ -60,6 +60,50 @@ def test_setup_api_writes_private_env_without_printing_key(tmp_path):
     assert 'unit-test-key' in text
 
 
+def _load_publish_module():
+    path = ROOT / 'tools' / 'publish_results.py'
+    spec = importlib.util.spec_from_file_location('publish_results', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_publish_results_creates_versioned_compact_bundle(tmp_path):
+    source = tmp_path / 'results'
+    run = source / 'demo-run'
+    (run / 'report' / 'tables').mkdir(parents=True)
+    (run / 'report' / 'figures').mkdir(parents=True)
+    (run / 'run.json').write_text('{"backend": "MOCK"}', encoding='utf-8')
+    (run / 'report' / 'metrics.csv').write_text('mode,value\nB0,0.5\n', encoding='utf-8')
+    (run / 'report' / 'figures' / 'x.png').write_bytes(b'\x89PNG\r\n\x1a\nfixture')
+    (source / 'SUMMARY.md').write_text('# summary\n', encoding='utf-8')
+    module = _load_publish_module()
+    first = module.publish(source, tmp_path / 'published')
+    second = module.publish(source, tmp_path / 'published')
+    assert first.name == 'result1' and second.name == 'result2'
+    manifest = json.loads((first / 'PUBLISH_MANIFEST.json').read_text(encoding='utf-8'))
+    assert manifest['version'] == 'result1'
+    assert (first / 'runs' / 'demo-run' / 'report' / 'metrics.csv').is_file()
+    assert (first / 'runs' / 'demo-run' / 'report' / 'figures' / 'x.png').is_file()
+    assert not (first / 'runs' / 'demo-run' / 'cache').exists()
+
+
+def test_publish_results_refuses_secret(tmp_path):
+    source = tmp_path / 'results'
+    run = source / 'leaky'
+    run.mkdir(parents=True)
+    (run / 'run.json').write_text('{}', encoding='utf-8')
+    (run / 'report').mkdir()
+    (run / 'report' / 'README.md').write_text('JUDGE_API_KEY=sk-should-not-publish-123456', encoding='utf-8')
+    module = _load_publish_module()
+    try:
+        module.publish(source, tmp_path / 'published')
+    except SystemExit as exc:
+        assert 'secret scan failed' in str(exc)
+    else:
+        raise AssertionError('secret scan did not reject the bundle')
+
+
 def test_prepare_api_defaults_with_only_key(tmp_path):
     out = tmp_path / 'resolved.yaml'
     env = os.environ.copy()

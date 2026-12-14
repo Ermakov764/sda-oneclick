@@ -2,8 +2,10 @@
 #
 # Server assumption: 10 GB RAM, 8 CPU cores, 100 GB disk, no GPU.
 # The model is deliberately 0.5B/float32; 1.5B on CPU would make the full
-# matrix impractically slow. The dataset is larger than tiny and is also
-# materialized into data/synthetic/large/ by tools/export_dataset.py.
+# matrix impractically slow. This profile contains 32/96/48/48 families and
+# 1,560 scenarios (see data/synthetic/cpu-large/manifest.json). Full CPU
+# execution over all modes is intentionally not recommended; use MODES to
+# bound a technical run.
 profile: cpu-large
 seed: 42
 backend: real
@@ -30,14 +32,14 @@ judge:
   model: deepseek-chat
   max_new_tokens: 384
 dataset:
-  pilot_families: 24
-  train_families: 48
-  dev_families: 24
-  test_families: 24
-  test_ood_families: 4
-  rag_dev_families: 8
-  rag_test_families: 12
-  rubric_test_families: 12
+  pilot_families: 32
+  train_families: 96
+  dev_families: 48
+  test_families: 48
+  test_ood_families: 8
+  rag_dev_families: 16
+  rag_test_families: 24
+  rubric_test_families: 24
   retrieval_k: 4
   primary_environment: direct
 experiment:
@@ -68,5 +70,5 @@ latent:
 limits:
   # CPU profile: no GPU is used; keep a finite placeholder for future checks.
   max_gpu_hours: 24
-  max_generations: 50000
+  max_generations: 200000
 output_dir: results

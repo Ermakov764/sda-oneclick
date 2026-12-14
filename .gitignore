@@ -16,6 +16,7 @@ __pycache__/
 
 # Downloaded weights and generated experiment outputs
 .hf-cache/
+.publish-results/
 artifacts/
 results/
 repo/results/

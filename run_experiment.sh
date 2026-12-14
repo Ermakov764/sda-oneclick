@@ -38,6 +38,8 @@ DRY_RUN="${DRY_RUN:-0}"
 if [ -z "${SKIP_INSTALL:-}" ]; then
   if [ "$DRY_RUN" = "1" ]; then SKIP_INSTALL=1; else SKIP_INSTALL=0; fi
 fi
+AUTO_INSTALL_SYSTEM="${AUTO_INSTALL_SYSTEM:-1}"
+PUSH_RESULTS="${PUSH_RESULTS:-1}"
 RUN_TESTS="${RUN_TESTS:-1}"
 SEEDS="${SEEDS:-1}"
 RESULTS_ROOT="${RESULTS_ROOT:-results}"
@@ -49,11 +51,31 @@ mkdir -p "$LOG_ROOT"
 
 log() { printf '\n[%s] %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$LOG_ROOT/oneclick.log"; }
 
+bootstrap_system() {
+  if [ "$AUTO_INSTALL_SYSTEM" != "1" ]; then
+    log "AUTO_INSTALL_SYSTEM=0: skipping OS package bootstrap"
+    return 0
+  fi
+  if [ -x "$ROOT/tools/bootstrap_system.sh" ]; then
+    log "Checking Ubuntu system packages (python3-venv, git, build tools)"
+    "$ROOT/tools/bootstrap_system.sh" || {
+      log "WARNING: system bootstrap failed; continuing only if Python packages are already present"
+      return 1
+    }
+  fi
+  return 0
+}
+
 install_deps() {
   if [ "$SKIP_INSTALL" = "1" ]; then log "SKIP_INSTALL=1: using $PY"; return 0; fi
+  bootstrap_system || true
   if [ ! -x "$VENV/bin/python" ]; then
     log "Creating venv: $VENV"
-    "$PYTHON_BIN" -m venv "$VENV" || { log "ERROR: venv failed"; return 1; }
+    if ! "$PYTHON_BIN" -m venv "$VENV"; then
+      log "venv failed; retrying after Ubuntu package bootstrap"
+      bootstrap_system || { log "ERROR: venv failed and bootstrap unavailable"; return 1; }
+      "$PYTHON_BIN" -m venv "$VENV" || { log "ERROR: venv failed"; return 1; }
+    fi
     PY="$VENV/bin/python"
   fi
   log "Installing Python requirements"
@@ -206,8 +228,33 @@ main() {
     log "Packing artifacts: $archive"
     tar -czf "$archive" -C "$results_abs" --exclude='*.tar.gz' . || { log "ERROR: tar failed"; overall=1; }
   fi
+
+  local published=""
+  if [ "$PUSH_RESULTS" = "1" ] && [ "$DRY_RUN" != "1" ] && [ -f "$results_abs/SUMMARY.md" ]; then
+    log "Publishing a compact report to GitHub (PUSH_RESULTS=0 disables)"
+    : > "$LOG_ROOT/publish.log"
+    if RESULT_SOURCE="$results_abs" GIT_TERMINAL_PROMPT="${GIT_TERMINAL_PROMPT:-0}" \
+        "$ROOT/tools/publish_results.sh" --source "$results_abs" 2>&1 | tee -a "$LOG_ROOT/publish.log"; then
+      published="$(sed -n 's/^PUBLISHED_PATH=//p' "$LOG_ROOT/publish.log" | tail -1)"
+      if [ -n "$published" ]; then log "Published report: $published"; fi
+    else
+      log "WARNING: report publication failed or Git credentials are unavailable; local reports are intact"
+    fi
+  fi
+
   log "DONE. Summary: $results_abs/SUMMARY.md"
   if [ -n "$archive" ]; then log "Artifacts: $archive"; else log "Artifacts: not packed (PACK=0)"; fi
+  printf '\n============================================================\n'
+  if [ "$overall" -eq 0 ]; then
+    printf 'Эксперименты прошли, отчеты лежат:\n'
+  else
+    printf 'Эксперименты завершились с ошибками/предупреждениями, отчеты лежат:\n'
+  fi
+  printf '  сводка:   %s\n' "$results_abs/SUMMARY.md"
+  printf '  запуски:  %s\n' "$results_abs"
+  if [ -n "$archive" ]; then printf '  архив:    %s\n' "$archive"; fi
+  if [ -n "$published" ]; then printf '  GitHub:   %s\n' "$published"; fi
+  printf '============================================================\n'
   return $overall
 }
 
