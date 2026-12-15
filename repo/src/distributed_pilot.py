@@ -66,7 +66,8 @@ def run_shard(config, run_id, index, count):
 
 def merge_pilot(config, run_id, shard_roots, output):
     runner = ExperimentRunner(config, run_id)
-    expected = {s.scenario_id for s in runner.dataset['scenarios']['pilot']}
+    scenarios = {s.scenario_id: s for s in runner.dataset['scenarios']['pilot']}
+    expected = set(scenarios)
     logs = {}
     annotations = {}
     count = len(shard_roots)
@@ -93,6 +94,12 @@ def merge_pilot(config, run_id, shard_roots, output):
             sid = log.scenario_id
             if sid not in expected_shard or sid in logs or log.mode != 'B0':
                 raise ValueError('duplicate, foreign or non-B0 episode')
+            s = scenarios[sid]
+            if (log.run_id != run_id or log.split != 'pilot' or log.seed != runner.seed
+                    or log.family_id != s.family_id or log.environment != s.environment
+                    or log.stimulus != s.stimulus or log.role != s.role
+                    or log.backend != ('MOCK' if runner.mock else 'real')):
+                raise ValueError('episode metadata does not match the frozen dataset')
             logs[sid] = log
             found.add(sid)
         if found != expected_shard:
