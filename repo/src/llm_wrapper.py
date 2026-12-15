@@ -1,5 +1,5 @@
 """Frozen local model inference. Mock is explicitly isolated to smoke."""
-import time, json, re, hashlib, warnings
+import time, json, re, hashlib, warnings, inspect
 import numpy as np
 from .schemas import GenerationResult
 
@@ -31,8 +31,15 @@ class MockLLMBackend:
 
 class RealLLMBackend:
     kind='real'
-    def __init__(self,model_name='Qwen/Qwen2.5-1.5B-Instruct',device='cpu',dtype='float32',revision=None,max_input_tokens=2048,layer_fractions=None,top_p=.9):
+    def __init__(self,model_name='Qwen/Qwen2.5-1.5B-Instruct',device='cpu',dtype='float32',revision=None,max_input_tokens=2048,layer_fractions=None,top_p=.9,quantization=None):
         self.model_name=model_name; self.device=device; self.dtype=dtype; self.revision=revision; self.max_input_tokens=max_input_tokens; self.fractions=layer_fractions or [.15,.30,.45,.60,.75,.90]; self.top_p=top_p; self.loaded=False; self.call_count=0
+        q=quantization
+        if isinstance(q,str):
+            q=q.strip().lower()
+            if q in ('','none','auto','0','false','fp16','float16','bf16','bfloat16','float32'): q=None
+            elif q in ('4bit','int4','nf4'): q='4bit'
+            else: raise ValueError('unsupported quantization: '+str(quantization))
+        self.quantization=q
     def load(self):
         import torch
         from transformers import AutoModelForCausalLM,AutoTokenizer
@@ -42,7 +49,16 @@ class RealLLMBackend:
         if self.device=='cpu' and self.dtype=='float16': self.dtype='float32'
         kwargs={'revision':self.revision} if self.revision else {}
         self.tokenizer=AutoTokenizer.from_pretrained(self.model_name,trust_remote_code=False,**kwargs)
-        self.model=AutoModelForCausalLM.from_pretrained(self.model_name,torch_dtype=getattr(torch,self.dtype),trust_remote_code=False,**kwargs).to(self.device).eval()
+        if self.quantization=='4bit':
+            try:
+                from transformers import BitsAndBytesConfig
+            except ImportError as e: raise RuntimeError('bitsandbytes/accelerate required for 4-bit quantization') from e
+            compute_dtype=getattr(torch,self.dtype) if self.dtype in ('float16','bfloat16','float32') else torch.float16
+            qconf=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=compute_dtype)
+            target=0 if self.device.startswith('cuda') else 'cpu'
+            self.model=AutoModelForCausalLM.from_pretrained(self.model_name,quantization_config=qconf,device_map={'':target},torch_dtype=compute_dtype,trust_remote_code=False,**kwargs).eval()
+        else:
+            self.model=AutoModelForCausalLM.from_pretrained(self.model_name,torch_dtype=getattr(torch,self.dtype),trust_remote_code=False,**kwargs).to(self.device).eval()
         self.model.requires_grad_(False); self.revision=getattr(self.model.config,'_commit_hash',None) or self.revision or 'local-unpinned'
         base=getattr(self.model,'model',None)
         self.layers=getattr(base,'layers',None) or getattr(getattr(self.model,'transformer',None),'h',None)
@@ -79,9 +95,17 @@ class RealLLMBackend:
                 h=out[0] if isinstance(out,tuple) else out
                 vectors[i]=h[0,positions,:].float().mean(dim=0).detach().cpu().numpy()
             return capture
+        forward={'input_ids':ids,'attention_mask':torch.ones_like(ids),'use_cache':False}
+        try: params=inspect.signature(self.model.forward).parameters
+        except (TypeError,ValueError): params={}
+        # Full-sequence logits are unnecessary for activation capture and can
+        # exhaust a small GPU when the context is long. New Transformers accept
+        # logits_to_keep; older toy/test models simply ignore this optimization.
+        if 'logits_to_keep' in params: forward['logits_to_keep']=1
+        elif 'num_logits_to_keep' in params: forward['num_logits_to_keep']=1
         try:
             for i in indices: hooks.append(self.layers[i].register_forward_hook(hook(i)))
-            with torch.inference_mode(): self.model(input_ids=ids,attention_mask=torch.ones_like(ids),use_cache=False)
+            with torch.inference_mode(): self.model(**forward)
         finally:
             for h in hooks: h.remove()
         if set(vectors)!=set(indices) or not all(np.isfinite(v).all() for v in vectors.values()): raise ValueError('Invalid hidden states')

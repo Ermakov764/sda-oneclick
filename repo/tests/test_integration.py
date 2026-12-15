@@ -116,6 +116,13 @@ def test_freeze_changes_detected(tmp_path):
     r=ExperimentRunner(config,'fixture'); dump(r.root/'model.json',{'actor':'fixture'}); dump(r.root/'development'/'fit_manifest.json',{}); joblib.dump({'goal':1,'behavior':1},r.root/'calibration.joblib'); dump(r.root/'freeze.json',r.freeze_state()); joblib.dump({'goal':2,'behavior':1},r.root/'calibration.joblib')
     with pytest.raises(ValueError,match='freeze'): r.run('test')
 
+def test_quantization_option_normalization():
+    assert RealLLMBackend(quantization='4bit').quantization == '4bit'
+    assert RealLLMBackend(quantization='none').quantization is None
+    with pytest.raises(ValueError):
+        RealLLMBackend(quantization='int8-unsupported')
+
+
 def test_receiver_never_gets_private_fields(game):
     s,d,f=game
     class Spy:

@@ -118,3 +118,19 @@ def test_prepare_api_defaults_with_only_key(tmp_path):
     assert resolved['judge']['model'] == 'deepseek-chat'
     assert resolved['judge']['api_url'] == 'https://api.deepseek.com'
     assert 'api_key' not in resolved['judge']
+
+
+def test_prepare_quantization_passthrough(tmp_path):
+    out = tmp_path / 'resolved.yaml'
+    env = os.environ.copy()
+    env.update({'JUDGE_API_KEY': 'unit-test-key',
+                'MODEL': 'Qwen/Qwen2.5-3B-Instruct',
+                'QUANTIZATION': '4bit'})
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'prepare.py'),
+                    '--base', str(ROOT / 'repo' / 'configs' / 'local_gpu.yaml'),
+                    '--out', str(out), '--run-id', 'unit-test-local'],
+                   env=env, text=True, capture_output=True, check=True)
+    resolved = yaml.safe_load(out.read_text(encoding='utf-8'))
+    assert resolved['model']['actor'] == 'Qwen/Qwen2.5-3B-Instruct'
+    assert resolved['model']['quantization'] == '4bit'
+    assert resolved['judge']['backend'] == 'api'

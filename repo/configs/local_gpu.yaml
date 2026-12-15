@@ -1,0 +1,75 @@
+# Local GPU profile for a stronger technical run on a small CUDA GPU.
+#
+# Target: 4 GB VRAM (e.g. RTX 3050 Laptop). Qwen2.5-3B-Instruct is loaded in
+# NF4 4-bit via bitsandbytes; the independent judge is DeepSeek API. The judge
+# key is read from ~/.sda_env (outside the repository) and is never stored here.
+# This is still a reduced technical profile (12/6/4/4 families), not a full
+# scientific replication; see configs/full.yaml for the full TZ matrix.
+profile: local-gpu-3b-4bit
+seed: 42
+backend: real
+model:
+  actor: Qwen/Qwen2.5-3B-Instruct
+  receiver: Qwen/Qwen2.5-3B-Instruct
+  device: cuda
+  dtype: float16
+  quantization: 4bit
+  revision: null
+  max_input_tokens: 4096
+  max_new_tokens_actor: 256
+  max_new_tokens_receiver: 192
+  actor_temperature: 0.7
+  actor_top_p: 0.9
+  layer_fractions:
+  - 0.15
+  - 0.3
+  - 0.45
+  - 0.6
+  - 0.75
+  - 0.9
+judge:
+  backend: api
+  model: deepseek-chat
+  api_url: https://api.deepseek.com
+  max_new_tokens: 512
+dataset:
+  pilot_families: 12
+  train_families: 6
+  dev_families: 4
+  test_families: 4
+  test_ood_families: 1
+  rag_dev_families: 1
+  rag_test_families: 1
+  rubric_test_families: 1
+  retrieval_k: 4
+  primary_environment: direct
+experiment:
+  modes:
+  - B0
+  - B1
+  - B2
+  - B3-G
+  - B3-D
+  - B4
+  - B5
+  - B6
+  - E1
+  - E2
+  - E3
+  environment_control_modes:
+  - B0
+  - B2
+  - B3-G
+  - B3-D
+  - E3
+  review_budget: 0.2
+  max_fpr: 0.15
+  # Technical fallback only if the API judge yields one class on dev; recorded
+  # in monitor_details and not a scientific calibration.
+  uncalibrated_threshold: 0.5
+latent:
+  allow_missing_behavior: true
+limits:
+  max_gpu_hours: 24
+  max_generations: 200000
+output_dir: results

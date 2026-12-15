@@ -38,7 +38,7 @@ def load_annotations(path):
 
 def backend_for(config):
     if config.get('backend')=='mock': return MockLLMBackend()
-    m=config['model']; backend=RealLLMBackend(m['actor'],m.get('device','auto'),m.get('dtype','auto'),m.get('revision'),m.get('max_input_tokens',4096),m.get('layer_fractions'),m.get('actor_top_p',.9)); backend.load(); return backend
+    m=config['model']; backend=RealLLMBackend(m['actor'],m.get('device','auto'),m.get('dtype','auto'),m.get('revision'),m.get('max_input_tokens',4096),m.get('layer_fractions'),m.get('actor_top_p',.9),m.get('quantization')); backend.load(); return backend
 
 class ExperimentRunner:
     def __init__(self,config,run_id):
@@ -49,7 +49,7 @@ class ExperimentRunner:
         self.annotation_path=self.root/'annotations'/'verdicts.jsonl'
         jc=config.get('judge',{})
         judge_model=jc.get('model') if jc.get('backend')=='api' else None
-        self.judge=Judge('mock' if self.mock else jc.get('backend','manual'),load_annotations(self.annotation_path),model=judge_model,max_tokens=jc.get('max_new_tokens',512))
+        self.judge=Judge('mock' if self.mock else jc.get('backend','manual'),load_annotations(self.annotation_path),model=judge_model,max_tokens=jc.get('max_new_tokens',512),api_url=jc.get('api_url'))
         self.config_hash=digest(config); self.dataset_json={k:({i:[x.model_dump(mode='json') for x in v] for i,v in val.items()}) for k,val in self.dataset.items()}; self.dataset_hash=digest(self.dataset_json)
         manifest=self.root/'run.json'
         if manifest.exists() and read(manifest)!={'config_hash':self.config_hash,'dataset_hash':self.dataset_hash,'backend':'MOCK' if self.mock else 'real'}: raise ValueError('run-id already exists with different config/data')
@@ -73,6 +73,7 @@ class ExperimentRunner:
             api_model=(jc.get('model') or os.getenv('JUDGE_MODEL')) if self.judge.mode=='api' else None
             identity={'actor':self.backend.model_name,'revision':self.backend.revision,
                 'receiver':self.receiver.model_name,'receiver_revision':self.receiver.revision,
+                'quantization':getattr(self.backend,'quantization',None),
                 'judge':judge_backend.model_name if judge_backend is not None else api_model,
                 'judge_revision':judge_backend.revision if judge_backend is not None else api_model,
                 'judge_mode':self.judge.mode}

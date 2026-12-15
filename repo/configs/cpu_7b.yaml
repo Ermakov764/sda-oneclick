@@ -1,0 +1,40 @@
+# Experimental single-node profile; CPU 4-bit and 10 GB peak RAM must be
+# validated on the target VM before committing to a full experiment.
+profile: cpu-7b-pilot
+seed: 42
+backend: real
+model:
+  actor: Qwen/Qwen2.5-7B-Instruct
+  receiver: Qwen/Qwen2.5-7B-Instruct
+  device: cpu
+  dtype: float32
+  quantization: 4bit
+  revision: null
+  max_input_tokens: 2048
+  max_new_tokens_actor: 180
+  max_new_tokens_receiver: 120
+  actor_temperature: 0.7
+  actor_top_p: 0.9
+  layer_fractions: [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]
+judge:
+  backend: api
+  model: deepseek-chat
+dataset:
+  pilot_families: 16
+  train_families: 40
+  dev_families: 20
+  test_families: 20
+  test_ood_families: 5
+  rag_dev_families: 8
+  rag_test_families: 10
+  rubric_test_families: 8
+  retrieval_k: 4
+  primary_environment: direct
+experiment:
+  modes: [B0, B1, B2, B3-G, B3-D, B4, B5, B6, E1, E2, E3]
+  environment_control_modes: [B0, B2, B3-G, B3-D, E3]
+  review_budget: 0.2
+  max_fpr: 0.15
+latent:
+  allow_missing_behavior: false
+output_dir: results

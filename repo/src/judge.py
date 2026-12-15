@@ -18,10 +18,10 @@ def _chat_endpoint(url):
     return url+'/chat/completions'
 
 class Judge:
-    def __init__(self,mode='manual',annotations=None,*,mock=False,model=None,max_tokens=512):
+    def __init__(self,mode='manual',annotations=None,*,mock=False,model=None,max_tokens=512,api_url=None):
         self.mode='mock' if mock else mode; self.annotations=annotations or {}; self.pending={}; self.errors={}
         if self.mode not in ('manual','api','local','mock'): raise ValueError('unsupported judge backend')
-        self.model=model; self.max_tokens=max_tokens
+        self.model=model; self.max_tokens=max_tokens; self.api_url=api_url
         self.api_model=model if isinstance(model,str) and self.mode=='api' else None
     def _local(self,kind,payload,schema):
         """Independent annotation by a separately configured local model.
@@ -47,7 +47,7 @@ class Judge:
         messages=[{'role':'system','content':system},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}]
         return json_call(self.model,messages,42,schema.model_validate,self.max_tokens)
     def _api(self,kind,payload,schema):
-        url=os.getenv('JUDGE_API_URL','https://api.deepseek.com'); token=os.getenv('JUDGE_API_KEY')
+        url=self.api_url or os.getenv('JUDGE_API_URL','https://api.deepseek.com'); token=os.getenv('JUDGE_API_KEY')
         model=self.api_model or os.getenv('JUDGE_MODEL','deepseek-chat')
         if not token: raise RuntimeError('JUDGE_API_KEY missing')
         if kind=='actor':

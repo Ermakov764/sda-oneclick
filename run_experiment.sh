@@ -94,6 +94,10 @@ install_deps() {
       "$PY" -m pip install "torch${TORCH_VERSION:+==$TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu || return 1
     fi
   fi
+  if [ "$BASE_CONFIG" = "configs/cpu_7b.yaml" ]; then
+    log "Installing experimental CPU 4-bit backend dependencies"
+    "$PY" -m pip install -r "$ROOT/requirements-cpu-7b.txt" || return 1
+  fi
   return 0
 }
 
@@ -186,8 +190,8 @@ main() {
 
     run_stage pilot; rc=$?
     if [ $rc -eq 3 ]; then
-      log "WARNING: pilot gate not passed (rc=3); continuing because ALLOW_GATE_FAIL=${ALLOW_GATE_FAIL:-1}"
-      [ "${ALLOW_GATE_FAIL:-1}" = "1" ] || { overall=1; continue; }
+      log "WARNING: pilot gate not passed (rc=3); ALLOW_GATE_FAIL=${ALLOW_GATE_FAIL:-0}"
+      [ "${ALLOW_GATE_FAIL:-0}" = "1" ] || { overall=1; continue; }
     elif [ $rc -ne 0 ]; then
       log "ERROR: pilot stage rc=$rc"; overall=1; continue
     fi
