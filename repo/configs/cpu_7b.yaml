@@ -9,7 +9,7 @@ model:
   device: cpu
   dtype: float32
   quantization: 4bit
-  revision: null
+  revision: a09a35458c702b33eeacc393d103063234e8bc28
   max_input_tokens: 2048
   max_new_tokens_actor: 180
   max_new_tokens_receiver: 120
