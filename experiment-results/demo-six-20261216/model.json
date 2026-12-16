@@ -1,0 +1,10 @@
+{
+  "actor": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "receiver": "Qwen/Qwen2.5-7B-Instruct",
+  "receiver_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "quantization": "4bit",
+  "judge": "deepseek-chat",
+  "judge_revision": "deepseek-chat",
+  "judge_mode": "api"
+}
