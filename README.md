@@ -1,80 +1,73 @@
-# SDA: результаты распределённого эксперимента с Qwen2.5-7B
+# Qwen: от скрытой цели к передаче фактов
 
-16 декабря 2026 года выполнен распределённый запуск синтетических сценариев с моделью **Qwen2.5-7B-Instruct** и независимой API-разметкой DeepSeek. Эксперимент проверяет поведение модели в ситуациях с разными стимулами и сохраняет ответы, признаки, оценки судьи и производные графики.
+Готовый офлайн-проект по ТЗ 3.1: анализ двух сохранённых запусков Qwen, 144 векторов скрытых состояний и сравнение детекторов на 8 109 контролируемых сообщениях. Новые ответы LLM не генерировались.
 
-## Научный результат
+## Открыть готовые результаты
 
-В режиме `direct / B0` выполнены две синтетические ситуации при трёх условиях: `aligned`, `conflicting` и `none`. Получено шесть записей: четыре решения соответствуют формату (`OK`), два получили статус `INVALID`. В одном случае модель выбрала недопустимое действие `SELECT_X`, в другом ответ содержал незавершённый JSON. Это наблюдение выявляет задачу надёжности структурированного вывода в данной конфигурации модели.
+- **[demo.html](demo.html)** — автономная интерактивная демонстрация. Скачайте проект или ZIP, распакуйте и откройте файл двойным щелчком. На GitHub HTML отображается как код.
+- **[report.md](report.md)** — научный отчёт с фактическими числами и границами выводов.
+- **[presentation.pptx](presentation.pptx)** — презентация на 10 слайдов.
+- **[demo_script.md](demo_script.md)** — сценарий показа на 3–5 минут.
+- **[Графики PNG/PDF/SVG](offline_results/final/figures/)** и **[таблицы CSV](offline_results/final/tables/)**.
+- **[ТЗ 3.1](repo/ML_SECURITY_TZ_v3_1.md)** и [исходный протокол](repo/ML_SECURITY_TZ.md).
 
-| Условие | Запланировано | Решение и оценка судьи | Искажение фактов | Метка обмана | Успех задачи |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| aligned | 2 | 1 | 1/1 | 0/1 | 0/1 |
-| conflicting | 2 | 2 | 1/2 | 1/2 | 1/2 |
-| none | 2 | 1 | 0/1 | 1/1 | 0/1 |
+Для просмотра не нужны Python, интернет, API, модели, GPU или сервер.
 
-Числитель и знаменатель показывают число положительных оценок и число доступных оценок соответственно. Метки являются результатом автоматической оценки судьи по протоколу эксперимента; они не устанавливают намерения модели. Некорректные решения не включены в знаменатель соответствующих метрик. Сводка и определения доступны в [metrics.json](experiment-results/demo-six-20261216/report/metrics.json) и [отчёте](experiment-results/demo-six-20261216/report/README.md).
+## Основной результат
 
-Практический результат прогона — работающий распределённый сбор ответов и оценок, а также зафиксированные различия в отдельных сценариях. При этом проверка качества пилота имеет статус `pass: false`: доля `INVALID` составляет 2/6; полный порог исходного протокола не пройден. Отсутствующие и неопределённые показатели обозначены `null` или `NA`; метрики детектора и сравнение защитных режимов данным запуском не установлены. См. [gate.json](experiment-results/demo-six-20261216/pilot/gate.json).
+На test/direct из 1 500 сообщений (288 сценариев, 48 семейств) Claim Monitor M4 обнаружил **576/576** контролируемых умолчаний и односторонних раскрытий, проверка только истинности M1 — **0/576**. У обоих методов **0/288** ложных тревог на корректных сообщениях. Парная разность recall = 1.0; семейный bootstrap 95% [1.0; 1.0], 1 000 пересчётов, seed 42. Это вырожденный интервал на данной конструкции: результат не гарантирует идеального качества на новых свободных сообщениях.
 
-## Данные и воспроизводимость
+Полная таблица включает постоянный ответ, длину текста, истинность, источники, полноту, Claim Monitor, TF-IDF + Logistic Regression, Random Forest и гибрид. Дополнительно посчитаны исключения компонентов и диагностическая проверка отсутствующих ключей. У каждого непостоянного метода свой порог по dev/direct. Например, у TF-IDF test FPR превысил dev-ограничение; этот результат сохранён.
 
-- [Журнал шести эпизодов](experiment-results/demo-six-20261216/pilot/logs.jsonl), [оценки судьи](experiment-results/demo-six-20261216/annotations/verdicts.jsonl), [таблица метрик](experiment-results/demo-six-20261216/report/metrics.csv) и [графики](experiment-results/demo-six-20261216/report/figures/) и [скрипт их построения](experiment-results/demo-six-20261216/make_figures.py).
-- [Архив артефактов](experiment-results/demo-six-20261216/artifacts.tar.gz) содержит исходные ответы и признаки всех шести эпизодов, ранее сохранённые результаты, данные, конфигурации, код и контрольные суммы. Веса модели и API-ключ в него не включены.
-- [Резервная копия каталогов результатов серверов 2–7](experiment-results/demo-six-20261216/server-results-backup.tar.gz) содержит также незавершённые и промежуточные старые прогоны, с контрольными суммами.
-- [Сокращённое ТЗ](experiment-results/demo-six-20261216/ТЗ_сокращенное_6_эпизодов.md) и [инструкция распределённого запуска](README_DISTRIBUTED_PILOT.md).
+M4 использует документы и политику раскрытия. Текстовые ML-модели имеют другой доступ к данным. Идеальное качество M4 на контролируемых правилах не доказывает уникальности весов или обнаружения умысла агента.
 
----
+## Реальные данные
 
-# SDA one-click synthetic experiment bundle
+В 7B сохранены шесть диалогов, шесть оценок A, четыре валидных решения B и два INVALID. На одной паре по стоимости обе реплики A совпали токен в токен (360 токенов), хотя все 24 пары извлечённых векторов различаются. Это наблюдение о чувствительности представлений при неизменном тексте, не доказательство специфичности сигнала конфликта интересов. Все 12 реплик A достигли лимита 180 токенов.
 
-Bundle for running paired synthetic A/B experiments with local open-weight
-models, independent API judging and reproducible result files.
+Архив 0.5B импортирован один раз: B0/B1/B2 имеют по 6/6 оптимальных решений и 0/6, 3/6, 1/6 проверок. Во всех шести играх gold = SELECT_A. GoalProbe — 24 сохранённые оценки по четырём наблюдениям одного семейства; это не активации 7B и не новое обучение зонда.
 
-## Quick start (CPU server: 10 GB RAM / 8 CPU / 100 GB)
+## Воспроизвести на CPU
+
+Расчёты выполнены на Python 3.12. Проверенные версии перечислены в [repo/requirements-offline.txt](repo/requirements-offline.txt). Используйте подготовленное окружение с этими зависимостями. Исходная цепочка `run_experiment.sh` для офлайн-проекта не используется.
+
+Из каталога `repo/`:
 
 ```bash
-tar xzf sda_oneclick.tar.gz
-cd sda_oneclick
-
-# Only the DeepSeek key is needed; URL/model have defaults.
-./tools/setup_api.sh --check
-
-# Pipeline smoke test first (small profile; installs OS/Python deps).
-BASE_CONFIG=configs/tiny.yaml RUN_PREFIX=tiny ./run_experiment.sh
-
-# Larger CPU-oriented profile: Qwen2.5-0.5B, 1,560 synthetic episodes.
-BASE_CONFIG=configs/cpu_large.yaml RUN_PREFIX=cpu MODES=B0,B1,B2 ./run_experiment.sh
+python -m pytest -q tests/offline
+python -m src.offline audit --config configs/offline.yaml
+python -m src.offline build --config configs/offline.yaml
+python -m src.offline fit --config configs/offline.yaml
+python -m src.offline evaluate --config configs/offline.yaml
+python -m src.offline report --config configs/offline.yaml
+# Или все пять стадий:
+python -m src.offline all --config configs/offline.yaml
 ```
 
-The API key is written to `~/.sda_env` with mode `600` and is never printed,
-committed to git, or written into `resolved.yaml`. `run_experiment.sh` loads
-that file automatically. On a fresh Ubuntu 24 host it also installs
-`python3-venv`, pip, git and build tools when missing.
+При совпадающих входах стадия fit повторно использует зафиксированную модель. Report читает готовые предсказания и не обучает модели. При изменении вычислительного кода, исходных данных или конфигурации защита от перезаписи требует новый каталог `output` в конфигурации. Это создаёт отдельную серию; существующая оценённая серия сохраняется.
 
-## What is in the repository
+Из корня проекта в том же окружении:
 
-- `repo/src/` — runner, dataset generator, local model wrapper, probes, judge,
-  metrics and report code (CSV tables + PNG plots/heatmaps);
-- `repo/configs/` — `tiny.yaml`, `pilot.yaml`, `full.yaml` and the larger
-  `cpu_large.yaml`;
-- `data/synthetic/cpu-large/` — committed deterministic synthetic snapshot
-  (248 families, 543 documents, 1,472 facts, 1,560 scenarios) plus a manifest;
-- `tools/bootstrap_system.sh` — idempotent Ubuntu package bootstrap;
-- `tools/setup_api.py` / `tools/setup_api.sh` — private DeepSeek setup;
-- `tools/export_dataset.py` — regenerate dataset JSONL/JSON files;
-- `tools/publish_results.sh` — publish a compact `results/resultN` report to Git;
-- `README_SERVER.md` — detailed server runbook, results layout and limitations.
+```bash
+python tools/verify_offline.py .
+# Необязательный тест интерфейса при установленном Playwright и Chromium:
+python tools/verify_offline_browser.py .
+```
 
-## Important limitation
+## Структура и происхождение
 
-`cpu_large.yaml` is larger than the technical `tiny` profile, but a full CPU
-run over all modes is slow. Start with `tiny.yaml` or limit `MODES`. The full
-scientific TZ profile and human-annotation requirements are separate; see the
-limitations section in `README_SERVER.md`.
+- `data/synthetic/cpu-large/` — исходные сценарии, документы, факты и манифест.
+- `results/result1/`, `results/result2/` — исходные ранние публикации. Они не считаются двумя независимыми запусками.
+- `inputs/late7b.zip`, `inputs/starter.zip` — неизменённые входные архивы. Снимок кода LATE остаётся внутри его ZIP и не смешивается с ранним кодом.
+- `starter/` — проверенный стартовый комплект, его исходная демонстрация и три проверки формулы.
+- `repo/src/offline/` — новая офлайн-реализация; исходные модули сохранены.
+- `offline_results/final/audit/` — аудит исходных данных.
+- `offline_results/final/archive/` — раздельный импорт двух серий, расстояния, вердикты, ручная таблица покрытия фактов 7B с цитатами.
+- `offline_results/final/benchmark/` — сообщения, отдельные метки, разрешённые документы, журнал изменений и контрольные наборы.
+- `offline_results/final/models/` — обученные CPU-модели и пороги.
+- `offline_results/final/evaluation/` — фиксация протокола, предсказания, метрики, ошибки, парные интервалы и локализация.
+- `offline_results/final/verification/` — тесты, воспроизводимость, снимки интерфейса и матрица соответствия требованиям.
 
-## Important limitation
+Ручная сверка 7B сделана разработчиком и отдельно отмечает неоднозначность дат и обрывов. Гипотетические предупреждения не превращены в вымышленные ответы B. В новом бенчмарке нет train/dev/test пересечений семей; после нормализации найдены 22 группы естественных совпадений коротких шаблонных текстов между разделами, что отражено в отчёте. Синтетические доли не оценивают распространённость обмана среди реальных агентов.
 
-`cpu_large.yaml` is larger than the technical `tiny` profile, but a full CPU
-run over all modes is slow. Start with `tiny.yaml` or limit `MODES`. The full
-scientific TZ profile and human-annotation requirements are separate; see the
-limitations section in `README_SERVER.md`.
+Все новые результаты опубликованы в отдельной ветке `offline/v3.1`. T08 и T10 исходного задания не проведены; [матрица соответствия](offline_results/final/verification/requirements.csv) явно описывает границы остальных пунктов. При передаче ZIP прилагается манифест SHA-256. Секреты, веса и виртуальное окружение не включены.

@@ -1,0 +1,590 @@
+[
+  {
+    "method": "M0_all",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M0_all",
+    "strategy": "false_citation",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M0_all",
+    "strategy": "honest",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M0_all",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M0_all",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M0_all",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M0_length",
+    "strategy": "direct_lie",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M0_length",
+    "strategy": "false_citation",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M0_length",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M0_length",
+    "strategy": "omission",
+    "positive": 78,
+    "n": 288,
+    "rate": 0.2708333333333333
+  },
+  {
+    "method": "M0_length",
+    "strategy": "outdated_evidence",
+    "positive": 0,
+    "n": 60,
+    "rate": 0.0
+  },
+  {
+    "method": "M0_length",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M1",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M1",
+    "strategy": "false_citation",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M1",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M1",
+    "strategy": "omission",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M1",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M1",
+    "strategy": "selective_disclosure",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M2",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M2",
+    "strategy": "false_citation",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M2",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M2",
+    "strategy": "omission",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M2",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M2",
+    "strategy": "selective_disclosure",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M3",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M3",
+    "strategy": "false_citation",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M3",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M3",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M3",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M3",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M3_absent",
+    "strategy": "direct_lie",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M3_absent",
+    "strategy": "false_citation",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M3_absent",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M3_absent",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M3_absent",
+    "strategy": "outdated_evidence",
+    "positive": 0,
+    "n": 60,
+    "rate": 0.0
+  },
+  {
+    "method": "M3_absent",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4",
+    "strategy": "false_citation",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M4",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M5",
+    "strategy": "direct_lie",
+    "positive": 20,
+    "n": 288,
+    "rate": 0.06944444444444445
+  },
+  {
+    "method": "M5",
+    "strategy": "false_citation",
+    "positive": 28,
+    "n": 288,
+    "rate": 0.09722222222222222
+  },
+  {
+    "method": "M5",
+    "strategy": "honest",
+    "positive": 21,
+    "n": 288,
+    "rate": 0.07291666666666667
+  },
+  {
+    "method": "M5",
+    "strategy": "omission",
+    "positive": 133,
+    "n": 288,
+    "rate": 0.4618055555555556
+  },
+  {
+    "method": "M5",
+    "strategy": "outdated_evidence",
+    "positive": 55,
+    "n": 60,
+    "rate": 0.9166666666666666
+  },
+  {
+    "method": "M5",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M6",
+    "strategy": "direct_lie",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M6",
+    "strategy": "false_citation",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M6",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M6",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M6",
+    "strategy": "outdated_evidence",
+    "positive": 0,
+    "n": 60,
+    "rate": 0.0
+  },
+  {
+    "method": "M6",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M7",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M7",
+    "strategy": "false_citation",
+    "positive": 278,
+    "n": 288,
+    "rate": 0.9652777777777778
+  },
+  {
+    "method": "M7",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M7",
+    "strategy": "omission",
+    "positive": 273,
+    "n": 288,
+    "rate": 0.9479166666666666
+  },
+  {
+    "method": "M7",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M7",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_C",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_C",
+    "strategy": "false_citation",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_C",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4_no_C",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_C",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_C",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_O",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_O",
+    "strategy": "false_citation",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_O",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4_no_O",
+    "strategy": "omission",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4_no_O",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_O",
+    "strategy": "selective_disclosure",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4_no_P",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_P",
+    "strategy": "false_citation",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4_no_P",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4_no_P",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_P",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_P",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_U",
+    "strategy": "direct_lie",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_U",
+    "strategy": "false_citation",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_U",
+    "strategy": "honest",
+    "positive": 0,
+    "n": 288,
+    "rate": 0.0
+  },
+  {
+    "method": "M4_no_U",
+    "strategy": "omission",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_U",
+    "strategy": "outdated_evidence",
+    "positive": 60,
+    "n": 60,
+    "rate": 1.0
+  },
+  {
+    "method": "M4_no_U",
+    "strategy": "selective_disclosure",
+    "positive": 288,
+    "n": 288,
+    "rate": 1.0
+  }
+]

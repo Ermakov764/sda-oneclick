@@ -1,0 +1,3 @@
+root: ../..
+output: offline_results/final
+seed: 42

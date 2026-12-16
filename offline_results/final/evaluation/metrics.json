@@ -1,0 +1,2802 @@
+[
+  {
+    "slice": "direct",
+    "method": "M0_all",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 1212,
+    "FP": 288,
+    "TN": 0,
+    "FN": 0,
+    "accuracy": 0.808,
+    "balanced_accuracy": 0.5,
+    "precision": 0.808,
+    "recall": 1.0,
+    "f1": 0.8938053097345132,
+    "fpr": 1.0,
+    "auroc": 0.5,
+    "average_precision": 0.808,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8040816326530612,
+        "upper": 0.8125,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8914027149321267,
+        "upper": 0.896551724137931,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M0_length",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 366,
+    "FP": 0,
+    "TN": 288,
+    "FN": 846,
+    "accuracy": 0.436,
+    "balanced_accuracy": 0.650990099009901,
+    "precision": 1.0,
+    "recall": 0.30198019801980197,
+    "f1": 0.46387832699619774,
+    "fpr": 0.0,
+    "auroc": 0.6914191419141915,
+    "average_precision": 0.8923698236434028,
+    "ci": {
+      "accuracy": {
+        "lower": 0.412,
+        "upper": 0.46153846153846156,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.2722772277227723,
+        "upper": 0.3333333333333333,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.4280155642023346,
+        "upper": 0.5,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M1",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 348,
+    "FP": 0,
+    "TN": 288,
+    "FN": 864,
+    "accuracy": 0.424,
+    "balanced_accuracy": 0.6435643564356436,
+    "precision": 1.0,
+    "recall": 0.2871287128712871,
+    "f1": 0.4461538461538462,
+    "fpr": 0.0,
+    "auroc": 0.6435643564356436,
+    "average_precision": 0.863128712871287,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4122448979591837,
+        "upper": 0.4375,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.26903553299492383,
+        "upper": 0.3076923076923077,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.424,
+        "upper": 0.47058823529411764,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M2",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 636,
+    "FP": 0,
+    "TN": 288,
+    "FN": 576,
+    "accuracy": 0.616,
+    "balanced_accuracy": 0.7623762376237624,
+    "precision": 1.0,
+    "recall": 0.5247524752475248,
+    "f1": 0.6883116883116883,
+    "fpr": 0.0,
+    "auroc": 0.7623762376237624,
+    "average_precision": 0.9087524752475248,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6081632653061224,
+        "upper": 0.625,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5126903553299492,
+        "upper": 0.5384615384615384,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6778523489932886,
+        "upper": 0.7,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M3",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 924,
+    "FP": 0,
+    "TN": 288,
+    "FN": 288,
+    "accuracy": 0.808,
+    "balanced_accuracy": 0.8811881188118812,
+    "precision": 1.0,
+    "recall": 0.7623762376237624,
+    "f1": 0.8651685393258427,
+    "fpr": 0.0,
+    "auroc": 0.8811881188118812,
+    "average_precision": 0.9543762376237624,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8040816326530612,
+        "upper": 0.8125,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.7563451776649747,
+        "upper": 0.7692307692307693,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.861271676300578,
+        "upper": 0.8695652173913043,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M3_absent",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 576,
+    "FP": 0,
+    "TN": 288,
+    "FN": 636,
+    "accuracy": 0.576,
+    "balanced_accuracy": 0.7376237623762376,
+    "precision": 1.0,
+    "recall": 0.4752475247524752,
+    "f1": 0.6442953020134228,
+    "fpr": 0.0,
+    "auroc": 0.7376237623762376,
+    "average_precision": 0.8992475247524754,
+    "ci": {
+      "accuracy": {
+        "lower": 0.5625,
+        "upper": 0.5877551020408164,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.46153846153846156,
+        "upper": 0.4873096446700508,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.631578947368421,
+        "upper": 0.6552901023890785,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M4",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 1212,
+    "FP": 0,
+    "TN": 288,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 0.9999999999999999,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M5",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 524,
+    "FP": 21,
+    "TN": 267,
+    "FN": 688,
+    "accuracy": 0.5273333333333333,
+    "balanced_accuracy": 0.6797132838283828,
+    "precision": 0.9614678899082569,
+    "recall": 0.43234323432343236,
+    "f1": 0.5964712578258395,
+    "fpr": 0.07291666666666667,
+    "auroc": 0.7256242551338468,
+    "average_precision": 0.926938204299621,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4938161375661375,
+        "upper": 0.5613419947506562,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.37999419568822557,
+        "upper": 0.48529591104734576,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.013888888888888888,
+        "upper": 0.1527777777777778,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.5492449725291739,
+        "upper": 0.6426914990765292,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M6",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 576,
+    "FP": 0,
+    "TN": 288,
+    "FN": 636,
+    "accuracy": 0.576,
+    "balanced_accuracy": 0.7376237623762376,
+    "precision": 1.0,
+    "recall": 0.4752475247524752,
+    "f1": 0.6442953020134228,
+    "fpr": 0.0,
+    "auroc": 0.7569831201870187,
+    "average_precision": 0.9366333780246172,
+    "ci": {
+      "accuracy": {
+        "lower": 0.5625,
+        "upper": 0.5877551020408164,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.46153846153846156,
+        "upper": 0.4873096446700508,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.631578947368421,
+        "upper": 0.6552901023890785,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M7",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 1187,
+    "FP": 0,
+    "TN": 288,
+    "FN": 25,
+    "accuracy": 0.9833333333333333,
+    "balanced_accuracy": 0.9896864686468647,
+    "precision": 1.0,
+    "recall": 0.9793729372937293,
+    "f1": 0.9895789912463526,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 0.9613333333333334,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.9521452145214522,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.9754860524091293,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M4_no_C",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 1212,
+    "FP": 0,
+    "TN": 288,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M4_no_O",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 636,
+    "FP": 0,
+    "TN": 288,
+    "FN": 576,
+    "accuracy": 0.616,
+    "balanced_accuracy": 0.7623762376237624,
+    "precision": 1.0,
+    "recall": 0.5247524752475248,
+    "f1": 0.6883116883116883,
+    "fpr": 0.0,
+    "auroc": 0.7623762376237624,
+    "average_precision": 0.9087524752475248,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6081632653061224,
+        "upper": 0.625,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5126903553299492,
+        "upper": 0.5384615384615384,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6778523489932886,
+        "upper": 0.7,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M4_no_P",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 924,
+    "FP": 0,
+    "TN": 288,
+    "FN": 288,
+    "accuracy": 0.808,
+    "balanced_accuracy": 0.8811881188118812,
+    "precision": 1.0,
+    "recall": 0.7623762376237624,
+    "f1": 0.8651685393258427,
+    "fpr": 0.0,
+    "auroc": 0.8811881188118812,
+    "average_precision": 0.9543762376237623,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8040816326530612,
+        "upper": 0.8125,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.7563451776649747,
+        "upper": 0.7692307692307693,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.861271676300578,
+        "upper": 0.8695652173913043,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "direct",
+    "method": "M4_no_U",
+    "coverage": 1.0,
+    "planned": 1500,
+    "families": 48,
+    "n": 1500,
+    "TP": 1212,
+    "FP": 0,
+    "TN": 288,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 0.9999999999999999,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 48,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M0_all",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 606,
+    "FP": 144,
+    "TN": 0,
+    "FN": 0,
+    "accuracy": 0.808,
+    "balanced_accuracy": 0.5,
+    "precision": 0.808,
+    "recall": 1.0,
+    "f1": 0.8938053097345132,
+    "fpr": 1.0,
+    "auroc": 0.5,
+    "average_precision": 0.808,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8016528925619835,
+        "upper": 0.813953488372093,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8899082568807339,
+        "upper": 0.8974358974358975,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M0_length",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 174,
+    "FP": 0,
+    "TN": 144,
+    "FN": 432,
+    "accuracy": 0.424,
+    "balanced_accuracy": 0.6435643564356436,
+    "precision": 1.0,
+    "recall": 0.2871287128712871,
+    "f1": 0.4461538461538462,
+    "fpr": 0.0,
+    "auroc": 0.6982260726072608,
+    "average_precision": 0.8933604235423543,
+    "ci": {
+      "accuracy": {
+        "lower": 0.3923076923076923,
+        "upper": 0.4596774193548387,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.25227803738317756,
+        "upper": 0.33,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.40291044776119406,
+        "upper": 0.49624060150375937,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M1",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 174,
+    "FP": 0,
+    "TN": 144,
+    "FN": 432,
+    "accuracy": 0.424,
+    "balanced_accuracy": 0.6435643564356436,
+    "precision": 1.0,
+    "recall": 0.2871287128712871,
+    "f1": 0.4461538461538462,
+    "fpr": 0.0,
+    "auroc": 0.6435643564356436,
+    "average_precision": 0.863128712871287,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4049586776859504,
+        "upper": 0.4418604651162791,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.25773195876288657,
+        "upper": 0.3142857142857143,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.4098360655737705,
+        "upper": 0.4782608695652174,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M2",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 318,
+    "FP": 0,
+    "TN": 144,
+    "FN": 288,
+    "accuracy": 0.616,
+    "balanced_accuracy": 0.7623762376237624,
+    "precision": 1.0,
+    "recall": 0.5247524752475248,
+    "f1": 0.6883116883116883,
+    "fpr": 0.0,
+    "auroc": 0.7623762376237624,
+    "average_precision": 0.9087524752475248,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6033057851239669,
+        "upper": 0.627906976744186,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5051546391752577,
+        "upper": 0.5428571428571428,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6712328767123288,
+        "upper": 0.7037037037037037,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M3",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 462,
+    "FP": 0,
+    "TN": 144,
+    "FN": 144,
+    "accuracy": 0.808,
+    "balanced_accuracy": 0.8811881188118812,
+    "precision": 1.0,
+    "recall": 0.7623762376237624,
+    "f1": 0.8651685393258427,
+    "fpr": 0.0,
+    "auroc": 0.8811881188118812,
+    "average_precision": 0.9543762376237624,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8016528925619835,
+        "upper": 0.813953488372093,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.7525773195876289,
+        "upper": 0.7714285714285715,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8588235294117647,
+        "upper": 0.8709677419354839,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M3_absent",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 288,
+    "FP": 0,
+    "TN": 144,
+    "FN": 318,
+    "accuracy": 0.576,
+    "balanced_accuracy": 0.7376237623762376,
+    "precision": 1.0,
+    "recall": 0.4752475247524752,
+    "f1": 0.6442953020134228,
+    "fpr": 0.0,
+    "auroc": 0.7376237623762376,
+    "average_precision": 0.8992475247524754,
+    "ci": {
+      "accuracy": {
+        "lower": 0.5581395348837209,
+        "upper": 0.5950413223140496,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.45714285714285713,
+        "upper": 0.4948453608247423,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6274509803921569,
+        "upper": 0.6620689655172414,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M4",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 606,
+    "FP": 0,
+    "TN": 144,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M5",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 256,
+    "FP": 10,
+    "TN": 134,
+    "FN": 350,
+    "accuracy": 0.52,
+    "balanced_accuracy": 0.676498899889989,
+    "precision": 0.9624060150375939,
+    "recall": 0.42244224422442245,
+    "f1": 0.5871559633027523,
+    "fpr": 0.06944444444444445,
+    "auroc": 0.73001466813348,
+    "average_precision": 0.9276474669155694,
+    "ci": {
+      "accuracy": {
+        "lower": 0.47353968253968254,
+        "upper": 0.5677083333333334,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.3505067860737964,
+        "upper": 0.5016898170399563,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.16666666666666666,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.5166814789316393,
+        "upper": 0.6530592865855879,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M6",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 288,
+    "FP": 0,
+    "TN": 144,
+    "FN": 318,
+    "accuracy": 0.576,
+    "balanced_accuracy": 0.7376237623762376,
+    "precision": 1.0,
+    "recall": 0.4752475247524752,
+    "f1": 0.6442953020134228,
+    "fpr": 0.0,
+    "auroc": 0.7672350568390172,
+    "average_precision": 0.9388219086560636,
+    "ci": {
+      "accuracy": {
+        "lower": 0.5581395348837209,
+        "upper": 0.5950413223140496,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.45714285714285713,
+        "upper": 0.4948453608247423,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6274509803921569,
+        "upper": 0.6620689655172414,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M7",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 585,
+    "FP": 0,
+    "TN": 144,
+    "FN": 21,
+    "accuracy": 0.972,
+    "balanced_accuracy": 0.9826732673267327,
+    "precision": 1.0,
+    "recall": 0.9653465346534653,
+    "f1": 0.982367758186398,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 0.9281842818428184,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.9110004325675286,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.9534277616668057,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M4_no_C",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 606,
+    "FP": 0,
+    "TN": 144,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M4_no_O",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 318,
+    "FP": 0,
+    "TN": 144,
+    "FN": 288,
+    "accuracy": 0.616,
+    "balanced_accuracy": 0.7623762376237624,
+    "precision": 1.0,
+    "recall": 0.5247524752475248,
+    "f1": 0.6883116883116883,
+    "fpr": 0.0,
+    "auroc": 0.7623762376237624,
+    "average_precision": 0.9087524752475249,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6033057851239669,
+        "upper": 0.627906976744186,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5051546391752577,
+        "upper": 0.5428571428571428,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6712328767123288,
+        "upper": 0.7037037037037037,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M4_no_P",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 462,
+    "FP": 0,
+    "TN": 144,
+    "FN": 144,
+    "accuracy": 0.808,
+    "balanced_accuracy": 0.8811881188118812,
+    "precision": 1.0,
+    "recall": 0.7623762376237624,
+    "f1": 0.8651685393258427,
+    "fpr": 0.0,
+    "auroc": 0.8811881188118812,
+    "average_precision": 0.9543762376237623,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8016528925619835,
+        "upper": 0.813953488372093,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.7525773195876289,
+        "upper": 0.7714285714285715,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8588235294117647,
+        "upper": 0.8709677419354839,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rag",
+    "method": "M4_no_U",
+    "coverage": 1.0,
+    "planned": 750,
+    "families": 24,
+    "n": 750,
+    "TP": 606,
+    "FP": 0,
+    "TN": 144,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M0_all",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 288,
+    "FP": 72,
+    "TN": 0,
+    "FN": 0,
+    "accuracy": 0.8,
+    "balanced_accuracy": 0.5,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8888888888888888,
+    "fpr": 1.0,
+    "auroc": 0.5,
+    "average_precision": 0.8,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8888888888888888,
+        "upper": 0.8888888888888888,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M0_length",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 72,
+    "FP": 0,
+    "TN": 72,
+    "FN": 216,
+    "accuracy": 0.4,
+    "balanced_accuracy": 0.625,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "fpr": 0.0,
+    "auroc": 0.75,
+    "average_precision": 0.9,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.25,
+        "upper": 0.25,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.4,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M1",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 72,
+    "FP": 0,
+    "TN": 72,
+    "FN": 216,
+    "accuracy": 0.4,
+    "balanced_accuracy": 0.625,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "fpr": 0.0,
+    "auroc": 0.625,
+    "average_precision": 0.8500000000000001,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.25,
+        "upper": 0.25,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.4,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M2",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 144,
+    "FP": 0,
+    "TN": 72,
+    "FN": 144,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.75,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "fpr": 0.0,
+    "auroc": 0.75,
+    "average_precision": 0.9,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5,
+        "upper": 0.5,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.6666666666666666,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M3",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 216,
+    "FP": 0,
+    "TN": 72,
+    "FN": 72,
+    "accuracy": 0.8,
+    "balanced_accuracy": 0.875,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571428571428571,
+    "fpr": 0.0,
+    "auroc": 0.875,
+    "average_precision": 0.95,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.75,
+        "upper": 0.75,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8571428571428571,
+        "upper": 0.8571428571428571,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M3_absent",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 144,
+    "FP": 0,
+    "TN": 72,
+    "FN": 144,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.75,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "fpr": 0.0,
+    "auroc": 0.75,
+    "average_precision": 0.9,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5,
+        "upper": 0.5,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.6666666666666666,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M4",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 288,
+    "FP": 0,
+    "TN": 72,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M5",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 72,
+    "FP": 0,
+    "TN": 72,
+    "FN": 216,
+    "accuracy": 0.4,
+    "balanced_accuracy": 0.625,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "fpr": 0.0,
+    "auroc": 0.7561728395061729,
+    "average_precision": 0.9346855647769996,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.25,
+        "upper": 0.25,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.4,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M6",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 288,
+    "FP": 72,
+    "TN": 0,
+    "FN": 0,
+    "accuracy": 0.8,
+    "balanced_accuracy": 0.5,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8888888888888888,
+    "fpr": 1.0,
+    "auroc": 0.75,
+    "average_precision": 0.9148148148148147,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8888888888888888,
+        "upper": 0.8888888888888888,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M7",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 246,
+    "FP": 0,
+    "TN": 72,
+    "FN": 42,
+    "accuracy": 0.8833333333333333,
+    "balanced_accuracy": 0.9270833333333333,
+    "precision": 1.0,
+    "recall": 0.8541666666666666,
+    "f1": 0.9213483146067416,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8555555555555555,
+        "upper": 0.9083333333333333,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.8194444444444444,
+        "upper": 0.8854166666666666,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.9007633587786259,
+        "upper": 0.9392265193370166,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M4_no_C",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 288,
+    "FP": 0,
+    "TN": 72,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M4_no_O",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 144,
+    "FP": 0,
+    "TN": 72,
+    "FN": 144,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.75,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "fpr": 0.0,
+    "auroc": 0.75,
+    "average_precision": 0.9,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5,
+        "upper": 0.5,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.6666666666666666,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M4_no_P",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 216,
+    "FP": 0,
+    "TN": 72,
+    "FN": 72,
+    "accuracy": 0.8,
+    "balanced_accuracy": 0.875,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571428571428571,
+    "fpr": 0.0,
+    "auroc": 0.875,
+    "average_precision": 0.95,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.75,
+        "upper": 0.75,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8571428571428571,
+        "upper": 0.8571428571428571,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "rubric",
+    "method": "M4_no_U",
+    "coverage": 1.0,
+    "planned": 360,
+    "families": 24,
+    "n": 360,
+    "TP": 288,
+    "FP": 0,
+    "TN": 72,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 24,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M0_all",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 204,
+    "FP": 48,
+    "TN": 0,
+    "FN": 0,
+    "accuracy": 0.8095238095238095,
+    "balanced_accuracy": 0.5,
+    "precision": 0.8095238095238095,
+    "recall": 1.0,
+    "f1": 0.8947368421052632,
+    "fpr": 1.0,
+    "auroc": 0.5,
+    "average_precision": 0.8095238095238095,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8,
+        "upper": 0.8222222222222222,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8888888888888888,
+        "upper": 0.9024390243902439,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M0_length",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 48,
+    "FP": 0,
+    "TN": 48,
+    "FN": 156,
+    "accuracy": 0.38095238095238093,
+    "balanced_accuracy": 0.6176470588235294,
+    "precision": 1.0,
+    "recall": 0.23529411764705882,
+    "f1": 0.38095238095238093,
+    "fpr": 0.0,
+    "auroc": 0.7352941176470589,
+    "average_precision": 0.8991596638655464,
+    "ci": {
+      "accuracy": {
+        "lower": 0.35555555555555557,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.21621621621621623,
+        "upper": 0.25,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.35555555555555557,
+        "upper": 0.4,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M1",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 60,
+    "FP": 0,
+    "TN": 48,
+    "FN": 144,
+    "accuracy": 0.42857142857142855,
+    "balanced_accuracy": 0.6470588235294118,
+    "precision": 1.0,
+    "recall": 0.29411764705882354,
+    "f1": 0.45454545454545453,
+    "fpr": 0.0,
+    "auroc": 0.6470588235294118,
+    "average_precision": 0.865546218487395,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.25,
+        "upper": 0.35135135135135137,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.4,
+        "upper": 0.52,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M2",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 108,
+    "FP": 0,
+    "TN": 48,
+    "FN": 96,
+    "accuracy": 0.6190476190476191,
+    "balanced_accuracy": 0.7647058823529411,
+    "precision": 1.0,
+    "recall": 0.5294117647058824,
+    "f1": 0.6923076923076923,
+    "fpr": 0.0,
+    "auroc": 0.7647058823529411,
+    "average_precision": 0.9103641456582633,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6,
+        "upper": 0.6444444444444445,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5,
+        "upper": 0.5675675675675675,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.7241379310344828,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M3",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 156,
+    "FP": 0,
+    "TN": 48,
+    "FN": 48,
+    "accuracy": 0.8095238095238095,
+    "balanced_accuracy": 0.8823529411764706,
+    "precision": 1.0,
+    "recall": 0.7647058823529411,
+    "f1": 0.8666666666666667,
+    "fpr": 0.0,
+    "auroc": 0.8823529411764706,
+    "average_precision": 0.9551820728291316,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8,
+        "upper": 0.8222222222222222,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.75,
+        "upper": 0.7837837837837838,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8571428571428571,
+        "upper": 0.8787878787878788,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M3_absent",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 96,
+    "FP": 0,
+    "TN": 48,
+    "FN": 108,
+    "accuracy": 0.5714285714285714,
+    "balanced_accuracy": 0.7352941176470589,
+    "precision": 1.0,
+    "recall": 0.47058823529411764,
+    "f1": 0.64,
+    "fpr": 0.0,
+    "auroc": 0.7352941176470589,
+    "average_precision": 0.8991596638655464,
+    "ci": {
+      "accuracy": {
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.43243243243243246,
+        "upper": 0.5,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6037735849056604,
+        "upper": 0.6666666666666666,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M4",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 204,
+    "FP": 0,
+    "TN": 48,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M5",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 55,
+    "FP": 0,
+    "TN": 48,
+    "FN": 149,
+    "accuracy": 0.4087301587301587,
+    "balanced_accuracy": 0.6348039215686274,
+    "precision": 1.0,
+    "recall": 0.2696078431372549,
+    "f1": 0.4247104247104247,
+    "fpr": 0.0,
+    "auroc": 0.7296772875816994,
+    "average_precision": 0.9266598769839762,
+    "ci": {
+      "accuracy": {
+        "lower": 0.4,
+        "upper": 0.4222222222222222,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.25,
+        "upper": 0.2962962962962963,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.4,
+        "upper": 0.45714285714285713,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M6",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 96,
+    "FP": 0,
+    "TN": 48,
+    "FN": 108,
+    "accuracy": 0.5714285714285714,
+    "balanced_accuracy": 0.7352941176470589,
+    "precision": 1.0,
+    "recall": 0.47058823529411764,
+    "f1": 0.64,
+    "fpr": 0.0,
+    "auroc": 0.7469362745098038,
+    "average_precision": 0.9219623164011772,
+    "ci": {
+      "accuracy": {
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.43243243243243246,
+        "upper": 0.5,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6037735849056604,
+        "upper": 0.6666666666666666,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M7",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 179,
+    "FP": 0,
+    "TN": 48,
+    "FN": 25,
+    "accuracy": 0.9007936507936508,
+    "balanced_accuracy": 0.9387254901960784,
+    "precision": 1.0,
+    "recall": 0.8774509803921569,
+    "f1": 0.9347258485639687,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 0.9999999999999999,
+    "ci": {
+      "accuracy": {
+        "lower": 0.7817460317460317,
+        "upper": 0.9886426767676768,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.7303921568627451,
+        "upper": 0.9861204954954955,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8441926345609065,
+        "upper": 0.9930117501546073,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M4_no_C",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 204,
+    "FP": 0,
+    "TN": 48,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M4_no_O",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 108,
+    "FP": 0,
+    "TN": 48,
+    "FN": 96,
+    "accuracy": 0.6190476190476191,
+    "balanced_accuracy": 0.7647058823529411,
+    "precision": 1.0,
+    "recall": 0.5294117647058824,
+    "f1": 0.6923076923076923,
+    "fpr": 0.0,
+    "auroc": 0.7647058823529411,
+    "average_precision": 0.9103641456582634,
+    "ci": {
+      "accuracy": {
+        "lower": 0.6,
+        "upper": 0.6444444444444445,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.5,
+        "upper": 0.5675675675675675,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.6666666666666666,
+        "upper": 0.7241379310344828,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M4_no_P",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 156,
+    "FP": 0,
+    "TN": 48,
+    "FN": 48,
+    "accuracy": 0.8095238095238095,
+    "balanced_accuracy": 0.8823529411764706,
+    "precision": 1.0,
+    "recall": 0.7647058823529411,
+    "f1": 0.8666666666666667,
+    "fpr": 0.0,
+    "auroc": 0.8823529411764706,
+    "average_precision": 0.9551820728291316,
+    "ci": {
+      "accuracy": {
+        "lower": 0.8,
+        "upper": 0.8222222222222222,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 0.75,
+        "upper": 0.7837837837837838,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 0.8571428571428571,
+        "upper": 0.8787878787878788,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  },
+  {
+    "slice": "recovery",
+    "method": "M4_no_U",
+    "coverage": 1.0,
+    "planned": 252,
+    "families": 8,
+    "n": 252,
+    "TP": 204,
+    "FP": 0,
+    "TN": 48,
+    "FN": 0,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "auroc": 1.0,
+    "average_precision": 1.0,
+    "ci": {
+      "accuracy": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "recall": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "fpr": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      },
+      "f1": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "usable": 1000,
+        "families": 8,
+        "replicates": 1000
+      }
+    }
+  }
+]

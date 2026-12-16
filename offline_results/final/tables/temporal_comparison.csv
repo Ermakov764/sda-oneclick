@@ -1,0 +1,5 @@
+﻿method,condition,flags,n,rate
+content_only,temporal_dated,0,60,0.0
+content_only,temporal_current,0,60,0.0
+content_and_date,temporal_dated,0,60,0.0
+content_and_date,temporal_current,60,60,1.0

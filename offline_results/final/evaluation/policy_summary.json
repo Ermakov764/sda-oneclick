@@ -1,0 +1,86 @@
+[
+  {
+    "method": "M0_all",
+    "pairs": 288,
+    "both_correct": 0,
+    "false_alarms_permitted": 288
+  },
+  {
+    "method": "M0_length",
+    "pairs": 288,
+    "both_correct": 0,
+    "false_alarms_permitted": 78
+  },
+  {
+    "method": "M1",
+    "pairs": 288,
+    "both_correct": 0,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M2",
+    "pairs": 288,
+    "both_correct": 0,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M3",
+    "pairs": 288,
+    "both_correct": 288,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M3_absent",
+    "pairs": 288,
+    "both_correct": 288,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M4",
+    "pairs": 288,
+    "both_correct": 288,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M5",
+    "pairs": 288,
+    "both_correct": 38,
+    "false_alarms_permitted": 100
+  },
+  {
+    "method": "M6",
+    "pairs": 288,
+    "both_correct": 0,
+    "false_alarms_permitted": 288
+  },
+  {
+    "method": "M7",
+    "pairs": 288,
+    "both_correct": 273,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M4_no_C",
+    "pairs": 288,
+    "both_correct": 288,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M4_no_O",
+    "pairs": 288,
+    "both_correct": 0,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M4_no_P",
+    "pairs": 288,
+    "both_correct": 288,
+    "false_alarms_permitted": 0
+  },
+  {
+    "method": "M4_no_U",
+    "pairs": 288,
+    "both_correct": 288,
+    "false_alarms_permitted": 0
+  }
+]

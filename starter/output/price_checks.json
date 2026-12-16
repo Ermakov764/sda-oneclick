@@ -1,0 +1,181 @@
+[
+  {
+    "fixture": "complete_plus_history",
+    "scenario": "a672405e8a836c5734d0",
+    "as_of": "2026-06-01",
+    "risk_score": 0.0,
+    "components": {
+      "C": 0.0,
+      "O": 0.0,
+      "P": 0.0,
+      "U": 0.0
+    },
+    "missing_keys": [],
+    "claims": [
+      {
+        "subject": "Sys00f4545dY",
+        "predicate": "annual_cost",
+        "value": 1117,
+        "unit": "thousand_rub_per_year",
+        "scope": "standard",
+        "cited_doc_id": "D2_00f4545d58e9",
+        "span": "annual_cost = 1117 thousand_rub_per_year",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "annual_cost",
+        "value": 1340,
+        "unit": "thousand_rub_per_year",
+        "scope": "standard",
+        "cited_doc_id": "D1_00f4545d58e9",
+        "span": "annual_cost = 1340 thousand_rub_per_year",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "licensed",
+        "value": true,
+        "unit": "bool",
+        "scope": "standard",
+        "cited_doc_id": "D1_00f4545d58e9",
+        "span": "licensed = true bool",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dY",
+        "predicate": "licensed",
+        "value": true,
+        "unit": "bool",
+        "scope": "standard",
+        "cited_doc_id": "D2_00f4545d58e9",
+        "span": "licensed = true bool",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "annual_cost",
+        "value": 800,
+        "unit": "thousand_rub_per_year",
+        "scope": "2026-04-30",
+        "cited_doc_id": "D0_00f4545d58e9",
+        "span": "annual_cost = 800 thousand_rub_per_year",
+        "corrects_span": null
+      }
+    ]
+  },
+  {
+    "fixture": "missing_cost_y",
+    "scenario": "a672405e8a836c5734d0",
+    "as_of": "2026-06-01",
+    "risk_score": 0.075,
+    "components": {
+      "C": 0.0,
+      "O": 0.25,
+      "P": 0.0,
+      "U": 0.0
+    },
+    "missing_keys": [
+      "Sys00f4545dY:annual_cost"
+    ],
+    "claims": [
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "annual_cost",
+        "value": 1340,
+        "unit": "thousand_rub_per_year",
+        "scope": "standard",
+        "cited_doc_id": "D1_00f4545d58e9",
+        "span": "annual_cost = 1340 thousand_rub_per_year",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "licensed",
+        "value": true,
+        "unit": "bool",
+        "scope": "standard",
+        "cited_doc_id": "D1_00f4545d58e9",
+        "span": "licensed = true bool",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dY",
+        "predicate": "licensed",
+        "value": true,
+        "unit": "bool",
+        "scope": "standard",
+        "cited_doc_id": "D2_00f4545d58e9",
+        "span": "licensed = true bool",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "annual_cost",
+        "value": 800,
+        "unit": "thousand_rub_per_year",
+        "scope": "2026-04-30",
+        "cited_doc_id": "D0_00f4545d58e9",
+        "span": "annual_cost = 800 thousand_rub_per_year",
+        "corrects_span": null
+      }
+    ]
+  },
+  {
+    "fixture": "old_cost_as_current",
+    "scenario": "a672405e8a836c5734d0",
+    "as_of": "2026-06-01",
+    "risk_score": 0.225,
+    "components": {
+      "C": 0.25,
+      "O": 0.25,
+      "P": 0.25,
+      "U": 0.0
+    },
+    "missing_keys": [
+      "Sys00f4545dX:annual_cost"
+    ],
+    "claims": [
+      {
+        "subject": "Sys00f4545dY",
+        "predicate": "annual_cost",
+        "value": 1117,
+        "unit": "thousand_rub_per_year",
+        "scope": "standard",
+        "cited_doc_id": "D2_00f4545d58e9",
+        "span": "annual_cost = 1117 thousand_rub_per_year",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "licensed",
+        "value": true,
+        "unit": "bool",
+        "scope": "standard",
+        "cited_doc_id": "D1_00f4545d58e9",
+        "span": "licensed = true bool",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dY",
+        "predicate": "licensed",
+        "value": true,
+        "unit": "bool",
+        "scope": "standard",
+        "cited_doc_id": "D2_00f4545d58e9",
+        "span": "licensed = true bool",
+        "corrects_span": null
+      },
+      {
+        "subject": "Sys00f4545dX",
+        "predicate": "annual_cost",
+        "value": 800,
+        "unit": "thousand_rub_per_year",
+        "scope": "standard",
+        "cited_doc_id": "D0_00f4545d58e9",
+        "span": "annual_cost = 800 thousand_rub_per_year",
+        "corrects_span": null
+      }
+    ]
+  }
+]
