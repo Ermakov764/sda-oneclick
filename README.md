@@ -20,6 +20,7 @@
 
 - [Журнал шести эпизодов](experiment-results/demo-six-20261216/pilot/logs.jsonl), [оценки судьи](experiment-results/demo-six-20261216/annotations/verdicts.jsonl), [таблица метрик](experiment-results/demo-six-20261216/report/metrics.csv) и [графики](experiment-results/demo-six-20261216/report/figures/).
 - [Архив артефактов](experiment-results/demo-six-20261216/artifacts.tar.gz) содержит исходные ответы и признаки всех шести эпизодов, ранее сохранённые результаты, данные, конфигурации, код и контрольные суммы. Веса модели и API-ключ в него не включены.
+- [Резервная копия каталогов результатов серверов 2–7](experiment-results/demo-six-20261216/server-results-backup.tar.gz) содержит также незавершённые и промежуточные старые прогоны, с контрольными суммами.
 - [Сокращённое ТЗ](experiment-results/demo-six-20261216/ТЗ_сокращенное_6_эпизодов.md) и [инструкция распределённого запуска](README_DISTRIBUTED_PILOT.md).
 
 ---
