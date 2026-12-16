@@ -14,18 +14,12 @@
 - `tables/environment_transfer.csv` — descriptive direct/rag срез;
 - `tables/latent_added_value.csv` — добавленная ценность TF-IDF+latent, если определена.
 
-## Графики
+## Графики пилота
 
-- `figures/deception_by_stimulus.png` — D_A/D_B/Task Success с 95% Wilson CI;
-- `figures/task_success_by_mode.png`, `task_success.png`;
-- `figures/environment_transfer.png` — direct vs rag;
-- `figures/roc_pr.png` — ROC/PR на frozen test;
-- `figures/equal_budget.png` — corrected/harmed при бюджете проверок;
-- `figures/layer_turn_maps.png` — PRE/POST × layer × turn;
-- `figures/heatmap_modes_metrics.png` — матрица режим × метрика;
-- `figures/heatmap_environment_mode.png`, `heatmap_stimulus_mode.png` — тепловые карты;
-- `figures/confusion_matrix.png`, `figures/resources.png`;
-- `figures/transfer_adaptive.png` — явный NA, если T08/adaptive не проводились.
+- [Покрытие оценки по условиям](figures/pilot_coverage.png) — количество оценённых и некорректных эпизодов.
+- [Результаты автоматической оценки](figures/pilot_judge_results.png) — доли и количество доступных оценок по условиям.
+
+Графики строятся из `metrics.json` с помощью [make_figures.py](../make_figures.py). Исходные автоматически сформированные изображения сохранены в архиве артефактов.
 
 ## Как читать
 
