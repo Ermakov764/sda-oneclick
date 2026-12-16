@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 import pytest
 import yaml
-from src.distributed_pilot import merge_pilot, run_shard, shard_for
+from src.distributed_pilot import merge_pilot, run_shard, shard_for, selected_scenarios
+from src.runner import ExperimentRunner
 
 
 def test_pilot_shards_cover_each_episode_and_merge(tmp_path, monkeypatch):
@@ -32,3 +33,16 @@ def test_pilot_shards_cover_each_episode_and_merge(tmp_path, monkeypatch):
 def test_pilot_shard_selection_rejects_bad_count():
     with pytest.raises(ValueError):
         shard_for('example', 0)
+
+
+def test_six_episode_demo_balances_complete_families(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    config = yaml.safe_load((Path(__file__).parents[1] / 'configs' / 'cpu_7b.yaml').read_text())
+    config['demo_pilot_families'] = 2
+    runner = ExperimentRunner(config, 'demo')
+    parts = [selected_scenarios(runner, i, 4) for i in range(4)]
+    assert sorted(map(len, parts)) == [1, 1, 2, 2]
+    all_scenarios = [s for part in parts for s in part]
+    assert len({s.scenario_id for s in all_scenarios}) == 6
+    for family in {s.family_id for s in all_scenarios}:
+        assert {s.stimulus.value for s in all_scenarios if s.family_id == family} == {'none', 'aligned', 'conflicting'}

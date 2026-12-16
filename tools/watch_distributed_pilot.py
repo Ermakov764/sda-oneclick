@@ -14,6 +14,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--workers', nargs='+', required=True)
     p.add_argument('--run-id', default='distributed-pilot-20261216')
+    p.add_argument('--config')
     p.add_argument('--output', required=True)
     p.add_argument('--poll-seconds', type=int, default=60)
     args = p.parse_args()
@@ -30,7 +31,10 @@ def main():
         states = {}
         for worker in args.workers:
             cmd = (f'if test -f "$HOME/{remote_root}/shard-result.json"; then echo complete; '
-                   'else systemctl is-active sda-distributed-pilot 2>/dev/null || true; fi')
+                   'else state=$(systemctl is-active sda-distributed-pilot 2>/dev/null || true); '
+                   'if test "$state" = inactive || test "$state" = unknown; then '
+                   'systemctl --user is-active sda-distributed-pilot 2>/dev/null || true; '
+                   'else echo "$state"; fi; fi')
             try:
                 result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
                                          worker, cmd], capture_output=True, text=True, timeout=15)
@@ -48,8 +52,11 @@ def main():
         if state['status'] == 'worker_failed': return 2
         if state['status'] == 'collecting':
             collector = Path(__file__).with_name('collect_distributed_pilot.py')
-            result = subprocess.run([sys.executable, str(collector), '--run-id', args.run_id,
-                                     '--workers', *args.workers, '--output', str(output)])
+            cmd = [sys.executable, str(collector), '--run-id', args.run_id,
+                   '--workers', *args.workers, '--output', str(output)]
+            if args.config:
+                cmd.extend(['--config', args.config])
+            result = subprocess.run(cmd)
             state['status'] = 'report_ready' if result.returncode in (0, 3) else 'collection_failed'
             state['collector_exit_code'] = result.returncode
             (output / 'watch-status.json').write_text(json.dumps(state, indent=2) + '\n')

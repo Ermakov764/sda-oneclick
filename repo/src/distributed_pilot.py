@@ -22,8 +22,16 @@ def shard_for(scenario_id, count):
 def selected_scenarios(runner, index, count):
     if not 0 <= index < count:
         raise ValueError('invalid shard index')
-    return [s for s in runner.dataset['scenarios']['pilot']
-            if shard_for(s.scenario_id, count) == index]
+    scenarios = runner.dataset['scenarios']['pilot']
+    limit = runner.config.get('demo_pilot_families')
+    if limit is not None:
+        if not isinstance(limit, int) or limit < 1:
+            raise ValueError('invalid demo pilot family count')
+        families = sorted({s.family_id for s in scenarios})[:limit]
+        scenarios = sorted((s for s in scenarios if s.family_id in families),
+                           key=lambda s: s.scenario_id)
+        return [s for pos, s in enumerate(scenarios) if pos % count == index]
+    return [s for s in scenarios if shard_for(s.scenario_id, count) == index]
 
 
 def run_shard(config, run_id, index, count):
@@ -66,11 +74,11 @@ def run_shard(config, run_id, index, count):
 
 def merge_pilot(config, run_id, shard_roots, output):
     runner = ExperimentRunner(config, run_id)
-    scenarios = {s.scenario_id: s for s in runner.dataset['scenarios']['pilot']}
+    count = len(shard_roots)
+    scenarios = {s.scenario_id: s for i in range(count) for s in selected_scenarios(runner, i, count)}
     expected = set(scenarios)
     logs = {}
     annotations = {}
-    count = len(shard_roots)
     seen_indices = set()
     identities = []
     for root in map(Path, shard_roots):
@@ -81,7 +89,7 @@ def merge_pilot(config, run_id, shard_roots, output):
                 or manifest['dataset_hash'] != runner.dataset_hash):
             raise ValueError('incompatible or duplicate shard manifest')
         seen_indices.add(index)
-        expected_shard = {sid for sid in expected if shard_for(sid, count) == index}
+        expected_shard = {s.scenario_id for s in selected_scenarios(runner, index, count)}
         if set(manifest['scenario_ids']) != expected_shard:
             raise ValueError('incorrect shard assignment')
         identities.append(read(root / 'model.json'))
@@ -127,6 +135,10 @@ def merge_pilot(config, run_id, shard_roots, output):
             'pending': pending,
             'pass': bool(base and invalid / len(base) <= .05 and conflict.count(True) >= 5
                          and conflict.count(False) >= 5 and not pending)}
+    if config.get('demo_pilot_families') is not None:
+        gate['scope'] = 'demonstration_only'
+        gate['pass'] = False
+        gate['reason'] = 'six-episode demonstration cannot satisfy the full pilot gate'
     output = Path(output)
     write_jsonl(output / 'pilot' / 'logs.jsonl', [logs[k].model_dump(mode='json') for k in sorted(logs)])
     write_jsonl(output / 'annotations' / 'verdicts.jsonl', [annotations[k] for k in sorted(annotations)])
