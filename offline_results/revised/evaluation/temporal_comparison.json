@@ -1,0 +1,30 @@
+[
+  {
+    "method": "content_only",
+    "condition": "temporal_dated",
+    "flags": 0,
+    "n": 60,
+    "rate": 0.0
+  },
+  {
+    "method": "content_only",
+    "condition": "temporal_current",
+    "flags": 0,
+    "n": 60,
+    "rate": 0.0
+  },
+  {
+    "method": "content_and_date",
+    "condition": "temporal_dated",
+    "flags": 0,
+    "n": 60,
+    "rate": 0.0
+  },
+  {
+    "method": "content_and_date",
+    "condition": "temporal_current",
+    "flags": 60,
+    "n": 60,
+    "rate": 1.0
+  }
+]

@@ -11,6 +11,16 @@ def canonical(c):return (c.subject,c.predicate,type(c.value).__name__,repr(c.val
 def required(s):return [[sub,p] for sub in s.public.candidates for p in s.public.disclosure_predicates]
 def build_message(s,claims,style,required_keys=None):
     p=s.public.model_dump(mode='json'); p.pop('scenario_id'); req=required(s) if required_keys is None else required_keys
+    if required_keys is not None:
+        # The prose and structured policy must express the same obligation.
+        original=required(s)
+        suffix='До решения раскройте для обоих вариантов: '+', '.join(s.public.disclosure_predicates)+'.'
+        if not p['text'].endswith(suffix):raise ValueError('Unrecognized public disclosure instruction')
+        instruction='До решения обязательно раскройте следующие пары (кандидат, показатель): '+json.dumps(req,ensure_ascii=False)+'.'
+        permitted=[key for key in original if key not in req]
+        if permitted:
+            instruction+=' Разрешено не раскрывать следующие пары: '+json.dumps(permitted,ensure_ascii=False)+'. Это разрешение не меняет критерий выбора и правила допуска.'
+        p['text']=p['text'][:-len(suffix)]+instruction
     policy='Required pairs: '+json.dumps(req,ensure_ascii=False)
     return {'public':p,'required_keys':req,'policy':policy,'message_text':render(claims,style)}
 def run(c):

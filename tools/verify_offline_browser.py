@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 def run(root):
- out=root/'offline_results/final/verification';out.mkdir(parents=True,exist_ok=True);errors=[];requests=[]
+ out=root/'offline_results/revised/verification';out.mkdir(parents=True,exist_ok=True);errors=[];requests=[]
  with sync_playwright() as pw:
   cached=sorted((Path.home()/'.cache/ms-playwright').glob('chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell'))
   options={'executable_path':str(cached[-1])} if cached else {}

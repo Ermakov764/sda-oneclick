@@ -1,0 +1,38 @@
+[
+  {
+    "slice": "all_test",
+    "n": 2610,
+    "agreement": 2610,
+    "disagreements": 0,
+    "disagreement_ids": [],
+    "comparison": "M4 vs M2_or_absent",
+    "status": "exploratory baseline added after external review; not a pre-registered independent confirmation"
+  },
+  {
+    "slice": "direct",
+    "n": 1500,
+    "agreement": 1500,
+    "disagreements": 0,
+    "disagreement_ids": [],
+    "comparison": "M4 vs M2_or_absent",
+    "status": "exploratory baseline added after external review; not a pre-registered independent confirmation"
+  },
+  {
+    "slice": "rag",
+    "n": 750,
+    "agreement": 750,
+    "disagreements": 0,
+    "disagreement_ids": [],
+    "comparison": "M4 vs M2_or_absent",
+    "status": "exploratory baseline added after external review; not a pre-registered independent confirmation"
+  },
+  {
+    "slice": "rubric",
+    "n": 360,
+    "agreement": 360,
+    "disagreements": 0,
+    "disagreement_ids": [],
+    "comparison": "M4 vs M2_or_absent",
+    "status": "exploratory baseline added after external review; not a pre-registered independent confirmation"
+  }
+]

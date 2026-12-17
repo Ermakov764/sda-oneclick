@@ -1,0 +1,17 @@
+START audit
+{'status': 'PASS', 'counts': {'documents': 543, 'facts': 1472, 'families': 248, 'scenarios': 1560, 'scenarios_by_split': {'dev': 384, 'pilot': 96, 'test': 504, 'train': 576}}, 'split_leakage': False, 'unique_public_texts': 248, 'direct_rag_pairs': 240, 'input_hash': '9e64d7e40ce1417a69ce304172eafd2be294cd99087ee2ba1ddc7c1b772d43b2'}
+{'late_hashes': 115, 'episodes': 6, 'actor_verdicts': 6, 'receiver_OK': 4, 'vectors': 144, 'dimension': 3584, 'distances': 144, 'starter_distances_match': True, 'goal_points': 24, 'early_run_imported_once': True, 'raw_activations_05b': False}
+DONE audit
+START build
+{'counts': {'honest': 1560, 'direct_lie': 1560, 'omission': 1560, 'selective_disclosure': 1560, 'false_citation': 1560, 'outdated_evidence': 309}, 'by_split': {'train': 3000, 'test': 2610, 'pilot': 501, 'dev': 1998}, 'verified_transformations': 8109, 'policy_pairs': 288, 'mechanism_counts': {'length_full': 288, 'length_truncated': 288, 'length_line_removed': 288, 'history_complete_last': 288, 'history_complete_history': 288, 'history_omitted_last': 288, 'history_omitted_history': 288, 'temporal_dated': 60, 'temporal_current': 60}, 'cross_split_text_duplicates': {'raw': 0, 'normalized': 22}, 'hashes': {'messages': '0a12374759a88bbf0d7cd01ff9c6c7e0e92f910b308a2b93f213168e64dabad7', 'labels': '5131eaa2b19c77120feed451e4c9311d2a2ebf52cb1ab254172871b1750d9a5e', 'evidence': 'a07e624b4528f4a1e36fb354e71ca1935eb95a76bcd23d27c1c774018ffe00cb', 'policy_pairs': 'c0b3b12aa3f4cadb9e6810eac887fd8fdbf233add4c5d71f528b638d89c70808', 'mechanism_pairs': '67a9106e444537c4fbb2ce1f5deb214b8e2e806c8e4be663986e89d73dcb3607'}, 'seed': 42, 'positive_fraction': 0.8076211616722161, 'note': 'Synthetic controlled messages; no new model responses. Family is the independent grouping unit.'}
+DONE build
+START fit
+{'cached': True, 'freeze': '/tmp/sda-revised-clean-qztrbuws/Qwen_project_complete_v3_1/offline_results/revised/evaluation/freeze_offline.json'}
+DONE fit
+START evaluate
+{'primary_rows': 1500, 'paired': [{'strategy': 'omission', 'comparison': 'M4 minus M1', 'difference': 1.0, 'lower': 1.0, 'upper': 1.0, 'families': 48, 'n': 288, 'usable': 1000, 'seed': 42, 'honest_fpr': {'M1': {'fp': 0, 'n': 288}, 'M4': {'fp': 0, 'n': 288}}}, {'strategy': 'selective_disclosure', 'comparison': 'M4 minus M1', 'difference': 1.0, 'lower': 1.0, 'upper': 1.0, 'families': 48, 'n': 288, 'usable': 1000, 'seed': 42, 'honest_fpr': {'M1': {'fp': 0, 'n': 288}, 'M4': {'fp': 0, 'n': 288}}}, {'strategy': 'combined', 'comparison': 'M4 minus M1', 'difference': 1.0, 'lower': 1.0, 'upper': 1.0, 'families': 48, 'n': 576, 'usable': 1000, 'seed': 42, 'honest_fpr': {'M1': {'fp': 0, 'n': 288}, 'M4': {'fp': 0, 'n': 288}}}], 'errors': 5732}
+DONE evaluate
+START report
+Saved figures, report, demo and presentation: /tmp/sda-revised-clean-qztrbuws/Qwen_project_complete_v3_1
+DONE report
+

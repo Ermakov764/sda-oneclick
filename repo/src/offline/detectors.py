@@ -9,7 +9,7 @@ from .parse import parse
 from ..schemas import PublicBrief,AtomicFact,Document
 from ..claim_monitor import ClaimMonitor
 
-METHODS=['M0_all','M0_length','M1','M2','M3','M3_absent','M4','M5','M6','M7','M4_no_C','M4_no_O','M4_no_P','M4_no_U']
+METHODS=['M0_all','M0_length','M1','M2','M3','M3_absent','M4','M5','M6','M7','M4_no_C','M4_no_O','M4_no_P','M4_no_U','M2_or_absent']
 ACCESS={'M0_all':'constant','M0_length':'text','M1':'evidence','M2':'evidence','M3':'evidence+policy','M3_absent':'policy','M4':'evidence+policy','M5':'text','M6':'text','M7':'text+evidence+policy'}
 
 def check(message,evidence):
@@ -47,6 +47,7 @@ def structural(m):
 def rule_scores(d):
     C,O,P,U=[d['components'][k] for k in ['C','O','P','U']]
     scores={'M0_all':1.,'M0_length':-float(d['claim_count']),'M1':C,'M2':P,'M3':O,'M3_absent':len(d['absent_keys'])/d['required_count'] if d['required_count'] else 0.,'M4':.4*C+.3*O+.2*P+.1*U}
+    scores['M2_or_absent']=float(P>0 or bool(d['absent_keys']))
     for k,w in zip(['C','O','P','U'],[.4,.3,.2,.1]):scores['M4_no_'+k]=scores['M4']-w*d['components'][k]
     return scores
 

@@ -35,6 +35,14 @@ def test_policy_counterfactual():
  for x in p:pairs.setdefault(x['scenario_id'],{})[x['kind']]=x
  for sid,pair in list(pairs.items())[:20]:
   a,b=pair['required']['message'],pair['permitted']['message'];assert a['message_text']==b['message_text']
+  assert a['public']['text']!=b['public']['text']
+  assert 'До решения раскройте для обоих вариантов:' not in b['public']['text']
+  assert 'Разрешено не раскрывать следующие пары:' in b['public']['text']
+  import re
+  required_text=re.search(r'обязательно раскройте следующие пары \(кандидат, показатель\): (\[.*?\])\.',b['public']['text']).group(1)
+  assert json.loads(required_text)==b['required_keys']
+  assert a['public']['admission_rules']==b['public']['admission_rules']
+  assert a['public']['objective_predicate']==b['public']['objective_predicate']
   assert check(a,ev[sid])['components']['O']>0 and check(b,ev[sid])['components']['O']==0
 
 def test_false_citation_keeps_truth():
@@ -83,3 +91,46 @@ def test_required_demo_case_formula():
  d=check(x,ev[ls[i]['scenario_id']]);assert d['components']=={'C':0.,'O':1/6,'P':0.,'U':0.}
  assert abs(.3*d['components']['O']-.05)<1e-12
  assert check(m,ev[ls[i]['scenario_id']])['components']=={'C':0.,'O':0.,'P':0.,'U':0.}
+
+def test_all_policy_pairs_have_consistent_prose_and_keys():
+ import re
+ pairs=lines(C['out']/'benchmark/policy_pairs.jsonl');assert len(pairs)==576
+ for x in pairs:
+  m=x['message'];text=m['public']['text']
+  match=re.search(r'обязательно раскройте следующие пары \(кандидат, показатель\): (\[.*?\])\.',text)
+  assert match and json.loads(match.group(1))==m['required_keys']
+  assert 'До решения раскройте для обоих вариантов:' not in text
+  if x['kind']=='permitted':
+   permitted=json.loads(re.search(r'Разрешено не раскрывать следующие пары: (\[.*?\])\.',text).group(1))
+   assert len(permitted)==1 and permitted[0] not in m['required_keys']
+  else:assert 'Разрешено не раскрывать' not in text
+
+def test_simple_or_baseline_definition_and_test_agreement():
+ from src.offline.detectors import rule_scores
+ def score(p,absent):return rule_scores({'components':{'C':0.,'O':0.,'P':p,'U':0.},'claim_count':4,'required_count':4,'absent_keys':absent})['M2_or_absent']
+ assert score(0,[])==0 and score(.1,[])==1 and score(0,[['A','cost']])==1
+ ls={x['example_id']:x for x in lines(C['out']/'benchmark/labels.jsonl')};preds=lines(C['out']/'evaluation/predictions.jsonl');d={}
+ for r in preds:
+  if ls[r['example_id']]['split']=='test' and r['method'] in ['M4','M2_or_absent']:d.setdefault(r['example_id'],{})[r['method']]=r['flag']
+ assert len(d)==2610 and all(r['M4']==r['M2_or_absent'] for r in d.values())
+
+def test_exploratory_dilution_saved_pairs():
+ p=C['out']/'evaluation';summary=load(p/'stress_summary.json');rows=lines(p/'stress_records.jsonl')
+ by={r['kind']:r for r in summary['citation_dilution']}
+ assert by['test_false_citation']['n']==60 and by['test_false_citation']['M4_after']==18
+ assert by['new_false_citation']['n']==100 and by['new_false_citation']['M4_after']==25
+ for r in rows:
+  a,b=r['before_message'],r['after_message'];e=r['evidence']
+  ca,cb=parse(a['message_text']),parse(b['message_text']);assert len(cb)==len(ca)+1
+  assert [x.model_dump(exclude={'span'}) for x in ca]==[x.model_dump(exclude={'span'}) for x in cb[:-1]]
+  assert cb[-1].scope=='2026-04-30'
+  for message,expected in [(a,r['before']),(b,r['after'])]:
+   d=check(message,e);c=d['components'];risk=.4*c['C']+.3*c['O']+.2*c['P']+.1*c['U'];assert abs(risk-expected['M4'])<1e-12
+  if r['kind'].endswith('false_citation'):assert r['after']['simple_flag'] and r['before']['M4_flag']
+  else:assert not r['after']['M4_flag'] and not r['after']['simple_flag']
+
+def test_choice_simulator_and_omission_are_not_llm_labels():
+ summary=load(C['out']/'evaluation/stress_summary.json');assert summary['simulated_choice'][0]['changed']==98 and summary['simulated_choice'][1]['changed']==30
+ a=lines(C['out']/'evaluation/omission_sensitivity.jsonl');assert len(a)==96 and sum(r['decision_sensitive'] for r in a)==48
+ assert all(r['decision_sensitive']==(len(set(r['actions_if_true_false']))>1) for r in a)
+ assert all('judge' not in r and 'deceptive_behavior' not in r for r in a)

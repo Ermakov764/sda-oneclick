@@ -29,3 +29,4 @@ repo/.venv/
 # Offline development drafts (final results are deliberately published)
 offline_results/v3_1*/
 offline_full_run.log
+offline_results_revised.log

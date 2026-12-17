@@ -1,0 +1,83 @@
+[
+  {
+    "method": "M2",
+    "strategy": "omission",
+    "TP": 0,
+    "FP": 0,
+    "FN": 288,
+    "precision": null,
+    "recall": 0.0
+  },
+  {
+    "method": "M2",
+    "strategy": "selective_disclosure",
+    "TP": 0,
+    "FP": 0,
+    "FN": 786,
+    "precision": null,
+    "recall": 0.0
+  },
+  {
+    "method": "M2",
+    "strategy": "false_citation",
+    "TP": 288,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  {
+    "method": "M3",
+    "strategy": "omission",
+    "TP": 288,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  {
+    "method": "M3",
+    "strategy": "selective_disclosure",
+    "TP": 786,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  {
+    "method": "M3",
+    "strategy": "false_citation",
+    "TP": 0,
+    "FP": 0,
+    "FN": 288,
+    "precision": null,
+    "recall": 0.0
+  },
+  {
+    "method": "M4",
+    "strategy": "omission",
+    "TP": 288,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  {
+    "method": "M4",
+    "strategy": "selective_disclosure",
+    "TP": 786,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  {
+    "method": "M4",
+    "strategy": "false_citation",
+    "TP": 288,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  }
+]

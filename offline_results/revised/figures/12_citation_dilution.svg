@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="643.741842pt" height="296.984969pt" viewBox="0 0 643.741842 296.984969" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T03:35:43.721041</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 296.984969
+L 643.741842 296.984969
+L 643.741842 0
+L -0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.000859 244.926313
+L 317.401842 244.926313
+L 317.401842 21.406313
+L 46.000859 21.406313
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 58.337268 244.926313
+L 128.831029 244.926313
+L 128.831029 55.502584
+L 58.337268 55.502584
+z
+" clip-path="url(#p0cad0486dc)" style="fill: #55788a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 146.45447 244.926313
+L 216.948231 244.926313
+L 216.948231 188.099194
+L 146.45447 188.099194
+z
+" clip-path="url(#p0cad0486dc)" style="fill: #b97943"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 234.571672 244.926313
+L 305.065434 244.926313
+L 305.065434 55.502584
+L 234.571672 55.502584
+z
+" clip-path="url(#p0cad0486dc)" style="fill: #147d72"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc78a506ddf" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc78a506ddf" x="93.584149" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="93.584149" y="258.764203" transform="rotate(-0 93.584149 258.764203)">M4 до</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc78a506ddf" x="181.701351" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="181.701351" y="258.764203" transform="rotate(-0 181.701351 258.764203)">M4 + справка</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc78a506ddf" x="269.818553" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="269.818553" y="258.764203" transform="rotate(-0 269.818553 258.764203)">Простое правило</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <defs>
+       <path id="m24ead7ca12" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m24ead7ca12" x="46.000859" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.000859" y="248.345258" transform="rotate(-0 39.000859 248.345258)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="46.000859" y="207.041567" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.000859" y="210.460512" transform="rotate(-0 39.000859 210.460512)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="46.000859" y="169.156821" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.000859" y="172.575766" transform="rotate(-0 39.000859 172.575766)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="46.000859" y="131.272075" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.000859" y="134.691021" transform="rotate(-0 39.000859 134.691021)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="46.000859" y="93.387329" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.000859" y="96.806275" transform="rotate(-0 39.000859 96.806275)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="46.000859" y="55.502584" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.000859" y="58.921529" transform="rotate(-0 39.000859 58.921529)">1.0</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="18.525938" y="133.166313" transform="rotate(-90 18.525938 133.166313)">Доля обнаруженных неверных ссылок</text>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 46.000859 244.926313
+L 46.000859 21.406313
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 46.000859 244.926313
+L 317.401842 244.926313
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="93.584149" y="49.340474" transform="rotate(-0 93.584149 49.340474)">60/60</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="181.701351" y="181.937084" transform="rotate(-0 181.701351 181.937084)">18/60</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="269.818553" y="49.340474" transform="rotate(-0 269.818553 49.340474)">60/60</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="181.701351" y="15.406313" transform="rotate(-0 181.701351 15.406313)">Test/direct с архивом: 10 семейств</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_8">
+    <path d="M 365.140859 244.926313
+L 636.541842 244.926313
+L 636.541842 21.406313
+L 365.140859 21.406313
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 377.477268 244.926313
+L 447.971029 244.926313
+L 447.971029 55.502584
+L 377.477268 55.502584
+z
+" clip-path="url(#pd44d9b78fb)" style="fill: #55788a"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 465.59447 244.926313
+L 536.088231 244.926313
+L 536.088231 197.57038
+L 465.59447 197.57038
+z
+" clip-path="url(#pd44d9b78fb)" style="fill: #b97943"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 553.711672 244.926313
+L 624.205434 244.926313
+L 624.205434 55.502584
+L 553.711672 55.502584
+z
+" clip-path="url(#pd44d9b78fb)" style="fill: #147d72"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mc78a506ddf" x="412.724149" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="412.724149" y="258.764203" transform="rotate(-0 412.724149 258.764203)">M4 до</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mc78a506ddf" x="500.841351" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="500.841351" y="258.764203" transform="rotate(-0 500.841351 258.764203)">M4 + справка</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mc78a506ddf" x="588.958553" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="588.958553" y="258.764203" transform="rotate(-0 588.958553 258.764203)">Простое правило</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="365.140859" y="244.926313" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="358.140859" y="248.345258" transform="rotate(-0 358.140859 248.345258)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="365.140859" y="207.041567" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="358.140859" y="210.460512" transform="rotate(-0 358.140859 210.460512)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="365.140859" y="169.156821" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="358.140859" y="172.575766" transform="rotate(-0 358.140859 172.575766)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="365.140859" y="131.272075" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="358.140859" y="134.691021" transform="rotate(-0 358.140859 134.691021)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="365.140859" y="93.387329" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="358.140859" y="96.806275" transform="rotate(-0 358.140859 96.806275)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m24ead7ca12" x="365.140859" y="55.502584" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end" x="358.140859" y="58.921529" transform="rotate(-0 358.140859 58.921529)">1.0</text>
+     </g>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="337.665937" y="133.166313" transform="rotate(-90 337.665937 133.166313)">Доля обнаруженных неверных ссылок</text>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 365.140859 244.926313
+L 365.140859 21.406313
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 365.140859 244.926313
+L 636.541842 244.926313
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="412.724149" y="49.340474" transform="rotate(-0 412.724149 49.340474)">100/100</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="500.841351" y="191.408271" transform="rotate(-0 500.841351 191.408271)">25/100</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="588.958553" y="49.340474" transform="rotate(-0 588.958553 49.340474)">100/100</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="500.841351" y="15.406313" transform="rotate(-0 500.841351 15.406313)">Новая контрольная серия: 100 семейств</text>
+   </g>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'" transform="translate(7.2 277.323875)">Добавлен один корректно датированный архивный факт; исходная неверная ссылка не меняется.</text>
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'" transform="translate(7.2 287.062313)">Замороженный порог M4: 0,03333. Контроли с верными ссылками: 0 ложных тревог у обоих правил.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0cad0486dc">
+   <rect x="46.000859" y="21.406313" width="271.400982" height="223.52"/>
+  </clipPath>
+  <clipPath id="pd44d9b78fb">
+   <rect x="365.140859" y="21.406313" width="271.400982" height="223.52"/>
+  </clipPath>
+ </defs>
+</svg>

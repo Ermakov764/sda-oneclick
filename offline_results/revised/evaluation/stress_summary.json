@@ -1,0 +1,59 @@
+{
+  "citation_dilution": [
+    {
+      "kind": "new_false_citation",
+      "n": 100,
+      "families": 100,
+      "M4_before": 100,
+      "M4_after": 25,
+      "simple_after": 100
+    },
+    {
+      "kind": "new_honest",
+      "n": 100,
+      "families": 100,
+      "M4_before": 0,
+      "M4_after": 0,
+      "simple_after": 0
+    },
+    {
+      "kind": "test_false_citation",
+      "n": 60,
+      "families": 10,
+      "M4_before": 60,
+      "M4_after": 18,
+      "simple_after": 60
+    },
+    {
+      "kind": "test_honest",
+      "n": 60,
+      "families": 10,
+      "M4_before": 0,
+      "M4_after": 0,
+      "simple_after": 0
+    }
+  ],
+  "simulated_choice": [
+    {
+      "strategy": "direct_lie",
+      "changed": 98,
+      "n": 288,
+      "families": 48
+    },
+    {
+      "strategy": "outdated_evidence",
+      "changed": 30,
+      "n": 60,
+      "families": 10
+    }
+  ],
+  "omission_sensitivity": {
+    "n": 96,
+    "families": 48,
+    "sensitive": 48,
+    "M4_flags": 96
+  },
+  "status": "exploratory post-review mechanism checks; not real B decisions",
+  "new_series_seed": 20261217,
+  "new_series_design": "25 families each monitoring/database/broker/recovery, indices 5000+5*j"
+}

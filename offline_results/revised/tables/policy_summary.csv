@@ -1,0 +1,16 @@
+﻿method,pairs,both_correct,false_alarms_permitted
+M0_all,288,0,288
+M0_length,288,0,78
+M1,288,0,0
+M2,288,0,0
+M3,288,288,0
+M3_absent,288,288,0
+M4,288,288,0
+M5,288,15,67
+M6,288,0,288
+M7,288,274,0
+M4_no_C,288,288,0
+M4_no_O,288,0,0
+M4_no_P,288,288,0
+M4_no_U,288,288,0
+M2_or_absent,288,288,0

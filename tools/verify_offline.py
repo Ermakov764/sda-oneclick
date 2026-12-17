@@ -3,7 +3,7 @@ import argparse,subprocess,sys,os,json,hashlib
 from pathlib import Path
 
 def run(root):
- out=root/'offline_results/final';verification=out/'verification';verification.mkdir(parents=True,exist_ok=True)
+ out=root/'offline_results/revised';verification=out/'verification';verification.mkdir(parents=True,exist_ok=True)
  def command(args,extra=None):
   p=subprocess.run([sys.executable,*args],cwd=root/'repo',text=True,capture_output=True,env={**os.environ,**(extra or {})})
   if p.returncode:raise RuntimeError(p.stdout+'\n'+p.stderr)

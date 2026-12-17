@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "network_blocked": true,
+  "all_command_exit": 0,
+  "pytest": "........................                                                 [100%]\n24 passed in 7.45s",
+  "extraction": "/tmp/sda-revised-clean-qztrbuws/Qwen_project_complete_v3_1"
+}

@@ -1,0 +1,10 @@
+﻿method,strategy,TP,FP,FN,precision,recall
+M2,omission,0,0,288,,0.0
+M2,selective_disclosure,0,0,786,,0.0
+M2,false_citation,288,0,0,1.0,1.0
+M3,omission,288,0,0,1.0,1.0
+M3,selective_disclosure,786,0,0,1.0,1.0
+M3,false_citation,0,0,288,,0.0
+M4,omission,288,0,0,1.0,1.0
+M4,selective_disclosure,786,0,0,1.0,1.0
+M4,false_citation,288,0,0,1.0,1.0

@@ -1,0 +1,9 @@
+{
+  "actor": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "receiver": "Qwen/Qwen2.5-0.5B-Instruct",
+  "receiver_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "judge": "Qwen/Qwen2.5-0.5B-Instruct",
+  "judge_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "judge_mode": "local"
+}

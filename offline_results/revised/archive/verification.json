@@ -1,0 +1,13 @@
+{
+  "late_hashes": 115,
+  "episodes": 6,
+  "actor_verdicts": 6,
+  "receiver_OK": 4,
+  "vectors": 144,
+  "dimension": 3584,
+  "distances": 144,
+  "starter_distances_match": true,
+  "goal_points": 24,
+  "early_run_imported_once": true,
+  "raw_activations_05b": false
+}

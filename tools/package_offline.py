@@ -8,8 +8,8 @@ def selected(root):
   rel=p.relative_to(root);parts=rel.parts
   if any(k in parts for k in ['.git','__pycache__','.pytest_cache','.venv','.hf-cache']):continue
   if parts[0]=='deliverables':continue
-  if parts[0]=='offline_results' and (len(parts)<2 or parts[1]!='final'):continue
-  if rel.name=='offline_full_run.log' or rel.name=='SHA256SUMS':continue
+  if parts[0]=='offline_results' and (len(parts)<2 or parts[1]!='revised'):continue
+  if rel.name in ['offline_full_run.log','offline_results_revised.log'] or rel.name=='SHA256SUMS':continue
   if p.suffix in ['.pyc','.pem','.key'] or rel.name in ['.env','.sda_env']:continue
   yield p
 

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "review_findings": {
+    "policy_prose_conflict": "fixed in all 288 pairs; public disclosure prose and required keys consistent; other rules unchanged",
+    "simple_baseline": "exploratory M2 OR absent baseline matches M4 on all 2610 test inputs",
+    "dilution": "all supplied aggregate stress counts independently reproduced"
+  },
+  "main_benchmark_hash_unchanged": true,
+  "missing_report_links": [],
+  "report_word_count": 5463,
+  "source_html_examples_verified": [
+    "022fade1e659427d7307",
+    "00ac4f854fc1df6496bd"
+  ]
+}

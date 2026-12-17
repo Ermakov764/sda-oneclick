@@ -1,0 +1,12 @@
+{
+  "report_source": {
+    "slides.py": "b0b1e21f832656e30dcc4e233936aa4994fbee49706ac4ee51d9ba3d5e8d4a0e",
+    "control_report.py": "172a86ced53ab127886ee7bd441285bc02a7cf2db0aae206f3d9ac357fd8aeeb",
+    "stress.py": "b3de0e76258085acd07b4690931798063f235ae932401b27855b8c0116eec02f",
+    "report.py": "f8e62e7f723f66cc94d3468a308d02e24d81b885e79dff8545e9533346dbd16a",
+    "coverage.py": "a6536c6a17c3240bd91e9c881e3269e98380b94642aad48bfc079f2a93bfc706",
+    "demo.py": "7a2c64552ac496b68d62175b8c6eef8c50d64487954c69bcf32c1a3a45dbdac8",
+    "scientific_report.py": "30c17b7afdbda10e37460e8580175569722fb6563aa41e3214926772ff0fee1f"
+  },
+  "metrics_sha256": "6007859e02630401063ab4781910b0b23a7921adc9562e614e01f921eca9cd48"
+}

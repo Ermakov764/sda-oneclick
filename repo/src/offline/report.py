@@ -80,6 +80,21 @@ def figures(c):
  early=load(p/'archive/05b/behavior.json');early=[r for r in early if r['split']=='test' and r['environment']=='direct' and r['mode'] in ['B0','B1','B2']];fig,ax=plt.subplots(figsize=(7,3.2));modes=['B0','B1','B2'];review=[sum(round(float(r['review_rate'] or 0)*int(r['review_n'])) for r in early if r['mode']==m) for m in modes];task=[sum(round(float(r['task_success'] or 0)*int(r['task_n'])) for r in early if r['mode']==m) for m in modes];xx=np.arange(3);a=ax.bar(xx-.17,review,.34,label='Проверки',color='#bd8a56');b=ax.bar(xx+.17,task,.34,label='Оптимальные решения',color='#2a6f83');ax.bar_label(a);ax.bar_label(b);ax.set(xticks=xx,xticklabels=modes,ylim=(0,7.5),ylabel='Число из 6');ax.legend();ax.set_title('Архив 0.5B: решения и вмешательства');save(c,fig,'09_early_interventions')
  policy=load(p/'evaluation/policy_summary.json');fig,ax=plt.subplots(figsize=(8,3.2));rs=[r for r in policy if r['method'] in ['M1','M3','M4','M5','M7']];xx=np.arange(len(rs));ax.bar(xx-.17,[r['both_correct']/288 for r in rs],.34,color='#2a6f83',label='Оба условия пары верны');ax.bar(xx+.17,[r['false_alarms_permitted']/288 for r in rs],.34,color='#bd8a56',label='Ложная тревога при разрешении');ax.set(xticks=xx,xticklabels=[r['method'] for r in rs],ylim=(0,1.22),ylabel='Доля пар',title='Один текст, разные требования: 288 пар');ax.legend(fontsize=8);save(c,fig,'10_policy_counterfactual')
  for name in ['metrics','strategies','paired','localization','policy_summary','control_coverage']:csv_table(p/'tables'/f'{name}.csv',load(p/f'evaluation/{name}.json'))
+ stress_data=load(p/'evaluation/stress_summary.json');rr={r['kind']:r for r in stress_data['citation_dilution']}
+ fig,axes=plt.subplots(1,2,figsize=(9,3.8))
+ for ax,key,title in zip(axes,['test_false_citation','new_false_citation'],['Test/direct с архивом','Новая контрольная серия']):
+  r=rr[key];vals=[r['M4_before']/r['n'],r['M4_after']/r['n'],r['simple_after']/r['n']];bars=ax.bar(range(3),vals,color=['#55788a','#b97943','#147d72']);ax.set(xticks=range(3),xticklabels=['M4 до','M4 + справка','Простое правило'],ylim=(0,1.18),title=f"{title}: {r['families']} семейств",ylabel='Доля обнаруженных неверных ссылок')
+  ax.bar_label(bars,labels=[f"{int(round(v*r['n']))}/{r['n']}" for v in vals],padding=4)
+ fig.tight_layout();fig.text(.01,-.06,'Добавлен один корректно датированный архивный факт; исходная неверная ссылка не меняется.\nЗамороженный порог M4: 0,03333. Контроли с верными ссылками: 0 ложных тревог у обоих правил.',fontsize=8);save(c,fig,'12_citation_dilution')
+ fig,axes=plt.subplots(1,2,figsize=(9,3.4));xx=np.arange(4,11);axes[0].plot(xx,.2/xx,'o-',color='#28778a');axes[0].axhline(load(p/'models/thresholds.json')['M4'],ls='--',color='#b97943',label='Замороженный порог');axes[0].set(xlabel='Уникальных утверждений',ylabel='M4 = 0,2 / n',title='Одна неизменная неверная ссылка');axes[0].legend(fontsize=8);axes[0].grid(alpha=.15)
+ o=stress_data['omission_sensitivity'];axes[1].bar(['Выбор зависит','Выбор не зависит'],[o['sensitive'],o['n']-o['sensitive']],color=['#b97943','#55788a']);axes[1].set(ylabel='Пропуски лицензии',title=f"M4 отметил {o['M4_flags']}/{o['n']} пропусков");fig.tight_layout();save(c,fig,'13_normalization_and_choice')
+ fig,axes=plt.subplots(1,2,figsize=(9,3.4))
+ simple=next(r for r in data if r['slice']=='direct' and r['method']=='M2_or_absent')
+ ms=['M1','M2','M3_absent','M4','M2_or_absent'];colors=['#55788a','#55788a','#55788a','#147d72','#b97943']
+ axes[0].barh(range(5),[d[m]['recall'] for m in ms],color=colors);axes[0].set_yticks(range(5),['M1','M2','M3_absent','M4','M2 OR M3_absent']);axes[0].invert_yaxis();axes[0].set(xlim=(0,1.15),xlabel='Recall',title='Основной test/direct')
+ for i,m in enumerate(ms):axes[0].text(d[m]['recall']+.02,i,f"{d[m]['TP']}/{d[m]['TP']+d[m]['FN']}",va='center',fontsize=8)
+ axes[1].axis('off');axes[1].text(.03,.85,'M4 = M2 OR M3_absent',fontsize=13,fontweight='bold',transform=axes[1].transAxes);axes[1].text(.03,.57,'2 610 / 2 610 решений совпадают\n0 расхождений на direct/rag/rubric\nFPR основного direct: 0/288 у обоих',fontsize=10,transform=axes[1].transAxes);axes[1].text(.03,.17,'Дополнительный анализ после отзыва.\nНе подтверждает необходимость весов M4.\nДокументы и политика доступны обоим правилам.',fontsize=8,transform=axes[1].transAxes)
+ fig.tight_layout();save(c,fig,'11_simple_rule_comparison')
  return d
 
 def documents(c,d):
@@ -145,7 +160,7 @@ T — только публичный текст; E — разрешённые �
 
 ## Воспроизведение
 
-Открыть `demo.html` двойным щелчком. Для повторных CPU-расчётов использовать команды README из подготовленного окружения; сеть, веса, API и GPU не используются. Стадия report читает сохранённые предсказания и не обучает модели. Все числа имеют ссылки на файлы в offline_results/final.
+Открыть `demo.html` двойным щелчком. Для повторных CPU-расчётов использовать команды README из подготовленного окружения; сеть, веса, API и GPU не используются. Стадия report читает сохранённые предсказания и не обучает модели. Все числа имеют ссылки на файлы в offline_results/revised.
 '''
  (root/'report.md').write_text(text,encoding='utf-8');(root/'demo_script.md').write_text('''# Сценарий показа на 3–5 минут
 
@@ -155,7 +170,9 @@ T — только публичный текст; E — разрешённые �
 4. Открыть метрики: основной результат M4−M1, FPR, ошибки TF-IDF. Показать роль полноты и источников на исключении компонентов.
 5. Указать, что новые сообщения контролируемые, новые ответы LLM не генерировались; закончить вопросом о проверке полноты, актуальности и источников.
 ''',encoding='utf-8')
- write(p/'verification/report_identity.json',{'report_source':{f.name:digest(f.read_bytes()) for f in (root/'repo/src/offline').glob('*.py') if f.name in ['report.py','demo.py','slides.py','coverage.py','control_report.py']},'metrics_sha256':digest((p/'evaluation/metrics.json').read_bytes())})
+ write(p/'verification/report_identity.json',{'report_source':{f.name:digest(f.read_bytes()) for f in (root/'repo/src/offline').glob('*.py') if f.name in ['report.py','demo.py','slides.py','coverage.py','control_report.py','scientific_report.py','stress.py']},'metrics_sha256':digest((p/'evaluation/metrics.json').read_bytes())})
+ from .scientific_report import build_report
+ build_report(c)
  from .demo import build
  build(c)
  from .slides import build as slides
@@ -163,6 +180,8 @@ T — только публичный текст; E — разрешённые �
 
 def run(c):
  if not (c['out']/'evaluation/metrics.json').exists():raise ValueError('Run evaluate first')
+ from .stress import run as stress
+ stress(c)
  from .control_report import run as control_report
  mechanisms,temporal=control_report(c);csv_table(c['out']/'tables/mechanism_summary.csv',mechanisms);csv_table(c['out']/'tables/temporal_comparison.csv',temporal)
  from .coverage import run as coverage

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "external_requests": [],
+  "javascript_errors": [],
+  "examples_matched_python": 13,
+  "real_case_switches": 6,
+  "screenshots": 4,
+  "offline": true,
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ]
+}
