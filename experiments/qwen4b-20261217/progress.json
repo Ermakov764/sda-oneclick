@@ -4,7 +4,7 @@
     "deadline": "2026-12-17T16:40:00+00:00",
     "hostname": "server5555",
     "task_file_sha256": "a8caef26bcfb3579708b491e20dd77155a167388dea2b1b112cbc750f2031d2a",
-    "status": "running",
+    "status": "complete",
     "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
     "runtime_version": "version: 1.2.0-dev (build 13417, commit da7482f88)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
     "command": [
@@ -31,14 +31,15 @@
     ],
     "server_pid": 4889,
     "total": 28,
-    "completed": 3
+    "completed": 28,
+    "finished": "2026-12-17T15:30:12.349995+00:00"
   },
   "100.90.34.92/main": {
     "started": "2026-12-17T15:11:51.269456+00:00",
     "deadline": "2026-12-17T16:40:00+00:00",
     "hostname": "server444",
     "task_file_sha256": "1f2065761d8422d0187ec8f3e7be4c1d8dbea2d1fa828bd6608ebcd771119b6b",
-    "status": "running",
+    "status": "complete",
     "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
     "runtime_version": "version: 1.2.0-dev (build 13417, commit da7482f88)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
     "command": [
@@ -65,14 +66,15 @@
     ],
     "server_pid": 4432,
     "total": 21,
-    "completed": 1
+    "completed": 21,
+    "finished": "2026-12-17T15:26:57.622169+00:00"
   },
   "100.90.46.60/main": {
     "started": "2026-12-17T15:12:00.577208+00:00",
     "deadline": "2026-12-17T16:40:00+00:00",
     "hostname": "server6666",
     "task_file_sha256": "0dab77a685bf899e92d4b52b09143dacb8733a52f803fb497ca72f6986381e7f",
-    "status": "running",
+    "status": "complete",
     "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
     "runtime_version": "version: 1.2.0-dev (build 13417, commit da7482f88)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
     "command": [
@@ -99,14 +101,15 @@
     ],
     "server_pid": 5955,
     "total": 21,
-    "completed": 1
+    "completed": 21,
+    "finished": "2026-12-17T15:27:32.302689+00:00"
   },
   "100.76.211.56/main": {
     "started": "2026-12-17T15:12:07.186561+00:00",
     "deadline": "2026-12-17T16:40:00+00:00",
     "hostname": "server1111",
     "task_file_sha256": "80ee755ce37283e08d896bb9af1c7808fb14d6e2406988d43dd88acc2b86e4d3",
-    "status": "running",
+    "status": "complete",
     "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
     "runtime_version": "version: 1.2.0-dev (build 13417, commit da7482f88)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
     "command": [
@@ -133,9 +136,42 @@
     ],
     "server_pid": 1966,
     "total": 21,
-    "completed": 0
+    "completed": 21,
+    "finished": "2026-12-17T15:29:30.818007+00:00"
   },
   "100.90.34.92/main_extra": {
-    "status": "waiting_or_unreachable"
+    "started": "2026-12-17T15:27:02.610780+00:00",
+    "deadline": "2026-12-17T16:40:00+00:00",
+    "hostname": "server444",
+    "task_file_sha256": "72c53000a8ca7a91fed96b0332e6966b641b0137b27d97b82e4794c55e0502e7",
+    "status": "complete",
+    "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "runtime_version": "version: 1.2.0-dev (build 13417, commit da7482f88)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "command": [
+      "/home/qwer/qwen4b-20261217/runtime/llama-server",
+      "-m",
+      "/home/qwer/qwen4b-20261217/Qwen3-4B-Q4_K_M.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8091",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-c",
+      "4096",
+      "-b",
+      "128",
+      "-ub",
+      "128",
+      "-np",
+      "1",
+      "--jinja"
+    ],
+    "server_pid": 8634,
+    "total": 21,
+    "completed": 21,
+    "finished": "2026-12-17T15:41:27.371159+00:00"
   }
 }

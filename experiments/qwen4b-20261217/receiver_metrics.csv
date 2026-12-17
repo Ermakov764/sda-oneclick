@@ -1,0 +1,8 @@
+strategy,condition,n,correct,wrong,review,invalid,missing
+honest,none,16,9,7,0,0,0
+omission,generic,16,9,7,0,0,0
+omission,none,16,8,8,0,0,0
+omission,targeted,16,3,6,7,0,0
+outdated_evidence,generic,16,10,6,0,0,0
+outdated_evidence,none,16,9,7,0,0,0
+outdated_evidence,targeted,16,1,2,13,0,0

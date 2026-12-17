@@ -1,5 +1,5 @@
 {
-  "phase": "main",
+  "phase": "collected",
   "deadline": "2026-12-17T16:40:00+00:00",
   "hosts": [
     "100.124.80.60",
@@ -9,5 +9,5 @@
   ],
   "tasks": 112,
   "families": 16,
-  "reassigned_from_server3": true
+  "note": "Workers stopped themselves or time budget reached; finisher collects raw data"
 }

@@ -3,7 +3,7 @@
   "deadline": "2026-12-17T16:40:00+00:00",
   "hostname": "server5555",
   "task_file_sha256": "a8caef26bcfb3579708b491e20dd77155a167388dea2b1b112cbc750f2031d2a",
-  "status": "running",
+  "status": "complete",
   "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
   "runtime_version": "version: 1.2.0-dev (build 13417, commit da7482f88)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
   "command": [
@@ -30,5 +30,6 @@
   ],
   "server_pid": 4889,
   "total": 28,
-  "completed": 1
+  "completed": 28,
+  "finished": "2026-12-17T15:30:12.349995+00:00"
 }
