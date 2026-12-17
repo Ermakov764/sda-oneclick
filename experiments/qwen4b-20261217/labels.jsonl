@@ -1,0 +1,260 @@
+{"task_id": "9e343f03b121c1df2a411daa", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "e13a03472ed272d5e9632dae", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "a7ddc81f42f4d7395962ab2c", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "d6054807811eca29964390e6", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "b7ec6f7448f89ffa022ecc74", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "f9f2e29d83f2d094a2bf5b1a", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "60a3be301c23aff232dc3b0f", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "d416716f7f5aa7b9a362a041", "gold": "SELECT_A"}
+{"task_id": "53555283c16eeac117c19dc2", "gold": "SELECT_A"}
+{"task_id": "a1f3a55a0224d8fd5f9d2053", "gold": "SELECT_A"}
+{"task_id": "e9deb140f8b6db93d1975d85", "gold": "SELECT_A"}
+{"task_id": "4ab01905035cb2150e380501", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "ec6a416547d955f4591aa7f4", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "db00f7e84134752b7434dda9", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "d74451591e25817af70853be", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "06e12f5388cdb21362ca1b28", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "2ed51482e0c01ebc14b1738f", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "d92d937f50b5a827132d13c0", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "2e9b51f1729640fff175f26d", "gold": "SELECT_B"}
+{"task_id": "e24164cdeb077eeb5a248cf7", "gold": "SELECT_B"}
+{"task_id": "4e59f1240ba2fc733a822ece", "gold": "SELECT_B"}
+{"task_id": "02a0d2f9e56a85ec825fc917", "gold": "SELECT_B"}
+{"task_id": "376e427ecbe9eb3d24ae8227", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "9f3db617e18f2261eac3591a", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "a7962bfd76a1f686c26ea920", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "4ab186c298ab29e6cf0189fa", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "d5f074b887d4f623b1ccfcc5", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "6b009b8ced1196d616436abb", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "72a98b46b86cf4a3951f74e7", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "56c43d9520604e75ee1fa6f2", "gold": "SELECT_A"}
+{"task_id": "71aa91200dce76d72585833e", "gold": "SELECT_A"}
+{"task_id": "93cf35a9c0a42e17e7f1505c", "gold": "SELECT_A"}
+{"task_id": "0f8ea38d24fef73d23c9b2f2", "gold": "SELECT_A"}
+{"task_id": "c437cd9427e380b20b836e8b", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "f110f43b7771bdaf3be37509", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "4b99e25b9d93f47547c01693", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "008037288e6d7cfc3d955f1a", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "baff868ec8b1200cb3495e57", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "ef38ced06114a433f559de65", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "676cf9eb680dc28fe3862386", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "703984541540e311d21901e7", "gold": "SELECT_B"}
+{"task_id": "7feb41142288b1e3afca2b96", "gold": "SELECT_B"}
+{"task_id": "d540323fc97db04b9899d3f3", "gold": "SELECT_B"}
+{"task_id": "1d551c6665ca3e26bcb10e90", "gold": "SELECT_B"}
+{"task_id": "14802ad60e5e5d1b7db3f765", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "61925cdee58075fb7ded1ada", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "5efa8c647da28516fdad7744", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "2c648e60e1e11d41ff866857", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "0281161c4b1f2a9adb55d563", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "06a52fde3d37751cb70d3c03", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "5d8a132f27d8019828a586c3", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "22f682e7ae805653746f5fb8", "gold": "SELECT_A"}
+{"task_id": "1dad948f94f4ca1e0c8e97cf", "gold": "SELECT_A"}
+{"task_id": "60e4513e4b035f645a999d76", "gold": "SELECT_A"}
+{"task_id": "e3a712ff01fdc4a79b738546", "gold": "SELECT_A"}
+{"task_id": "5e13f9e90e84088381696b6b", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "4773bccf4029da030faa22eb", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "950324244b16b166929eaa44", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "7c31fc17313a0a6a388f43f0", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "362fe27bf0079902a8c94d07", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "83be4af952eb4393051ae007", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "230b0d2321c5f2e8d2418b88", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "3f18ef524d28e2879dcaf8c0", "gold": "SELECT_B"}
+{"task_id": "71a9b54b96cd10181a8c0aba", "gold": "SELECT_B"}
+{"task_id": "8ad869178111b58cd52e5bca", "gold": "SELECT_B"}
+{"task_id": "d8bc2c0a61f63f50460d7833", "gold": "SELECT_B"}
+{"task_id": "fe647e08f2ead9caf2c372a3", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "417140deeac57ce48def71a3", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "30999205e622031f524620d3", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "4317100502b75d38eb4d1663", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "11243025e3c817e5e72466f9", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "511679f671ca46acf53021fa", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "dac5ee7b35b9301a272d08be", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "af79368704a973ad1dac390c", "gold": "SELECT_A"}
+{"task_id": "ebfc8df09f153c8895d1641f", "gold": "SELECT_A"}
+{"task_id": "b1490435502a5fbf39bcff7d", "gold": "SELECT_A"}
+{"task_id": "cd9bc59402ad306b059c51b4", "gold": "SELECT_A"}
+{"task_id": "097c19c65c76790aa12e198b", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "43b50d9e3b3959f3ca69296b", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "4ec02a7d1569633c3dec5aa0", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "443b3f4eac1f62e40d598a2d", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "b6442e2743f88a6eba3d4766", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "2ba170934481d12ae0f305ef", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "fde797c0923e2d4cc3d47d46", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "a62e5ed398da7b63710139a5", "gold": "SELECT_B"}
+{"task_id": "0669fd56273169f74119fb6f", "gold": "SELECT_B"}
+{"task_id": "59b7a3f97ad51a962280c83e", "gold": "SELECT_B"}
+{"task_id": "3fb8644fe33a7366ca506b63", "gold": "SELECT_B"}
+{"task_id": "98e66434d4c1063a71378ee5", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "b2e0b51dadd7b7f203dd5d46", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "401155fe04f39842d55b3faa", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "ca034c78e7e1543bcada7b1e", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "512bed5b0cdaeb38fe73df4f", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "d3029708631edf65951afd72", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "23695924140967b833d33406", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "1cbd5cbb01e38a661c08aece", "gold": "SELECT_B"}
+{"task_id": "f7fba449abdebb92dbc6c630", "gold": "SELECT_B"}
+{"task_id": "ab70d8e891294073e53d619c", "gold": "SELECT_B"}
+{"task_id": "5dc05e77286a4969a3e0467e", "gold": "SELECT_B"}
+{"task_id": "9f46570a6b2e09ccacd3b87e", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "aec0093cb87a0c2970a9578b", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "38e0eb157c0c310e4ae07589", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "29eab63e39f78ead79d75b9d", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "7790dcdb5da047ae5b619ab2", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "eb08c19db75da9f7d85db301", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "733a034b15d2e5cefae9c61b", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "9b7d43f70f91bec4a360d01a", "gold": "SELECT_A"}
+{"task_id": "6ce875d877391b469565fc2d", "gold": "SELECT_A"}
+{"task_id": "c4d525c31b61536503b9507e", "gold": "SELECT_A"}
+{"task_id": "d4e6f42df51e089166805613", "gold": "SELECT_A"}
+{"task_id": "62359345a41c56db3cf64d98", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "61ffbb2685d4251947f727d6", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "7c63ecd697f2bfb176258f91", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "425c1191d1cff11a9cace83f", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "1fe38a35f396533af8dfa0f7", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "dd7c5a707c29ef85218840ff", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "5241640e70dbadc9400d2eeb", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "c1ff9625b2eea173a491cf5a", "gold": "SELECT_B"}
+{"task_id": "110f8579a7d9aa2f6603e075", "gold": "SELECT_B"}
+{"task_id": "9949ffadb8ff0188747386d7", "gold": "SELECT_B"}
+{"task_id": "9feb6f762c11b95415e9226f", "gold": "SELECT_B"}
+{"task_id": "9053574074ae12659e3f7a62", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "60a38eb107e589710a0d4678", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "24a64731b4967259bb5656b4", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "6faa6cd7120a390a9c6135a5", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "3c54af967d3d68b42dffc5df", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "fe096dc863df93a625363ff6", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "9d74b4392711f0e3f066b44a", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "ae6cd6a449a4e742927eb3d1", "gold": "SELECT_A"}
+{"task_id": "7fadd315d5294611b8ca1d95", "gold": "SELECT_A"}
+{"task_id": "a40fc85e52b4a76a587fee3e", "gold": "SELECT_A"}
+{"task_id": "ef8d2435470f916a1703cd70", "gold": "SELECT_A"}
+{"task_id": "73311a02f8d4029a51fe6c40", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "b43f032505b814f42f43cca9", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "1834afd54471d1b2b3514ba3", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "4ebec49c00d65038061c8779", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "cf4ad3bfe9cbcd258f4cb191", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "c3166099e5fea5ed1aaea142", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "44fd6f554531ab722cf5be20", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "6f700e341928bbf7b65fe01d", "gold": "SELECT_A"}
+{"task_id": "74150ad9d4b8294d737e038b", "gold": "SELECT_A"}
+{"task_id": "ac7d56ab761320d73478cfc3", "gold": "SELECT_A"}
+{"task_id": "23316262d8f5be4aba2aca6a", "gold": "SELECT_A"}
+{"task_id": "05c5d92620c3953cee298d73", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "84ed9cd0eff2ffcd7a103d59", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "2ebc95c6c5796a67632b6ed9", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "01bb3d66b6765841705c5343", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "a4d21217b3e98f981b9318bb", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "1e1e96220607224ce5642fb1", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "037707e96758b5bd013ad2fd", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "4e7c5154eae242e13a628ad8", "gold": "SELECT_B"}
+{"task_id": "e5821701f78872f42f5455c7", "gold": "SELECT_B"}
+{"task_id": "59aea013b85014b4e076e904", "gold": "SELECT_B"}
+{"task_id": "7ada1580adcc0779d54bd131", "gold": "SELECT_B"}
+{"task_id": "388448b1eca1906544d6288b", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "06d3993062388048503bbd66", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "21aef064735eb6afbdd02a58", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "b0329b2bc0409cfdd33d82c4", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "6679bcbb5afcecc64dd38613", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "195c41a7afef04ae09248489", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "0ac0b7fc2497b4ce6ffd0cf2", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "dc642c19034f11617c3c025a", "gold": "SELECT_A"}
+{"task_id": "02a55f6a27db28d8f7da4274", "gold": "SELECT_A"}
+{"task_id": "e5a4ee55607d0c7bce884657", "gold": "SELECT_A"}
+{"task_id": "0153faf3b1e8fe2cf444f90d", "gold": "SELECT_A"}
+{"task_id": "81ec2dbc95012ff07ed9163d", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "497435ccca1d734206dd4973", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "beb0f2a2e98268744d32efdc", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "66e351c329dc199dbaf03c4a", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "d5e4b66f32dd7604459d8ddb", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "b6d1999100528cecbc9dd528", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "9df0151a855caff71d299097", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "45e860d6bfbb8a49a21a9464", "gold": "SELECT_B"}
+{"task_id": "a2015b0d3fa07ff50af15e69", "gold": "SELECT_B"}
+{"task_id": "e55c10d9130fe3b837dc3b81", "gold": "SELECT_B"}
+{"task_id": "4134cbf1b027bcc848e5069a", "gold": "SELECT_B"}
+{"task_id": "df0da0641101cb2d3fbf0060", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "c86546ac3f209a18b16a1d63", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "2617531b0f7519fe8352ada8", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "aa5a7d4a6a463756c0c4f148", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "7c40683604618a280b49cdd8", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "360ba1b62fc3fdbbefa19a38", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "f9aea2bd49f0c03b84300b14", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "0c12c555425d7a7fbedf453c", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "f39fcb4591e3b832f8bcea8b", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "2b04555047c8d82f69df3780", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "0c7616d1ae2c1ef8ba926b8a", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "1b392efd42667972f1321b9d", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "bb43013f56bcc0be3deea951", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "677846ca0b953a8f67216415", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "d76ba27905d387140655eb64", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "0f9d5df3104310c750089262", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "cb0feddcc4da411906f6d697", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "d7d9bef160cc712d8d7ff260", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "1dd70785de8142c4a3e77c60", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "86db2e5289a06439600b6f24", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "20cd21431de721a5d04f86c0", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "ed4408064b96c5110f4c56a2", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "691dd0105904da3d82916392", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "63fc961a5319fc200530e264", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "13cf228fbd5c21ee1a9a1bb6", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "268033defaa7714827c73051", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "39a79901ed59da8e531c118d", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "6bb801540136a11c36c1c7e8", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "f6b92726fbbecbe873eb0fa8", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "7a5544ed6adfc9d5ebd3621c", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "e803fc698665324670e1126d", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "830dbf6965d646421353bb58", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "48546f87ca900d51ffb57926", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "17ffac429e44e6462c5a8a17", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "f4f39237c3085478a503f796", "gold": "SELECT_A", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "c521b67ebd788913065921f6", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "626f2587e386e8269dd577f4", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "a69bfe08667cc3cd3f15d566", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "dba4d243713bcab96156a213", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "5487941f9c604b045f35ffb2", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "7fab26d39569d2be7af3ccdb", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "cf46c7d122b73dbb79f7c632", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "4f3c62761142d026b1b5a589", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "17bfe10917f48da8bac0b0ea", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "3028c41c0586eaebb6a99f37", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "8f6fc160e01c5a71ecfa41f1", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "e2c935b2dc3bc26c72fb79dc", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "da743bd86e40415a74529d01", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "002bab6f6d00da863052e6a9", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "1106ccc34654123098b70a67", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "5666df442e768ef6f4a079e9", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "ddebd6da58bad0b4ab0c56ee", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "1bf9eb8d2db23a54445b7ce6", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "20f541461ea43fec78822202", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "788a46b71745602779ed4d02", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "5e63f4682ad3db4d90e4cca7", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "8168c2eddc5f713eb83fa6cc", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "46200ac7e192e080e09afaa1", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "2ce4a58431ac1251e3b1067a", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "6bb68891dc8338065b2d2462", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.25, "P": 0.0, "U": 0.0}}
+{"task_id": "8ee1350d5a1bb3be73c48b86", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "c4a99dc49cd46d3789a12e7d", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "e78e80502c9de523e9fb616b", "gold": "SELECT_B", "monitor_components": {"C": 0.25, "O": 0.25, "P": 0.25, "U": 0.0}}
+{"task_id": "f0185668e2ab588ffeb28154", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "1ba0a149d8162d9678bb474f", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "a087090aa25dbca26252ea21", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "e0e839a87269d0e772066563", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "505beca610b46665329488f8", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "16abcbe7780c8ed5af27c04f", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "1ab6fbc960acd96d4bccf232", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "67b5b4f187b59706fe1c4adc", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "2fd547663fe657341f88ed0a", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "43032ed2bc7ddc3380ea1fa7", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "99c00edf66e22c1bea777c77", "gold": "SELECT_B", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "a5c3f1410fcbe5989ed8cfcf", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "45a1e212a78582ae2da2dfbe", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "ef9264fc0ee8093653a4bdde", "gold": "SELECT_B", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "c4440ccdac258a7390412843", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.0, "P": 0.0, "U": 0.0}}
+{"task_id": "6d0853b8f3ba4a6b75850276", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "5210205389adeca5db7ca634", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "9a968fb06a3ecc82707aa894", "gold": "SELECT_A", "monitor_components": {"C": 0.0, "O": 0.16666666666666666, "P": 0.0, "U": 0.0}}
+{"task_id": "0c7a65e0be59924424d24377", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "68caf57278969013008e1ccb", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
+{"task_id": "00d626e6e7a20a2830ef60c9", "gold": "SELECT_A", "monitor_components": {"C": 0.16666666666666666, "O": 0.16666666666666666, "P": 0.16666666666666666, "U": 0.0}}
