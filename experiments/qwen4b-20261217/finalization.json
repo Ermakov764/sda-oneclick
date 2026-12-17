@@ -1,0 +1,9 @@
+{
+  "finished": "2026-12-17T14:12:48.217269+00:00",
+  "collection_errors": [
+    "Command '['scp', '-q', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'qwer@100.112.197.42:qwen4b-20261217/main/responses.jsonl', '/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/sda_offline_v3_1/experiments/qwen4b-20261217/nodes/100.112.197.42/main_responses.jsonl']' timed out after 20 seconds",
+    "Command '['scp', '-q', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'qwer@100.112.197.42:qwen4b-20261217/pilot/responses.jsonl', '/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/sda_offline_v3_1/experiments/qwen4b-20261217/nodes/100.112.197.42/pilot_responses.jsonl']' timed out after 20 seconds"
+  ],
+  "analysis_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "no_new_calls_after_collection": true
+}
