@@ -50,7 +50,7 @@ def main():
  families=[]
  for t in tasks:
   if t['split']=='test' and t['family_id'] not in families:families.append(t['family_id'])
- for n in [24,16,12,8,4]:
+ for n in [16,12,8,4]:
   fam=set(families[:n]);ts=[t for t in tasks if t['split']=='test' and t['kind']=='receiver' and t['family_id'] in fam]
   estimate=math.ceil(n/len(live))*7*receiver*1.5
   if estimate < (END-time.time()-180)*.8:chosen=(n,ts,estimate);break
@@ -59,7 +59,7 @@ def main():
  # Extra actor work is permitted only as a complete paired block, before outcomes are seen.
  actor_tasks=[t for t in tasks if t['split']=='test' and t['kind']=='actor' and t['family_id'] in set(families[:min(n,12)])]
  actor_estimate=sum(actor*(t['max_tokens']/180) for t in actor_tasks)/len(live)*1.5
- include_actor=estimate+actor_estimate<(END-time.time()-180)*.8
+ include_actor=False # revised time budget: receiver only
  if include_actor:ts+=actor_tasks
  selected_families=[f for f in families if any(t['family_id']==f for t in ts)]
  shards={h:[] for h in live}
