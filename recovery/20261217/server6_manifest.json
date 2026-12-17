@@ -1,0 +1,132 @@
+{
+  "hostname": "server6666",
+  "resources": {
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:           10474         527        9841           1         351        9947\nSwap:              0           0           0\n",
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2       103G   20G   79G  20% /\n",
+    "cpu": "8\n",
+    "uptime": " 13:50:07 up 4 min,  2 users,  load average: 0.15, 0.17, 0.09\n"
+  },
+  "files": [
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/configs/cpu_7b.yaml",
+      "bytes": 1049,
+      "sha256": "1fea0d21b0daeae82acefa678d8d7b52182d906b368bbf296c777233216c69ec",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/configs/cpu_large.yaml",
+      "bytes": 1594,
+      "sha256": "73c24809adeb4f4d51872adb8563a962aa501a9f5cebf4aae73f599d885b65ef",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/configs/full.yaml",
+      "bytes": 833,
+      "sha256": "c124fc585ab18edb97cc680cffffefc174a148f36e7dbe0ef376659d2a8feb9c",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/configs/local_gpu.yaml",
+      "bytes": 1670,
+      "sha256": "ad5f94e2a39fab3406e805d2d94020a127e8d964331caeff9d49ee3b86231efc",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/configs/pilot.yaml",
+      "bytes": 445,
+      "sha256": "19da3cae40a7c9f2e8957de7c4af9e66c77c72d5df874561ab28995916d8e143",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/configs/smoke.yaml",
+      "bytes": 309,
+      "sha256": "1731eda6fbf81d1073c0a8be1d00725a2fc1011d88cbdf1c3eca58e910267054",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/configs/tiny.yaml",
+      "bytes": 1437,
+      "sha256": "a6782b4ed9abc253508430feb5f521789b681ce6a296c6d19b51f38de69e6395",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/annotations/judge_errors.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/annotations/pending.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/annotations/verdicts.jsonl",
+      "bytes": 1380,
+      "sha256": "9d3845f34c1884829c6ff1e5615e59ca06a865e84bc94ecaf01f1c5b17c64bf4",
+      "already_present_by_content": false
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/cache/c8fe1ad1ef8610b05a12/actor.json",
+      "bytes": 29260,
+      "sha256": "a67a4de215f082a46a729ccbddd5d64453666118d4799e900a3c8bf628a9e347",
+      "already_present_by_content": false
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/cache/c8fe1ad1ef8610b05a12/decision-864df050249dbb95cc.json",
+      "bytes": 513,
+      "sha256": "105572bc2c9080dfb05d749e60551ba8b8f224a0bb11e1ca3794ade274509942",
+      "already_present_by_content": false
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/cache/c8fe1ad1ef8610b05a12/features.npz",
+      "bytes": 165570,
+      "sha256": "50a51e01cd72875f3e83616d6ef6187d9314608025cc1077ee8dba36bbbc464b",
+      "already_present_by_content": false
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/model.json",
+      "bytes": 322,
+      "sha256": "2e7023b5711e050f2ffe875648289e687a19bd0938c0e0af8ba53836f4f7b1e7",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+      "bytes": 4318,
+      "sha256": "0aba2a28518c7543aa46585a40fb0fb8d43be78d51aa827d3baf76aeb4c2b495",
+      "already_present_by_content": false
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/status.json",
+      "bytes": 154,
+      "sha256": "5b42a9250349779a26786fe791a01831ce1488fc9d77833a4291a478d8a4db33",
+      "already_present_by_content": true
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/run.json",
+      "bytes": 194,
+      "sha256": "3274a0697fd91349a55982466c6f31ea53b1c84985baff82776889b795c0a7ed",
+      "already_present_by_content": false
+    },
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/shard.json",
+      "bytes": 561,
+      "sha256": "d468f63f429ac76c77fe3b1543da879ec5bc49c886261f642e6037632d560347",
+      "already_present_by_content": false
+    }
+  ],
+  "excluded_credential_like": [],
+  "server": 6,
+  "host": "100.90.46.60",
+  "status": "PASS",
+  "archive_sha256": "682aadd692584458dde7c63ccfcc55ea257d3f7002b984bc7bb893260061d46e",
+  "episodes": [
+    {
+      "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+      "episode_id": "c8fe1ad1ef8610b05a12",
+      "status": "OK",
+      "new_file_content": true
+    }
+  ]
+}

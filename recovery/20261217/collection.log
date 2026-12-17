@@ -1,0 +1,148 @@
+[
+  {
+    "server": 1,
+    "host": "100.76.211.56",
+    "status": "PASS",
+    "files": 122,
+    "new_by_content": 86,
+    "bytes": 1174756,
+    "episodes": [
+      {
+        "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/pilot/logs.jsonl",
+        "episode_id": "3e9d6be780807d0604d4",
+        "status": "INVALID",
+        "new_file_content": true
+      },
+      {
+        "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/pilot/logs.jsonl",
+        "episode_id": "84e3a2efc52564011708",
+        "status": "INVALID",
+        "new_file_content": true
+      },
+      {
+        "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/pilot/logs.jsonl",
+        "episode_id": "e4ee18936d9b9035739b",
+        "status": "OK",
+        "new_file_content": true
+      }
+    ],
+    "resources": {
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:            9424         575        8596           1         496        8849\nSwap:              0           0           0\n",
+      "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        98G   23G   71G  25% /\n",
+      "cpu": "8\n",
+      "uptime": " 13:50:07 up 16 min,  2 users,  load average: 0.02, 0.01, 0.00\n"
+    }
+  },
+  {
+    "server": 2,
+    "host": "100.71.250.48",
+    "status": "FAILED",
+    "error": "ssh: connect to host 100.71.250.48 port 22: Connection timed out\r\n"
+  },
+  {
+    "server": 3,
+    "host": "100.112.197.42",
+    "status": "PASS",
+    "files": 30,
+    "new_by_content": 7,
+    "bytes": 347444,
+    "episodes": [
+      {
+        "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+        "episode_id": "81932ef58d07225bd4bb",
+        "status": "INVALID",
+        "new_file_content": false
+      },
+      {
+        "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+        "episode_id": "a9e0cd363c7da0513632",
+        "status": "OK",
+        "new_file_content": true
+      }
+    ],
+    "resources": {
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:           10615         500       10009           1         352       10115\nSwap:              0           0           0\n",
+      "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2       109G   20G   84G  19% /\n",
+      "cpu": "8\n",
+      "uptime": " 13:50:14 up 7 min,  2 users,  load average: 0.79, 0.42, 0.20\n"
+    }
+  },
+  {
+    "server": 4,
+    "host": "100.90.34.92",
+    "status": "PASS",
+    "files": 29,
+    "new_by_content": 6,
+    "bytes": 745356,
+    "episodes": [
+      {
+        "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+        "episode_id": "3020091ddf37d3a7ea75",
+        "status": "OK",
+        "new_file_content": false
+      },
+      {
+        "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+        "episode_id": "f64cebf46ef6a4aa6aa7",
+        "status": "INVALID",
+        "new_file_content": false
+      }
+    ],
+    "resources": {
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:           10454         540        9670           1         495        9914\nSwap:              0           0           0\n",
+      "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        99G   20G   75G  21% /\n",
+      "cpu": "8\n",
+      "uptime": " 13:50:07 up 6 min,  2 users,  load average: 0.03, 0.03, 0.00\n"
+    }
+  },
+  {
+    "server": 5,
+    "host": "100.124.80.60",
+    "status": "PASS",
+    "files": 31,
+    "new_by_content": 7,
+    "bytes": 347808,
+    "episodes": [
+      {
+        "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+        "episode_id": "a672405e8a836c5734d0",
+        "status": "OK",
+        "new_file_content": false
+      },
+      {
+        "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+        "episode_id": "42715b2cc88218f37469",
+        "status": "OK",
+        "new_file_content": true
+      }
+    ],
+    "resources": {
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:           10001         535        9250           1         463        9466\nSwap:              0           0           0\n",
+      "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2       105G   20G   81G  20% /\n",
+      "cpu": "8\n",
+      "uptime": " 13:50:07 up 5 min,  2 users,  load average: 0.01, 0.01, 0.00\n"
+    }
+  },
+  {
+    "server": 6,
+    "host": "100.90.46.60",
+    "status": "PASS",
+    "files": 18,
+    "new_by_content": 7,
+    "bytes": 175570,
+    "episodes": [
+      {
+        "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+        "episode_id": "c8fe1ad1ef8610b05a12",
+        "status": "OK",
+        "new_file_content": true
+      }
+    ],
+    "resources": {
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:           10474         527        9841           1         351        9947\nSwap:              0           0           0\n",
+      "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2       103G   20G   79G  20% /\n",
+      "cpu": "8\n",
+      "uptime": " 13:50:07 up 4 min,  2 users,  load average: 0.15, 0.17, 0.09\n"
+    }
+  }
+]

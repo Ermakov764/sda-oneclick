@@ -1,0 +1,198 @@
+[
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "bddfa0bfdf120a3a1e23",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "2d752a35ef2990e714be",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "14c993486f29cae0f0f0",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "4f4a610c5c40368072de",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "60e569a325cc189e3c97",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "8980977d8276c4af9819",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "893e4b3a5c9f1eb48abb",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "02df152523ac90132471",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "dd17fc226774ad505e92",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "9913b2b8702c39bb1f41",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "ad81bd699fe1fc368f14",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/development/logs.jsonl",
+    "episode_id": "318d25a83c3241274168",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/pilot/logs.jsonl",
+    "episode_id": "3e9d6be780807d0604d4",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/pilot/logs.jsonl",
+    "episode_id": "84e3a2efc52564011708",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/pilot/logs.jsonl",
+    "episode_id": "e4ee18936d9b9035739b",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/test/logs.jsonl",
+    "episode_id": "e745d77d2da7b659bad4",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/test/logs.jsonl",
+    "episode_id": "719fc796c6c3d093ba4d",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/test/logs.jsonl",
+    "episode_id": "561d76c3656b219b78cf",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/test/logs.jsonl",
+    "episode_id": "4e3fca4887bdf35b9e4c",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/test/logs.jsonl",
+    "episode_id": "55f3f223643fd126039d",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server1.tar.gz",
+    "path": "sda_oneclick/repo/results/reduced-s1-20261214-115237/test/logs.jsonl",
+    "episode_id": "ea5ee55acaadefedda31",
+    "id_already_present": false,
+    "canonical_record_already_present": false
+  },
+  {
+    "server_archive": "server3.tar.gz",
+    "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+    "episode_id": "81932ef58d07225bd4bb",
+    "id_already_present": true,
+    "canonical_record_already_present": true
+  },
+  {
+    "server_archive": "server3.tar.gz",
+    "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+    "episode_id": "a9e0cd363c7da0513632",
+    "id_already_present": true,
+    "canonical_record_already_present": true
+  },
+  {
+    "server_archive": "server4.tar.gz",
+    "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+    "episode_id": "3020091ddf37d3a7ea75",
+    "id_already_present": true,
+    "canonical_record_already_present": true
+  },
+  {
+    "server_archive": "server4.tar.gz",
+    "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+    "episode_id": "f64cebf46ef6a4aa6aa7",
+    "id_already_present": true,
+    "canonical_record_already_present": true
+  },
+  {
+    "server_archive": "server5.tar.gz",
+    "path": "sda-7b-setup/code/sda_oneclick/repo/results/demo-six-20261216/pilot/logs.jsonl",
+    "episode_id": "a672405e8a836c5734d0",
+    "id_already_present": true,
+    "canonical_record_already_present": true
+  },
+  {
+    "server_archive": "server5.tar.gz",
+    "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+    "episode_id": "42715b2cc88218f37469",
+    "id_already_present": true,
+    "canonical_record_already_present": true
+  },
+  {
+    "server_archive": "server6.tar.gz",
+    "path": "sda-7b-setup/code/sda_oneclick/repo/results/distributed-pilot-20261216/pilot/logs.jsonl",
+    "episode_id": "c8fe1ad1ef8610b05a12",
+    "id_already_present": true,
+    "canonical_record_already_present": true
+  }
+]
