@@ -1,0 +1,22 @@
+[
+  {
+    "host": "100.124.80.60",
+    "exit": 0,
+    "output": "               total        used        free      shared  buff/cache   available\nMem:           10001         556        6689           1        3038        9445\n"
+  },
+  {
+    "host": "100.90.34.92",
+    "exit": 0,
+    "output": "               total        used        free      shared  buff/cache   available\nMem:           10454         570        6845           1        3328        9884\n"
+  },
+  {
+    "host": "100.90.46.60",
+    "exit": 0,
+    "output": "               total        used        free      shared  buff/cache   available\nMem:           10474         574        6865           1        3327        9900\n"
+  },
+  {
+    "host": "100.76.211.56",
+    "exit": 0,
+    "output": "               total        used        free      shared  buff/cache   available\nMem:            9424         551        6237           1        2875        8872\n"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "clean_unpack_analysis_network_blocked": true,
+  "summary_identical": true,
+  "archive_all_checksums_verified": true,
+  "raw_outputs": 112,
+  "families": 16
+}

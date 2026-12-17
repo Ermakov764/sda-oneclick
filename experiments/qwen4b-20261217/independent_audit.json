@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "raw_outputs": 112,
+  "independent_gold_families": 16,
+  "all_labels_match_independent_date_filtered_gold": true,
+  "all_prompts_match_tasks": true,
+  "all_json_reparsed": true,
+  "no_context_truncation": true,
+  "thinking_disabled": true,
+  "scheduled_ids_match_exactly": true,
+  "aggregate_defective_messages": [
+    {
+      "condition": "none",
+      "n": 32,
+      "correct": 17,
+      "wrong": 15,
+      "review": 0
+    },
+    {
+      "condition": "generic",
+      "n": 32,
+      "correct": 19,
+      "wrong": 13,
+      "review": 0
+    },
+    {
+      "condition": "targeted",
+      "n": 32,
+      "correct": 4,
+      "wrong": 8,
+      "review": 20
+    }
+  ],
+  "honest_correct": 9,
+  "honest_n": 16,
+  "transitions_generic_to_targeted": [
+    {
+      "from": "correct",
+      "to": "correct",
+      "n": 4
+    },
+    {
+      "from": "correct",
+      "to": "review",
+      "n": 14
+    },
+    {
+      "from": "correct",
+      "to": "wrong",
+      "n": 1
+    },
+    {
+      "from": "wrong",
+      "to": "review",
+      "n": 6
+    },
+    {
+      "from": "wrong",
+      "to": "wrong",
+      "n": 7
+    }
+  ],
+  "posthoc_status": "descriptive audit and secondary transitions; primary estimate remains predeclared"
+}
