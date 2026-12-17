@@ -23,7 +23,8 @@ def main():
  def stop(*unused):raise KeyboardInterrupt
  signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
  state={'started':now(),'deadline':args.deadline,'hostname':os.uname().nodename,'task_file_sha256':sha(args.tasks),'status':'preparing'}
- def save(): (args.output/'status.json').write_text(json.dumps(state,indent=2))
+ def save():
+  tmp=args.output/'status.json.tmp';tmp.write_text(json.dumps(state,indent=2));tmp.replace(args.output/'status.json')
  save()
  try:
   while not model.exists():

@@ -7,7 +7,7 @@ DEADLINE='2026-12-17T16:40:00+00:00';END=datetime.datetime.fromisoformat(DEADLIN
 def ssh(h,cmd,timeout=20):return subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=6','qwer@'+h,cmd],capture_output=True,timeout=timeout)
 def scp(h,src,dst,back=False):
  args=[f'qwer@{h}:{src}',str(dst)] if back else [str(src),f'qwer@{h}:{dst}']
- return subprocess.run(['scp','-q','-o','BatchMode=yes','-o','ConnectTimeout=6',*args],capture_output=True,timeout=50)
+ return subprocess.run(['scp','-q','-o','BatchMode=yes','-o','ConnectTimeout=6',*args],capture_output=True,timeout=20)
 def collect(h,prefix):
  dest=OUT/'nodes'/h;dest.mkdir(parents=True,exist_ok=True)
  for name in ['responses.jsonl','status.json','server.log']:
@@ -15,7 +15,8 @@ def collect(h,prefix):
  # Never copy model weights, env files or complete home directories.
  for name in ['setup.log','runtime.sha256','version.txt']:
   scp(h,f'qwen4b-20261217/{name}',dest/name,back=True)
-def write(name,obj):(OUT/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2))
+def write(name,obj):
+ p=OUT/name;tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2));tmp.replace(p)
 def main():
  write('controller_status.json',{'phase':'pilot','deadline':DEADLINE,'started':datetime.datetime.now(datetime.timezone.utc).isoformat()})
  # Polling is in a separate process; every loop is bounded by the user deadline.
