@@ -1,0 +1,4 @@
+{
+  "error": "TimeoutExpired(['scp', '-q', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', '/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/sda_offline_v3_1/tools/qwen4b_worker.py', 'qwer@100.112.197.42:qwen4b-20261217/'], 20)",
+  "at": "2026-12-17T15:12:27.258588+00:00"
+}

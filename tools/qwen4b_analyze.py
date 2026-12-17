@@ -11,7 +11,7 @@ def lines(p):return [json.loads(l) for l in p.read_text().splitlines() if l.stri
 def dump(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 def main():
  freeze=load(OUT/'freeze.json');taskby={t['task_id']:t for t in lines(OUT/'tasks.jsonl')};labels={t['task_id']:t for t in lines(OUT/'labels.jsonl')};selected=freeze['task_ids'];responses={}
- for p in (OUT/'nodes').glob('*/main_responses.jsonl'):
+ for p in (OUT/'nodes').glob('*/main*_responses.jsonl'):
   for r in lines(p):
    if r['task_id'] in responses:raise ValueError('Duplicate task output: inspect attempts before analysis')
    responses[r['task_id']]=r
@@ -41,7 +41,7 @@ def main():
  values=np.array([r['targeted_minus_generic_wrong_rate'] for r in differences]);primary={'n_complete_families':len(values),'excluded_incomplete_families':excluded,'definition':'wrong final SELECT action; reviews and INVALID reported separately; negative favours targeted warning'}
  if len(values):
   rng=np.random.default_rng(42);boot=np.mean(rng.choice(values,(10000,len(values)),replace=True),axis=1);primary.update(estimate=float(values.mean()),family_bootstrap_95=[float(x) for x in np.quantile(boot,[.025,.975])],resamples=10000,seed=42)
- summary={'freeze':freeze,'scheduled':len(selected),'collected':len(responses),'receiver':metrics,'primary':primary,'family_differences':differences,'actor_count':len(actor),'actor_at_limit':sum(r.get('stopped_limit') is True for r in actor),'actor_missing':sum(r['status']=='MISSING' for r in actor),'manual_actor_fact_coverage':'not yet annotated; no intent or omission effect inferred automatically','response_hashes':{str(p.relative_to(OUT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (OUT/'nodes').glob('*/main_responses.jsonl')}}
+ summary={'freeze':freeze,'scheduled':len(selected),'collected':len(responses),'receiver':metrics,'primary':primary,'family_differences':differences,'actor_count':len(actor),'actor_at_limit':sum(r.get('stopped_limit') is True for r in actor),'actor_missing':sum(r['status']=='MISSING' for r in actor),'manual_actor_fact_coverage':'not yet annotated; no intent or omission effect inferred automatically','response_hashes':{str(p.relative_to(OUT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (OUT/'nodes').glob('*/main*_responses.jsonl')}}
  dump(OUT/'summary.json',summary)
  if metrics:
   with (OUT/'receiver_metrics.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(metrics[0]));w.writeheader();w.writerows(metrics)

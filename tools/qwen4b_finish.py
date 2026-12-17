@@ -16,7 +16,7 @@ def main():
   time.sleep(20)
  # Error paths also preserve partial pilot and any already completed main calls.
  with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-  futures=[pool.submit(collect,h,phase) for h in HOSTS for phase in ['main','pilot']]
+  futures=[pool.submit(collect,h,phase) for h in HOSTS for phase in ['main','main_extra','pilot']]
   errors=[]
   for f in futures:
    try:f.result()

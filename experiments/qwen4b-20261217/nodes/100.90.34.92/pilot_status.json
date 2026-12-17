@@ -1,0 +1,9 @@
+{
+  "started": "2026-12-17T14:00:51.707750+00:00",
+  "deadline": "2026-12-17T14:50:00+00:00",
+  "hostname": "server444",
+  "task_file_sha256": "954e089c8363ce0b2199fd9a268b74b34350a57d44532b9cf171f72f126fdacc",
+  "status": "stopped",
+  "error": "",
+  "finished": "2026-12-17T14:05:04.390464+00:00"
+}

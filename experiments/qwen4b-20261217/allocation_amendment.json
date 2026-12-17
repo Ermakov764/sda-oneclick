@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-17T15:13:47.342657+00:00",
+  "reason": "Server3 passed readiness but SCP worker upload timed out before launch; no main worker was started there",
+  "original_freeze_unchanged": true,
+  "task_ids_unchanged": true,
+  "source_shard": "shard_100.112.197.42.jsonl",
+  "reassigned_host": "100.90.34.92",
+  "extra_output": "main_extra",
+  "schedule": "after existing main queue on server4 finishes; single inference process at a time",
+  "no_selection_based_on_test_answers": true,
+  "deadline_unchanged": "2026-12-17T16:40:00+00:00"
+}
