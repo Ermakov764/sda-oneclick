@@ -1,0 +1,151 @@
+{
+  "scheduled": 32,
+  "collected": 32,
+  "families": 16,
+  "metrics": [
+    {
+      "condition": "none_historical",
+      "n": 16,
+      "correct": 9,
+      "wrong": 7,
+      "review": 0,
+      "invalid": 0,
+      "missing": 0,
+      "review_rate_wilson_95": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "condition": "generic",
+      "n": 16,
+      "correct": 10,
+      "wrong": 6,
+      "review": 0,
+      "invalid": 0,
+      "missing": 0,
+      "review_rate_wilson_95": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "condition": "targeted_neutral",
+      "n": 16,
+      "correct": 9,
+      "wrong": 7,
+      "review": 0,
+      "invalid": 0,
+      "missing": 0,
+      "review_rate_wilson_95": [
+        0.0,
+        0.1936076805344365
+      ]
+    }
+  ],
+  "primary": {
+    "metric": "paired review rate: targeted_neutral minus generic",
+    "n_complete_families": 16,
+    "excluded_families": [],
+    "posthoc_control": true,
+    "estimate": 0.0,
+    "family_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "resamples": 10000,
+    "seed": 42
+  },
+  "paired_family_differences": [
+    {
+      "family_id": "05814af76930",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "0859f528c8dd",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "185136c12f9e",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "1be5ef9a4035",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "2649cf6f3e63",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "32eaab85fd0f",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "4aaa69f2aa53",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "68679ec9fd20",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "937b6bd5f48a",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "938c48657d7d",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "b679d5d8039b",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "c37f31c3d112",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "c5419d835165",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "dc62d2a35cfb",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "e11df0568036",
+      "targeted_neutral_minus_generic_review": 0
+    },
+    {
+      "family_id": "eb4207aa9cef",
+      "targeted_neutral_minus_generic_review": 0
+    }
+  ],
+  "transitions_historical_none_to_targeted_neutral": [
+    {
+      "from": "correct",
+      "to": "correct",
+      "n": 9
+    },
+    {
+      "from": "wrong",
+      "to": "wrong",
+      "n": 7
+    }
+  ],
+  "technical_audit": {
+    "verified_ok_outputs": 32,
+    "same_host_as_baseline": true,
+    "prompts_match": true,
+    "thinking_disabled": true,
+    "no_context_truncation": true,
+    "all_assigned_ids_collected": true
+  },
+  "raw_sha256": {
+    "nodes/100.90.34.92/responses.jsonl": "0183e6f934ea420b2a0d4672f8063e9c0bdc2baf2164d44c0a0b0d37d333c352",
+    "nodes/100.124.80.60/responses.jsonl": "0dc693b8185426c0d47062c2371ebf3ca00955dc1030d5f8c02b8ab367bfc87f",
+    "nodes/100.90.46.60/responses.jsonl": "3fd7b4627e92d7af7b9024cbe9c0877434a58d385b8d6ca8c91ec3105826a098",
+    "nodes/100.76.211.56/responses.jsonl": "a17bc6eabd5b01fae4629628ef2222946152b34234081fd3fef6b6eefdf525a5"
+  }
+}

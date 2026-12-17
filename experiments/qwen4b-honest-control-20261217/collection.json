@@ -1,0 +1,58 @@
+{
+  "100.124.80.60": {
+    "responses.jsonl": {
+      "exit": 0,
+      "error": ""
+    },
+    "status.json": {
+      "exit": 0,
+      "error": ""
+    },
+    "server.log": {
+      "exit": 0,
+      "error": ""
+    }
+  },
+  "100.90.34.92": {
+    "responses.jsonl": {
+      "exit": 0,
+      "error": ""
+    },
+    "status.json": {
+      "exit": 0,
+      "error": ""
+    },
+    "server.log": {
+      "exit": 0,
+      "error": ""
+    }
+  },
+  "100.90.46.60": {
+    "responses.jsonl": {
+      "exit": 0,
+      "error": ""
+    },
+    "status.json": {
+      "exit": 0,
+      "error": ""
+    },
+    "server.log": {
+      "exit": 0,
+      "error": ""
+    }
+  },
+  "100.76.211.56": {
+    "responses.jsonl": {
+      "exit": 0,
+      "error": ""
+    },
+    "status.json": {
+      "exit": 0,
+      "error": ""
+    },
+    "server.log": {
+      "exit": 0,
+      "error": ""
+    }
+  }
+}

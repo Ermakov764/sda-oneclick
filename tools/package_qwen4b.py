@@ -4,15 +4,18 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def build(output):
  selected=list((ROOT/'experiments/qwen4b-20261217').rglob('*'))
+ if (ROOT/'experiments/qwen4b-honest-control-20261217').exists():selected += list((ROOT/'experiments/qwen4b-honest-control-20261217').rglob('*'))
  selected += list((ROOT/'repo/src').rglob('*.py'))
  selected += list((ROOT/'tools').glob('qwen4b_*.py'))+list((ROOT/'tools').glob('test_qwen4b*.py'))+[ROOT/'tools/package_qwen4b.py',ROOT/'research/QWEN4B_CONFIRMATORY_PLAN.md']
  files={str(p.relative_to(ROOT)):p.read_bytes() for p in selected if p.is_file() and '__pycache__' not in p.parts and not p.name.endswith('.tmp')}
  files['README.md']=('''# Qwen3-4B Q4: завершённый опыт 17.12.2026
 
-112 ответов реального получателя на 16 семействах; исходные вопросы, документы,
+Основная серия: 112 ответов на 16 семействах. Дополнительный контроль: 32
+новых ответа на те же 16 семейств (если папка контроля включена). Исходные вопросы, документы,
 метки, сырые JSON, token IDs, prompts, условия и журналы сохранены.
 Откройте experiments/qwen4b-20261217/REPORT.md и receiver_outcomes.png.
 Графики также в PDF/SVG. Независимая сверка: independent_audit.json.
+Контроль: experiments/qwen4b-honest-control-20261217/REPORT.md.
 
 Веса моделей, секреты и окружение не включены. Инференс для проверки результатов
 не требуется. Используйте Python 3.12 и зависимости analysis_requirements.txt.
@@ -20,8 +23,10 @@ def build(output):
 
 python tools/qwen4b_analyze.py
 python tools/qwen4b_review.py
+python tools/qwen4b_honest_analyze.py
 python tools/test_qwen4b_design.py
 python tools/test_qwen4b_analysis.py
+python tools/test_qwen4b_honest_analysis.py
 
 Пилот, изменения технических параметров, переназначение очереди сервера 3 и
 неудачные SSH-попытки не удалены. Новые и старые результаты не объединены.

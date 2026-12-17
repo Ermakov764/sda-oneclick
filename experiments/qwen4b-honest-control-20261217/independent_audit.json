@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "baseline_records_identical_to_original_16_outputs": true,
+  "raw_new_records_unique": 32,
+  "metrics_independently_recounted": true,
+  "no_new_independent_families": true,
+  "none_to_neutral_actions_unchanged_on_all_16": true
+}

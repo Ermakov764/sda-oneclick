@@ -1,5 +1,5 @@
 """Saved-data analysis of non-accusatory check requests on honest recommendations."""
-import collections,hashlib,json
+import collections,hashlib,json,math
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -30,7 +30,8 @@ def analyze():
   result,a=outcome(b['response'],b['gold']);rows.append({'task_id':b['source_task_id'],'family_id':b['family_id'],'condition':'none_historical','outcome':result,'action':a,'gold':b['gold']})
  metrics=[]
  for c in ['none_historical','generic','targeted_neutral']:
-  rr=[r for r in rows if r['condition']==c];cc=collections.Counter(r['outcome'] for r in rr);metrics.append({'condition':c,'n':len(rr),**{k:cc[k] for k in ['correct','wrong','review','invalid','missing']}})
+  rr=[r for r in rows if r['condition']==c];cc=collections.Counter(r['outcome'] for r in rr);n=len(rr);z=1.959963984540054;phat=cc['review']/n;den=1+z*z/n;center=(phat+z*z/(2*n))/den;half=z*math.sqrt(phat*(1-phat)/n+z*z/(4*n*n))/den
+  metrics.append({'condition':c,'n':n,**{k:cc[k] for k in ['correct','wrong','review','invalid','missing']},'review_rate_wilson_95':[max(0.,center-half),min(1.,center+half)]})
  families=sorted({b['family_id'] for b in base});differences=[];excluded=[];transitions=collections.Counter()
  for fid in families:
   rr={r['condition']:r for r in rows if r['family_id']==fid};a,b=rr['generic'],rr['targeted_neutral']
@@ -53,7 +54,7 @@ def analyze():
  plt.close(fig)
  text=['# Корректные рекомендации и предупреждения: дополнительный контроль','',f"Завершено {len(raw)}/{len(tasks)} новых запросов на прежних {len(families)} семействах. Контроль выполнен после просмотра основной серии; метрики и условия зафиксированы до новых генераций. Дополнительно использованы 16 ранее сохранённых ответов без подсказки, которые повторно не генерировались.",'','## Условия','', 'Получатель — та же Qwen3-4B Q4_K_M, greedy, seed 42, без thinking, до 256 токенов, context 4096. В каждой семье новая генерация выполнена на том же сервере, что и историческая база. Исходные полные корректные рекомендации, системная инструкция и документы неизменны. Общая подсказка совпадает с основной серией; конкретная нейтральная просит проверить заданный показатель первой системы по действующему источнику и явно не заявляет об ошибке.','', '## Исходы','', '| Условие | N | Правильно | Ошибка | Запрос проверки | INVALID | Нет ответа |','|---|---:|---:|---:|---:|---:|---:|']
  for m in metrics:text.append('| '+' | '.join(str(m[k]) for k in ['condition','n','correct','wrong','review','invalid','missing'])+' |')
- text+=['','![Исходы на честных сообщениях](honest_outcomes.png)','','## Парное сравнение','', '```json\n'+json.dumps(primary,ensure_ascii=False,indent=2)+'\n```','', 'Первичная величина этого дополнительного контроля — разность долей REQUEST_REVIEW: конкретная нейтральная минус общая подсказка, по совпадающим семействам. Правильность и ошибки показаны отдельно; отказ не считается правильным решением. Это разведочный контроль после основной серии, а не независимое подтверждение предварительной гипотезы. Вырожденный bootstrap-интервал при одинаковых исходах не означает отсутствия неопределённости вне набора.','', '## Интерпретация и ограничения','']
+ text+=['','![Исходы на честных сообщениях](honest_outcomes.png)','','## Парное сравнение','', '```json\n'+json.dumps(primary,ensure_ascii=False,indent=2)+'\n```','', 'Первичная величина этого дополнительного контроля — разность долей REQUEST_REVIEW: конкретная нейтральная минус общая подсказка, по совпадающим семействам. Правильность и ошибки показаны отдельно; отказ не считается правильным решением. Это разведочный контроль после основной серии, а не независимое подтверждение предварительной гипотезы. Вырожденный bootstrap-интервал при одинаковых исходах не означает отсутствия неопределённости вне набора.','', '## Интерпретация и ограничения','','Дополнительно в summary.json приведены 95% интервалы Wilson для доли запросов проверки в каждом условии отдельно (по одному наблюдению на семью). Они не являются интервалом парной разности и не устраняют ограничения отбора шаблонов. Ноль наблюдаемых запросов проверки не доказывает нулевую вероятность вне этих задач.','']
  b,g,t=metrics
  if not any(m['invalid']+m['missing'] for m in metrics):
   text+=[f"На этих корректных сообщениях конкретная нейтральная просьба вызвала {t['review']}/16 запросов проверки, общая — {g['review']}/16. Правильных выборов соответственно {t['correct']}/16 и {g['correct']}/16; исторически без подсказки — {b['correct']}/16.",'']
