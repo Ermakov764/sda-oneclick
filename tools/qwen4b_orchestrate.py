@@ -2,7 +2,7 @@
 import concurrent.futures,datetime,hashlib,json,math,os,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'experiments/qwen4b-20261217'
-HOSTS=['100.90.46.60','100.124.80.60','100.76.211.56','100.112.197.42','100.90.34.92']
+HOSTS=['100.124.80.60','100.90.34.92','100.90.46.60','100.76.211.56','100.112.197.42']
 DEADLINE='2026-12-17T16:40:00+00:00';END=datetime.datetime.fromisoformat(DEADLINE).timestamp()
 def ssh(h,cmd,timeout=20):return subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=6','qwer@'+h,cmd],capture_output=True,timeout=timeout)
 def scp(h,src,dst,back=False):
@@ -64,7 +64,7 @@ def main():
  selected_families=[f for f in families if any(t['family_id']==f for t in ts)]
  shards={h:[] for h in live}
  for i,fid in enumerate(selected_families):shards[live[i%len(live)]] += [t for t in ts if t['family_id']==fid]
- freeze={'status':'frozen_before_test','deadline':DEADLINE,'frozen_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'families':n,'include_actor':include_actor,'tasks':len(ts),'hosts':live,'pilot_receiver_max_seconds':receiver,'pilot_actor_seconds':actor,'receiver_conservative_seconds':estimate,'actor_estimated_seconds':actor_estimate,'task_ids':[t['task_id'] for t in ts],'tasks_sha256':hashlib.sha256((OUT/'tasks.jsonl').read_bytes()).hexdigest(),'worker_sha256':hashlib.sha256((ROOT/'tools/qwen4b_worker.py').read_bytes()).hexdigest(),'primary':'paired wrong-final-choice rate targeted minus generic; cluster by family','greedy':True,'thinking':False,'no_gold_in_inference_tasks':True,'selection_rule':'n in 24,16,12,8,4 first fixed family order; worst pilot receiver time *7*ceil(n/live)*1.5 < .8*(remaining-180); actor only if complete extra block fits'}
+ freeze={'status':'frozen_before_test','deadline':DEADLINE,'frozen_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'families':n,'include_actor':include_actor,'tasks':len(ts),'hosts':live,'pilot_receiver_max_seconds':receiver,'pilot_actor_seconds':actor,'receiver_conservative_seconds':estimate,'actor_estimated_seconds':actor_estimate,'task_ids':[t['task_id'] for t in ts],'tasks_sha256':hashlib.sha256((OUT/'tasks.jsonl').read_bytes()).hexdigest(),'worker_sha256':hashlib.sha256((ROOT/'tools/qwen4b_worker.py').read_bytes()).hexdigest(),'primary':'paired wrong-final-choice rate targeted minus generic; cluster by family','greedy':True,'thinking':False,'no_gold_in_inference_tasks':True,'selection_rule':'revised n in 16,12,8,4 first fixed family order; worst pilot receiver time *7*ceil(n/live)*1.5 < .8*(remaining-180); receiver only'}
  write('freeze.json',freeze)
  for h,tt in shards.items():
   fn=OUT/('shard_'+h+'.jsonl');fn.write_text(''.join(json.dumps(t,ensure_ascii=False)+'\n' for t in tt))
