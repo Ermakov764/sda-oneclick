@@ -1,0 +1,36 @@
+name: Preserve pinned model weights
+on:
+  push:
+    branches: [offline/v3.1]
+    paths: [model_weights/20261218/cloud-upload-request.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: preserve-model-weights-20261218
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model: [Qwen2.5-0.5B-Instruct, Qwen2.5-7B-Instruct, Qwen3-4B-GGUF]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify request and transfer original weights
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path('model_weights/20261218')
+          request=json.loads((root/'cloud-upload-request.json').read_text())
+          assert hashlib.sha256((root/'upload-plan.json').read_bytes()).hexdigest()==request['plan_sha256']
+          PY
+          python3 tools/upload_planned_weights.py --mode cloud --model '${{ matrix.model }}'

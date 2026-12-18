@@ -1,0 +1,5 @@
+{
+  "purpose": "Preserve original public model bytes; no inference",
+  "plan_sha256": "3931b54505f6867a6e58e595e097c2608b3a4f0b7188e7222ffbfe1474d3427f",
+  "release_tag": "model-weights-20261218"
+}
