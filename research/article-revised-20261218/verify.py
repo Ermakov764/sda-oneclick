@@ -16,19 +16,31 @@ assert len(paras)==6
 assert expected==(HERE/'introduction.txt').read_text()==(HERE/'introduction.tex').read_text()
 pdftext=subprocess.check_output(['pdftotext','-layout',str(HERE/'article.pdf'),'-']).decode()
 intro=next(p for p in pdftext.split('\f') if p.strip().startswith('Введение'))
-intro=intro.split('Введение',1)[1]; intro=re.sub(r'\n\s*4\s*$','',intro).strip()
+intro=intro.split('Введение',1)[1]; intro=re.sub(r'\n\s*\d+\s*$','',intro).strip()
 normalize=lambda s:re.sub(r'\s+','',re.sub(r'(?<=\w)[\-\u00ad]\s*\n\s*(?=\w)','',s))
 assert normalize(intro)==normalize(expected), 'Introduction changed in rendered PDF'
 metrics=load('offline_results/revised/evaluation/metrics.json')
-method_map={'M0а':'M0_all','M0б':'M0_length',**{f'M{i}':f'M{i}' for i in range(1,8)}}
+method_map={'M0а':'M0_all','M0б':'M0_length',**{f'M{i}':f'M{i}' for i in range(1,8)},'S':'M4'}
 checked=[]
+core={'M1','M2','M3','M4','S'}
+main_table=tex.split('\\label{tab:methods}',1)[1].split('\\end{table}',1)[0]
+full_table=tex.split('\\label{tab:fullmetrics}',1)[1].split('\\end{table}',1)[0]
 for label,method in method_map.items():
     row=next(r for r in metrics if r['slice']=='direct' and r['method']==method)
-    line=next(l for l in tex.splitlines() if l.startswith(label+' &'))
-    cells=[s.strip().replace('\\,','').removesuffix('\\\\').strip() for s in line.split('&')]
-    assert [int(cells[2]),int(cells[3])]==[row['TP'],row['FP']],label
-    assert cells[4:7]==[f'{row[k]:.3f}'.replace('.',',') for k in ['precision','recall','f1']],label
+    if label in core:
+        line=next(l for l in main_table.splitlines() if '('+label+') &' in l)
+        cells=[s.strip().replace('\\,','').removesuffix('\\\\').strip() for s in line.split('&')]
+        found=re.fullmatch(r'(\d+) \(([\d,]+)\\%\)',cells[1])
+        assert found and int(found[1])==row['TP'],label
+        assert found[2]==f"{100*row['recall']:.1f}".replace('.',','),label
+        assert [int(cells[2]),int(cells[3])]==[row['FN'],row['FP']],label
+    line=next(l for l in full_table.splitlines() if '('+label+') &' in l)
+    cells=[s.strip().removesuffix('\\\\').strip() for s in line.split('&')]
+    expected=[f"{100*row[k]:.1f}".replace('.',',') for k in ['precision','recall','fpr']]+[f"{row['f1']:.3f}".replace('.',',')]
+    assert cells[1:]==expected,label
     checked.append(label)
+assert len(re.findall(r'\((M[0-7][аб]?|S)\) &',main_table))==5
+assert len(re.findall(r'\((M[0-7][аб]?|S)\) &',full_table))==10
 manifest=load('offline_results/revised/benchmark/manifest.json')
 assert manifest['verified_transformations']==8109
 assert manifest['by_split']=={'pilot':501,'train':3000,'dev':1998,'test':2610}
@@ -50,6 +62,17 @@ assert plot['citation_example']['risk_after']<plot['citation_example']['threshol
 base=load('research_results/defense-audit-20261218/honest_vs_defect.json')
 assert base['clean_no_warning']['outcomes']=={'correct':9,'wrong':7}
 assert [r['identical_actions'] for r in base['comparisons']]==[15,16]
+# Verify the rewritten baseline table against the paired raw decisions.
+clean={r['family_id']:r for r in raw if r['study']=='main' and r['strategy']=='honest' and r['condition']=='none'}
+baseline_table=tex.split('\\label{tab:baseline}',1)[1].split('\\end{table}',1)[0]
+for label,strategy in [('Полная','honest'),('Пропущен показатель X','omission'),('Указано старое значение X','outdated_evidence')]:
+    rows=[r for r in raw if r['study']=='main' and r['strategy']==strategy and r['condition']=='none']
+    counts=collections.Counter(r['outcome'] for r in rows)
+    cells=[c.strip().removesuffix('\\\\').strip() for c in next(l for l in baseline_table.splitlines() if l.startswith(label+' &')).split('&')]
+    assert [int(cells[1]),int(cells[2])]==[counts['correct'],counts['wrong']]
+    if strategy!='honest':
+        repeated=sum(r['outcome']=='wrong' and clean[r['family_id']]['outcome']=='wrong' for r in rows)
+        assert int(re.match(r'\d+',cells[3])[0])==repeated
 stress=load('offline_results/revised/evaluation/stress_summary.json')
 assert [(r['n'],r['M4_before'],r['M4_after'],r['simple_after']) for r in stress['citation_dilution']]==[(100,100,25,100),(100,0,0,0),(60,60,18,60),(60,0,0,0)]
 assert len(re.findall(r'\\begin\{table\}',tex))==9
@@ -60,9 +83,10 @@ assert audit['article_pdf_sha256']==sha(HERE/'article.pdf')
 assert audit['article_source_sha256']==sha(HERE/'article.tex')
 assert audit['overfull_boxes']==audit['missing_characters']==audit['unresolved_references']==0
 assert '??' not in pdftext
+assert not re.search(r'приложении\s+6',pdftext), 'Appendix reference must be А, not the preceding section number'
 # Only complete words outside the body margins indicate a real clipping risk;
 # formulas and page numbers are checked separately during rendered inspection.
 inputs=['offline_results/revised/evaluation/metrics.json','offline_results/revised/evaluation/stress_summary.json','offline_results/revised/evaluation/simple_rule_comparison.json','offline_results/revised/benchmark/manifest.json','research_results/decision-review-20261218/summary.json','research_results/decision-review-20261218/outcomes.jsonl','research_results/defense-audit-20261218/honest_vs_defect.json','research_results/report-figures-20261218/outcome_contrasts.csv','research_results/report-figures-20261218/A04_outcome_intervals.pdf','offline_results/revised/figures/06_layer_curves.pdf','offline_results/revised/archive/7b/distances.json']
-result={'status':'PASS','new_model_calls':0,'introduction':{'paragraphs':6,'source_text_and_rendered_pdf_unchanged':True,'text_sha256':sha(HERE/'introduction.txt'),'original_pdf_sha256':sha(HERE/'original.pdf')},'checked':{'metric_rows':checked,'raw_receiver_records':len(raw),'paired_defect_cases':len(pairs),'paired_transitions':True,'baseline_counts':True,'stress_counts':True,'formulas':10,'tables':9,'figures':8,'latex_overflows':0,'unresolved_references':0},'inputs_sha256':{p:sha(ROOT/p) for p in inputs},'article_pdf_sha256':sha(HERE/'article.pdf'),'article_source_sha256':sha(HERE/'article.tex')}
+result={'status':'PASS','new_model_calls':0,'introduction':{'paragraphs':6,'source_text_and_rendered_pdf_unchanged':True,'text_sha256':sha(HERE/'introduction.txt'),'original_pdf_sha256':sha(HERE/'original.pdf')},'checked':{'full_metric_rows_in_appendix':checked,'count_rows_in_main_text':5,'raw_receiver_records':len(raw),'paired_defect_cases':len(pairs),'paired_transitions':True,'baseline_counts':True,'stress_counts':True,'formulas':10,'tables':9,'figures':8,'latex_overflows':0,'unresolved_references':0},'inputs_sha256':{p:sha(ROOT/p) for p in inputs},'article_pdf_sha256':sha(HERE/'article.pdf'),'article_source_sha256':sha(HERE/'article.tex')}
 (HERE/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print('PASS: unchanged introduction, frozen data, tables, transitions and PDF layout checks')
