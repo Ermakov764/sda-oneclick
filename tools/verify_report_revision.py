@@ -43,9 +43,19 @@ def main():
         if row["n"] != transitions.get((row["generic"], row["targeted"]), 0):
             raise ValueError("Review-selection counts do not match raw-derived study")
     text = report.read_text()
-    for name in ("opening.md", "review_selection.md", "next_control.md", "conclusion.md"):
+    for name in ("opening.md", "review_selection.md", "next_control.md", "conclusion.md", "visual_appendix.md"):
         if (ROOT / "research/report_sections" / name).read_text().strip() not in text:
             raise ValueError(f"Report section is missing or changed: {name}")
+    figure_manifest_path = ROOT / "research_results/report-figures-20261218/manifest.json"
+    if sha(figure_manifest_path) != provenance["figure_manifest_sha256"]:
+        raise ValueError("Figure manifest changed")
+    figures = json.loads(figure_manifest_path.read_text())
+    for group in ("input_sha256", "code_sha256", "outputs_sha256"):
+        for path, digest in figures[group].items():
+            if sha(ROOT / path) != digest:
+                raise ValueError(f"Figure source/output changed: {path}")
+    if figures["figure_count"] != 8 or figures["new_model_calls"] != 0:
+        raise ValueError("Unexpected figure count or model calls")
     links = 0
     for target in re.findall(r"\]\(([^)]+)\)", text):
         if target.startswith(("https:", "http:", "#")):
@@ -60,6 +70,7 @@ def main():
         "local_report_links_checked": links, "previous_report_preserved": True,
         "raw_inputs_match_previous_revision": True, "primary_metric_preserved": True,
         "raw_inference_outputs": study["raw_new_calls"], "independent_families": study["distinct_families"],
+        "additional_figures": figures["figure_count"], "figure_formats": figures["formats"],
         "full_rebuild_evidence": "build_verification.json (separate record; not rerun by this checker)",
     }
     (directory / "verification.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")

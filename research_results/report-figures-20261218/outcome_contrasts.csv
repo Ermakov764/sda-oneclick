@@ -1,0 +1,4 @@
+outcome,difference_pp,lower_pp,upper_pp,status
+wrong,-15.625,-34.375,3.125,predeclared primary
+correct,-46.875,-68.75,-25.0,posthoc descriptive secondary
+review,62.5,43.75,81.25,posthoc descriptive secondary

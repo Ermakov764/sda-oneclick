@@ -1,0 +1,6 @@
+study,condition,n,correct,wrong,review
+main_defects,none,32,17,15,0
+main_defects,generic,32,19,13,0
+main_defects,targeted,32,4,8,20
+honest_control,generic,16,10,6,0
+honest_control,targeted_neutral,16,9,7,0

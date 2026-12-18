@@ -46,4 +46,8 @@ def integrate(root, text):
     anchor = "## 12. Заключение"
     if text.count(anchor) != 1:
         raise ValueError("Conclusion section missing or ambiguous")
-    return text[:text.index(anchor)] + (sections / "conclusion.md").read_text()
+    result = text[:text.index(anchor)] + (sections / "conclusion.md").read_text()
+    appendix = sections / "visual_appendix.md"
+    if appendix.exists():
+        result = result.rstrip() + "\n\n" + appendix.read_text()
+    return result

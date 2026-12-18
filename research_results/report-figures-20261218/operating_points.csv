@@ -1,0 +1,4 @@
+condition,n,final_choices,wrong,coverage,error_given_choice
+none,32,32,15,1.0,0.46875
+generic,32,32,13,1.0,0.40625
+targeted,32,12,8,0.375,0.6666666666666666

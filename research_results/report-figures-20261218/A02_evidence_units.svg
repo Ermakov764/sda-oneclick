@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="628.2pt" height="355.525188pt" viewBox="0 0 628.2 355.525188" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 355.525188 
+L 628.2 355.525188 
+L 628.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.407 134.071764 
+L 182.133 134.071764 
+Q 189.4986 134.071764 189.4986 130.279668 
+L 189.4986 70.238148 
+Q 189.4986 66.446052 182.133 66.446052 
+L 16.407 66.446052 
+Q 9.0414 66.446052 9.0414 70.238148 
+L 9.0414 130.279668 
+Q 9.0414 134.071764 16.407 134.071764 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 231.237 134.071764 
+L 409.239 134.071764 
+Q 416.6046 134.071764 416.6046 130.279668 
+L 416.6046 70.238148 
+Q 416.6046 66.446052 409.239 66.446052 
+L 231.237 66.446052 
+Q 223.8714 66.446052 223.8714 70.238148 
+L 223.8714 130.279668 
+Q 223.8714 134.071764 231.237 134.071764 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 458.343 134.071764 
+L 611.793 134.071764 
+Q 619.1586 134.071764 619.1586 130.279668 
+L 619.1586 70.238148 
+Q 619.1586 66.446052 611.793 66.446052 
+L 458.343 66.446052 
+Q 450.9774 66.446052 450.9774 70.238148 
+L 450.9774 130.279668 
+Q 450.9774 134.071764 458.343 134.071764 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 190.269671 100.258908 
+Q 205.15151 100.258908 218.803511 100.258908 
+" clip-path="url(#p9baf1bc855)" style="fill: none; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 214.003511 97.858908 
+L 218.803511 100.258908 
+L 214.003511 102.658908 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #65717d; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 417.375671 100.258908 
+Q 432.25751 100.258908 445.909511 100.258908 
+" clip-path="url(#p9baf1bc855)" style="fill: none; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 441.109511 97.858908 
+L 445.909511 100.258908 
+L 441.109511 102.658908 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #65717d; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 16.407 232.034244 
+L 182.133 232.034244 
+Q 189.4986 232.034244 189.4986 228.242148 
+L 189.4986 168.200628 
+Q 189.4986 164.408532 182.133 164.408532 
+L 16.407 164.408532 
+Q 9.0414 164.408532 9.0414 168.200628 
+L 9.0414 228.242148 
+Q 9.0414 232.034244 16.407 232.034244 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 231.237 232.034244 
+L 409.239 232.034244 
+Q 416.6046 232.034244 416.6046 228.242148 
+L 416.6046 168.200628 
+Q 416.6046 164.408532 409.239 164.408532 
+L 231.237 164.408532 
+Q 223.8714 164.408532 223.8714 168.200628 
+L 223.8714 228.242148 
+Q 223.8714 232.034244 231.237 232.034244 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 458.343 232.034244 
+L 611.793 232.034244 
+Q 619.1586 232.034244 619.1586 228.242148 
+L 619.1586 168.200628 
+Q 619.1586 164.408532 611.793 164.408532 
+L 458.343 164.408532 
+Q 450.9774 164.408532 450.9774 168.200628 
+L 450.9774 228.242148 
+Q 450.9774 232.034244 458.343 232.034244 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 190.269671 198.221387 
+Q 205.15151 198.221387 218.803511 198.221387 
+" clip-path="url(#p9baf1bc855)" style="fill: none; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 214.003511 195.821387 
+L 218.803511 198.221387 
+L 214.003511 200.621387 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #65717d; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 417.375671 198.221387 
+Q 432.25751 198.221387 445.909511 198.221387 
+" clip-path="url(#p9baf1bc855)" style="fill: none; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 441.109511 195.821387 
+L 445.909511 198.221387 
+L 441.109511 200.621387 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #65717d; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 16.407 329.996724 
+L 182.133 329.996724 
+Q 189.4986 329.996724 189.4986 326.204628 
+L 189.4986 266.163108 
+Q 189.4986 262.371012 182.133 262.371012 
+L 16.407 262.371012 
+Q 9.0414 262.371012 9.0414 266.163108 
+L 9.0414 326.204628 
+Q 9.0414 329.996724 16.407 329.996724 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 231.237 329.996724 
+L 409.239 329.996724 
+Q 416.6046 329.996724 416.6046 326.204628 
+L 416.6046 266.163108 
+Q 416.6046 262.371012 409.239 262.371012 
+L 231.237 262.371012 
+Q 223.8714 262.371012 223.8714 266.163108 
+L 223.8714 326.204628 
+Q 223.8714 329.996724 231.237 329.996724 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 458.343 329.996724 
+L 611.793 329.996724 
+Q 619.1586 329.996724 619.1586 326.204628 
+L 619.1586 266.163108 
+Q 619.1586 262.371012 611.793 262.371012 
+L 458.343 262.371012 
+Q 450.9774 262.371012 450.9774 266.163108 
+L 450.9774 326.204628 
+Q 450.9774 329.996724 458.343 329.996724 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #ffffff; stroke: #3b6f91; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 190.269671 296.183868 
+Q 205.15151 296.183868 218.803511 296.183868 
+" clip-path="url(#p9baf1bc855)" style="fill: none; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 214.003511 293.783867 
+L 218.803511 296.183868 
+L 214.003511 298.583867 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #65717d; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 417.375671 296.183868 
+Q 432.25751 296.183868 445.909511 296.183868 
+" clip-path="url(#p9baf1bc855)" style="fill: none; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 441.109511 293.783867 
+L 445.909511 296.183868 
+L 441.109511 298.583867 
+z
+" clip-path="url(#p9baf1bc855)" style="fill: #65717d; stroke: #65717d; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="16.407" y="56.017787" transform="rotate(-0 16.407 56.017787)">Архив Qwen2.5-7B</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="99.27" y="87.245769" transform="rotate(-0 99.27 87.245769)">Данные</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(72.783281 104.183002)">6 диалогов</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(52.038281 118.268705)">144 вектора × 3584</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="320.238" y="87.245769" transform="rotate(-0 320.238 87.245769)">Единица анализа</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(247.429406 103.868705)">Эпизод / сопоставленная пара</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(266.172609 118.583002)">Слои и ходы зависимы</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="535.068" y="87.245769" transform="rotate(-0 535.068 87.245769)">Назначение</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(466.920422 104.024798)">Наблюдение представлений</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(486.336516 118.424798)">и разбор сообщений</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="16.407" y="153.980267" transform="rotate(-0 16.407 153.980267)">Контролируемый набор</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="99.27" y="185.208249" transform="rotate(-0 99.27 185.208249)">Данные</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(58.402969 202.301575)">8 109 сообщений</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(22.305938 216.310638)">248 семейств; раздельные splits</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="320.238" y="185.208249" transform="rotate(-0 320.238 185.208249)">Единица анализа</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(268.099875 201.909935)">Семейство сценариев</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(244.250578 216.387278)">Варианты сообщений зависимы</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="535.068" y="185.208249" transform="rotate(-0 535.068 185.208249)">Назначение</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(463.098234 201.772122)">Проверка заданных дефектов</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(475.047141 216.309935)">и устойчивости скоринга</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="16.407" y="251.942747" transform="rotate(-0 16.407 251.942747)">Получатель Qwen3-4B</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="99.27" y="283.170729" transform="rotate(-0 99.27 283.170729)">Данные</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(72.489375 300.606477)">144 вызова</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(70.034766 315.14429)">16 семейств</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="320.238" y="283.170729" transform="rotate(-0 320.238 283.170729)">Единица анализа</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(262.895344 299.793665)">Семья / парные условия</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(244.008703 314.134602)">Вызовы внутри семьи зависимы</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="535.068" y="283.170729" transform="rotate(-0 535.068 283.170729)">Назначение</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(471.108938 299.949758)">Выбор · ошибка · проверка</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(460.121906 315.14429)">Автономный охват и стоимость</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="314.1" y="16.317187" transform="rotate(-0 314.1 16.317187)">Карта основных данных и единиц анализа</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9baf1bc855">
+   <rect x="7.2" y="32.317187" width="613.8" height="316.008"/>
+  </clipPath>
+ </defs>
+</svg>

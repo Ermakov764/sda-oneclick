@@ -2,7 +2,7 @@
   "status": "PASS",
   "network_connections_blocked_during_report_rebuild": true,
   "two_rebuilds_report_identical": true,
-  "report_sha256": "51788a9c3c867a1b7e3973502729790898f8456e1bb84dc1ba82ddc80cc31af5",
+  "report_sha256": "fd0f013294e9c7a7957c68232d473d3188ad9ad0c5102d2b83ed0f97aedd88e5",
   "protected_analytical_files_identical": 70,
   "protected_files": [
     "offline_results/revised/evaluate_identity.json",
@@ -81,5 +81,7 @@
   "plots_in_live_repository_reused_without_modification": true,
   "environment": {
     "python": "3.12.3"
-  }
+  },
+  "additional_figures": 8,
+  "figure_files_byte_identical_on_second_rebuild": true
 }

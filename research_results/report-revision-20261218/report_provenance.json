@@ -1,18 +1,21 @@
 {
-  "report_sha256": "51788a9c3c867a1b7e3973502729790898f8456e1bb84dc1ba82ddc80cc31af5",
+  "report_sha256": "fd0f013294e9c7a7957c68232d473d3188ad9ad0c5102d2b83ed0f97aedd88e5",
   "report_sources_sha256": {
-    "tools/synthesize_decision_study.py": "665b427f7dc620a474cb24b622da0c5ca2320e3f6acf1f8adbd3bd764512771d",
-    "tools/verify_report_revision.py": "db6fa71c2aca4ef58060a536f412cc87d2e9e34d61afb58934017d05dd06eea9",
+    "tools/synthesize_decision_study.py": "c41c1e1a2166f7f91d61bdaddcc94914dbae2a66377176c074c6cfc06518eae9",
+    "tools/verify_report_revision.py": "dac3c098489807acda5d631f9acc46330014f0751b7bbcd332b3d9934d748bed",
     "repo/src/offline/decision_study.py": "a6bb686af0b1e6a9fee8c4c35ab69a49c6cc5cdc5738de72c6fbc6dd9e572697",
     "repo/src/offline/scientific_report.py": "dea074aee7db853156d7894eab3640983f72fe42e58867f5adb1fb9104596f78",
-    "repo/src/offline/report_revision.py": "183cc09f6a92072e832c152ee3c78819e20544fa3981b2e15bb8bd021032974c",
+    "repo/src/offline/report_revision.py": "eb4df0f5228f886d06c461fe2afe6126430fae637c60356bb0857e787d57464e",
+    "repo/src/offline/report_figures.py": "102b84aa362daedb2143b4c2285a2a9feabaa810546cd3f4dde56c534b9745e8",
+    "tools/build_report_figures.py": "ddd70fb4aadadc31cf43b006195555c9a16cca3d54f27e81514dacbc7d7da858",
     "tools/analyze_review_selection.py": "f73248382e3133b1eba7689a63623b079c79fd010c2bd0f4721ee706305293e2",
     "research_results/lecture-review-20261218/review_selection.json": "88bbe5e18cbafe4f7b3c17eadc7649d55154119beb64e0c890e9833019096d57",
     "research/NEXT_CONTROL_PROTOCOL.md": "23bfb9da9d435426d5b13f8b7269fc00510356c141f489ade98be6c4063ccc8f",
     "research/report_sections/conclusion.md": "0da160459d23dfbdfbf08b7475e8736ccedc9f2a2517fd6d365abd257e3b6c99",
     "research/report_sections/next_control.md": "8384bdb47d8b5bc8072c222656cd95e337448ab668b230dce943bfc476e45cb2",
     "research/report_sections/opening.md": "79490353eebb42c67dad7935f25c9e17b765a15ec3b30e925ed833fe0b8161e6",
-    "research/report_sections/review_selection.md": "f68e70faad3c1031351c51071ae6f236f51e8a0feb5fe262049d4f2096bbd425"
+    "research/report_sections/review_selection.md": "f68e70faad3c1031351c51071ae6f236f51e8a0feb5fe262049d4f2096bbd425",
+    "research/report_sections/visual_appendix.md": "1bb12d890a62c7aaef1e62d3cdc1abd6130c8a7b0932fb840d3f0caf0b16ba41"
   },
   "raw_inputs_sha256": {
     "experiments/qwen4b-20261217/freeze.json": "e2e89304314170cf10e4a794f62ca75d23c80cbb9cd26513a9f556399904a5eb",
@@ -32,7 +35,7 @@
     "experiments/qwen4b-honest-control-20261217/nodes/100.90.34.92/responses.jsonl": "0183e6f934ea420b2a0d4672f8063e9c0bdc2baf2164d44c0a0b0d37d333c352",
     "experiments/qwen4b-honest-control-20261217/nodes/100.90.46.60/responses.jsonl": "3fd7b4627e92d7af7b9024cbe9c0877434a58d385b8d6ca8c91ec3105826a098"
   },
-  "local_links_checked": 73,
+  "local_links_checked": 89,
   "missing_links": [],
   "new_inference_calls": 0,
   "revision": "research framing, related work and descriptive review-selection analysis; original results unchanged",
@@ -63,5 +66,6 @@
     "offline_results/revised/models/thresholds.json": "1cfb9abaffcc21df084ac1d7acf7837e2560c478d4fdb6c41b3151a41841c2f8",
     "research_results/decision-review-20261218/outcomes.jsonl": "c8484efc087950bf3050ee27697653bd6e7b132ba5ca8f7c9ae267028e12aa07",
     "research_results/decision-review-20261218/summary.json": "a7fa9947653108f3782e7ab16413c8afcdd85d41b28c8fa071427873d1b8a983"
-  }
+  },
+  "figure_manifest_sha256": "ddecd8c6be78c4f891c89cf9a03056c6da17785a4856b295ca55780d03486d2a"
 }

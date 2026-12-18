@@ -1,0 +1,58 @@
+{
+  "new_model_calls": 0,
+  "input_sha256": {
+    "research_results/decision-review-20261218/summary.json": "a7fa9947653108f3782e7ab16413c8afcdd85d41b28c8fa071427873d1b8a983",
+    "research_results/decision-review-20261218/outcomes.jsonl": "c8484efc087950bf3050ee27697653bd6e7b132ba5ca8f7c9ae267028e12aa07",
+    "offline_results/revised/evaluation/temporal_comparison.json": "2670f871e77a5ba6ccd86007ebd4a4885c0e743483d4069ff68696ee7853e76c",
+    "offline_results/revised/archive/verification.json": "746c2dc02cabab80dd9026ded1880f53dce2ea483f8e40ae7e537fca44d5ae32",
+    "offline_results/revised/benchmark/manifest.json": "1eb40a73ce7f56082e9c9806d271a765a1a736373a91efbb116cef15a74514ca"
+  },
+  "code_sha256": {
+    "repo/src/offline/report_figures.py": "102b84aa362daedb2143b4c2285a2a9feabaa810546cd3f4dde56c534b9745e8"
+  },
+  "outputs_sha256": {
+    "research_results/report-figures-20261218/A01_pipeline.png": "3cf0c5a098da3939c755e709237609c365f3b6d22f4239b4c09d3f85e97966c3",
+    "research_results/report-figures-20261218/A01_pipeline.pdf": "02a29d29ec2f928317222b6c672cb1043a0356a6105a38630562e18220e826d2",
+    "research_results/report-figures-20261218/A01_pipeline.svg": "88bf2c5d5404b27da0f8a0ab0c8fdf3540997646b85660231db4cb42e78aacdf",
+    "research_results/report-figures-20261218/A02_evidence_units.png": "ca8846950da53226410db33c5cf2a4c5364752305d70a8fcf8b40db71b6f8634",
+    "research_results/report-figures-20261218/A02_evidence_units.pdf": "15e4786d19fe6b4d76fc7ce5f9f8022d5411500226ba78958e0e2e3a082cb622",
+    "research_results/report-figures-20261218/A02_evidence_units.svg": "619251281f7a9f333eeabc7e28acb10eb18f46680694ee7d10b25f56be0130ad",
+    "research_results/report-figures-20261218/A03_receiver_outcomes.png": "9335bd1ae3f3ada75e0c4ef1be1611e637b32660cb3e756b6493b091e251f21f",
+    "research_results/report-figures-20261218/A03_receiver_outcomes.pdf": "059da27d65a0e0f1f43b5c8ed51db8fc3469f6cc8435709ec880657fb04fc95e",
+    "research_results/report-figures-20261218/A03_receiver_outcomes.svg": "4c5c51e30b7fc5a805a7d584f8af3c7b3669ab25f3abc04ee14ded263699d74d",
+    "research_results/report-figures-20261218/receiver_outcomes.csv": "72041598cedd826bd2f716b0bccbe21472e3ed7010039bd267170af9cc78c8a6",
+    "research_results/report-figures-20261218/A04_outcome_intervals.png": "3e4c29679dfee5c812688501b45e9e6327e4ceddaf9402f7510245c234ec4418",
+    "research_results/report-figures-20261218/A04_outcome_intervals.pdf": "a4e6d39a57078f599859071de14f39ea8030ed981b5b47afbbf58e3b667f0ee7",
+    "research_results/report-figures-20261218/A04_outcome_intervals.svg": "e07cb95770e9fbf444e22848c55d4834efdbd1435e5101c7c81a0134caa1138f",
+    "research_results/report-figures-20261218/outcome_contrasts.csv": "12e207e0cb1c1d5dcab034a1ceb8c51b979293498b5ca2cbeacca29e42d6138d",
+    "research_results/report-figures-20261218/A05_family_transitions.png": "9ff90a89eb1318fb48643a80e533b7ef1b967d990a0514784572c236ddc7704f",
+    "research_results/report-figures-20261218/A05_family_transitions.pdf": "ce80391a6e429d7aa17e1a33ef9ea2a132d8c62172a91f346e5ff518a7ddb6c1",
+    "research_results/report-figures-20261218/A05_family_transitions.svg": "50bc3f62a25b640991b9e8dd47640684eeb00a831c6e6ea731af6d1cb2a32527",
+    "research_results/report-figures-20261218/family_transitions.csv": "e19f98a2ae6b7366be1a38fba336571e2d70d972ab09daef657e6b32df0289ab",
+    "research_results/report-figures-20261218/A06_coverage_error.png": "5c1d2a2cf751a85000621dbf014ad0d87d79ff14719bab6b52abaedf79d60600",
+    "research_results/report-figures-20261218/A06_coverage_error.pdf": "5dde986cff9361f24f37686c9b772f65d6dde9e723e42a5697d04a814fb8531e",
+    "research_results/report-figures-20261218/A06_coverage_error.svg": "adcd4fd2d68b47b900af478dd93c555e82f2d92a52d6a971246bb85fcbe5be48",
+    "research_results/report-figures-20261218/operating_points.csv": "7f71e9bf04f980c840c73905e5ec7398ac130bab993f91a519def9a696ea0a14",
+    "research_results/report-figures-20261218/A07_review_selection.png": "d619a3a31f32d0dc71d0e1caf765d5c726d801c829236302c7fcf5f24f9855d4",
+    "research_results/report-figures-20261218/A07_review_selection.pdf": "89565de3f257f142244beee12ee27a7b8548df9b70c0cdcbf4b0e49c94967be4",
+    "research_results/report-figures-20261218/A07_review_selection.svg": "08db2b4cc116b234ed3bfe76e838f338c4206f7d53f050b1e3223e5339a6d2f9",
+    "research_results/report-figures-20261218/review_selection.csv": "c7f7828dfffd5b5d43a89caadb7c5229b053024302aef808e05dd8821bd55823",
+    "research_results/report-figures-20261218/A08_temporal_controls.png": "51d3aab6c5dbf35d7a1b4018a346763eb35e915e9fd1f6ff29e92f27995886e8",
+    "research_results/report-figures-20261218/A08_temporal_controls.pdf": "f6aeacbe43c692dc4b4ab352c4909317750e0685bd085c3cd3fc8eaf45796925",
+    "research_results/report-figures-20261218/A08_temporal_controls.svg": "2ad8496bb91fb5a48c0f38d9358c1b2bedb2488b7f06f25f0c8e3cc158726d83",
+    "research_results/report-figures-20261218/temporal_controls.csv": "939db7e88536ec39a22f2afe19bee08fbfe4c7f45c90af5851360f8ce209d4f7",
+    "research_results/report-figures-20261218/plot_data.json": "50eb942b92d5088685fb2635baadc34769d2ee1cda58421d9023af8f8072caf0",
+    "research_results/report-figures-20261218/README.md": "ff76587235426676ca1a4a0895a69c25039ddf7a18d714710e847e24ae10b6d4"
+  },
+  "figure_count": 8,
+  "formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "intervals": "previous family-bootstrap intervals, not recomputed or newly selected",
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  }
+}
