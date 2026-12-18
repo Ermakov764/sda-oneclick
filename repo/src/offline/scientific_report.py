@@ -324,4 +324,6 @@ Accuracy, balanced accuracy, precision, recall, F1 и FPR считаются п�
 '''
  from .decision_study import integrate
  text=integrate(root,text)
+ from .report_revision import integrate as revise
+ text=revise(root,text)
  (root/'report.md').write_text(text,encoding='utf-8')
