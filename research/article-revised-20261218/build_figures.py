@@ -4,8 +4,6 @@ import json, csv, hashlib
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.path import Path as MPath
-from matplotlib.patches import PathPatch, Rectangle
 ROOT=Path(__file__).resolve().parents[2]
 OUT=Path(__file__).resolve().parent/'figures'
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'none','svg.hashsalt':'article-revision'})
@@ -28,32 +26,41 @@ ax.set_xlim(-.15,1.15); ax.set_ylim(.022,.041)
 ax.set_ylabel('Оценка M4 (не вероятность)')
 ax.set_yticks([.025,.03,1/30,.04],['0,025','0,030','τ = 0,03333','0,040'])
 ax.grid(axis='y',alpha=.15); save(fig,'citation_mechanism')
-# Paired transitions, derived from saved records, area proportional to counts.
+# Paired outcomes shown as two count charts with explicit starting groups.
 summary=json.loads((ROOT/'research_results/decision-review-20261218/summary.json').read_text())
 counts={(r['from'],r['to']):r['n'] for r in summary['transitions_generic_to_targeted']}
 assert sum(counts.values())==32 and counts.get(('wrong','correct'),0)==0
-fig,ax=plt.subplots(figsize=(7.1,4.2))
 colors={'correct':'#39816E','wrong':'#B34844','review':'#B18B43'}
-left={'correct':(14,19),'wrong':(0,13)}; right={'correct':(31,4),'wrong':(21,8),'review':(0,20)}
-lo={k:v[0] for k,v in left.items()}; ro={k:v[0] for k,v in right.items()}
-for a in ['wrong','correct']:
-    for b in ['review','wrong','correct']:
-        n=counts.get((a,b),0)
-        if not n: continue
-        y0,y1=lo[a],ro[b]; lo[a]+=n; ro[b]+=n
-        verts=[(.15,y0),(.42,y0),(.58,y1),(.85,y1),(.85,y1+n),(.58,y1+n),(.42,y0+n),(.15,y0+n),(.15,y0)]
-        codes=[MPath.MOVETO,MPath.CURVE4,MPath.CURVE4,MPath.CURVE4,MPath.LINETO,MPath.CURVE4,MPath.CURVE4,MPath.CURVE4,MPath.CLOSEPOLY]
-        ax.add_patch(PathPatch(MPath(verts,codes),facecolor=colors[a],alpha=.35,edgecolor='white',lw=.6))
-        ax.text(.22,y0+n/2,str(n),ha='center',va='center',fontsize=11,fontweight='bold',bbox={'facecolor':'white','alpha':.88,'edgecolor':'none','pad':1.5})
 names={'correct':'Верный выбор','wrong':'Ошибка','review':'Проверка'}
-for x,groups,ha,tx in [(0.12,left,'right',.105),(.85,right,'left',.895)]:
-    for k,(y,n) in groups.items():
-        ax.add_patch(Rectangle((x,y),.025,n,facecolor=colors[k])); ax.text(tx,y+n/2,f'{names[k]}\n{n} из 32',ha=ha,va='center')
-ax.text(.13,38,'Общая подсказка',ha='center',weight='bold'); ax.text(.86,38,'Адресная подсказка',ha='center',weight='bold')
-ax.text(.5,-3,'Число на ленте — число тех же рекомендаций; ширина пропорциональна числу.',ha='center',fontsize=8.5)
-ax.set_xlim(-.18,1.2); ax.set_ylim(-5,40); ax.axis('off'); save(fig,'paired_flows')
+panel_rows=[]
+fig,axes=plt.subplots(2,1,figsize=(7.1,5.4),sharex=True)
+fig.suptitle('Результат при адресной подсказке',fontsize=12,fontweight='bold',y=1.015)
+for ax,initial,total,title,labels in [
+    (axes[0],'correct',19,'При общей подсказке: верный выбор — 19 случаев',
+     ['Выбор остался верным','Выбор стал ошибочным','Запрошена проверка']),
+    (axes[1],'wrong',13,'При общей подсказке: ошибка — 13 случаев',
+     ['Выбор стал верным','Выбор остался ошибочным','Запрошена проверка'])]:
+    targets=['correct','wrong','review']
+    values=[counts.get((initial,t),0) for t in targets]
+    assert sum(values)==total
+    ax.barh(range(3),values,color=[colors[t] for t in targets],height=.52,zorder=3)
+    for y,(target,value) in enumerate(zip(targets,values)):
+        ax.text(value+.38,y,f'{value} из {total}',va='center',fontsize=10.5)
+        panel_rows.append({'generic':initial,'targeted':target,'n':value,'starting_group_n':total})
+    ax.set_yticks(range(3),labels,fontsize=10.5)
+    ax.invert_yaxis()
+    ax.set_title(title,loc='left',fontsize=10.5,pad=10)
+    ax.set_xlim(0,20);ax.set_xticks([0,5,10,15,20])
+    ax.grid(axis='x',color='#DDE1E5',lw=.6,zorder=0)
+    ax.spines['left'].set_visible(False)
+    ax.tick_params(axis='y',length=0,pad=8)
+    ax.tick_params(axis='x',length=3)
+axes[0].tick_params(labelbottom=True)
+axes[1].set_xlabel('Число рекомендаций',fontsize=10.5)
+fig.subplots_adjust(left=.35,right=.98,top=.93,bottom=.10,hspace=.65)
+save(fig,'paired_flows')
 # Keep a compact machine-readable record of exactly what was plotted.
-(OUT/'plot_data.json').write_text(json.dumps({'citation_example':{'bad_citations':1,'claims_before':6,'claims_after':7,'threshold':1/30,'risk_before':.2/6,'risk_after':.2/7},'paired_transitions':summary['transitions_generic_to_targeted']},ensure_ascii=False,indent=2)+'\n')
+(OUT/'plot_data.json').write_text(json.dumps({'citation_example':{'bad_citations':1,'claims_before':6,'claims_after':7,'threshold':1/30,'risk_before':.2/6,'risk_after':.2/7},'paired_transitions':summary['transitions_generic_to_targeted'],'paired_transition_panels':panel_rows},ensure_ascii=False,indent=2)+'\n')
 fig,ax=plt.subplots(figsize=(7.1,2.8))
 for y,row in enumerate(summary['aggregate_defects']):
     start=0

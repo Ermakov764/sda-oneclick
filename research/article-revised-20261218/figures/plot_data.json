@@ -33,5 +33,43 @@
       "to": "wrong",
       "n": 7
     }
+  ],
+  "paired_transition_panels": [
+    {
+      "generic": "correct",
+      "targeted": "correct",
+      "n": 4,
+      "starting_group_n": 19
+    },
+    {
+      "generic": "correct",
+      "targeted": "wrong",
+      "n": 1,
+      "starting_group_n": 19
+    },
+    {
+      "generic": "correct",
+      "targeted": "review",
+      "n": 14,
+      "starting_group_n": 19
+    },
+    {
+      "generic": "wrong",
+      "targeted": "correct",
+      "n": 0,
+      "starting_group_n": 13
+    },
+    {
+      "generic": "wrong",
+      "targeted": "wrong",
+      "n": 7,
+      "starting_group_n": 13
+    },
+    {
+      "generic": "wrong",
+      "targeted": "review",
+      "n": 6,
+      "starting_group_n": 13
+    }
   ]
 }

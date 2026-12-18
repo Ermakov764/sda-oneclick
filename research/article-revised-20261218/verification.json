@@ -24,6 +24,8 @@
     "raw_receiver_records": 144,
     "paired_defect_cases": 32,
     "paired_transitions": true,
+    "transition_panels_include_zero_and_correct_denominators": true,
+    "tables_with_full_grid": 9,
     "baseline_counts": true,
     "stress_counts": true,
     "formulas": 10,
@@ -45,6 +47,6 @@
     "offline_results/revised/figures/06_layer_curves.pdf": "1523f9cc9105a4d34f82dc1b33cdff1c83286413db9f57016ba9b32c9826ceb4",
     "offline_results/revised/archive/7b/distances.json": "327f3b701d1f6090f9b981aa3d2bcdbde9046e4c48ff38f3e466cd1d23a04e6a"
   },
-  "article_pdf_sha256": "270b78bb519fdf669b6865b995f893ebc9a6a9a33be33f53203a40810e77d183",
-  "article_source_sha256": "ac2c76f995010e78201934f2f65cedb4628ace66cb47d8c2dc31afb7bcf66720"
+  "article_pdf_sha256": "25c88018c5e2a29d8b400868ac377bf36cf20416e53602c739ce052936b41b76",
+  "article_source_sha256": "6590230f2fb6d1009d5f1122b2d741fcab4bc415a93953cde6f18ff124d6bf53"
 }
