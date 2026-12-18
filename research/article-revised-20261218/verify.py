@@ -15,6 +15,22 @@ expected='\n\n'.join(paras)+'\n'
 assert len(paras)==6
 assert expected==(HERE/'introduction.txt').read_text()==(HERE/'introduction.tex').read_text()
 pdftext=subprocess.check_output(['pdftotext','-layout',str(HERE/'article.pdf'),'-']).decode()
+assert '(заключительный)' not in tex and '(заключительный)' not in pdftext
+# Count citations in the body, excluding macro definitions and the bibliography.
+# Introduction is checked separately above and remains verbatim.
+body=tex.split(r'\begin{document}',1)[1]
+bibliography=body.split(r'\section*{Список использованных источников}',1)[1].split(r'\end{enumerate}',1)[0]
+source_count=len(re.findall(r'\\item\b',bibliography))
+body=body.replace(bibliography,'')+'\n'+expected
+cited=set()
+for citation in re.findall(r'(?<!\\)\[([0-9][0-9,\s–—-]*)\]',body):
+    for group in citation.split(','):
+        bounds=re.split(r'\s*[–—-]\s*',group.strip())
+        assert 1 <= len(bounds) <= 2, citation
+        first=int(bounds[0]); last=int(bounds[-1])
+        assert first <= last, citation
+        cited.update(range(first,last+1))
+assert source_count==15 and cited==set(range(1,source_count+1)), (source_count,sorted(cited))
 intro=next(p for p in pdftext.split('\f') if p.strip().startswith('Введение'))
 intro=intro.split('Введение',1)[1]; intro=re.sub(r'\n\s*\d+\s*$','',intro).strip()
 normalize=lambda s:re.sub(r'\s+','',re.sub(r'(?<=\w)[\-\u00ad]\s*\n\s*(?=\w)','',s))
@@ -119,5 +135,6 @@ assert not re.search(r'приложении\s+6',pdftext), 'Appendix reference m
 # formulas and page numbers are checked separately during rendered inspection.
 inputs=['offline_results/revised/evaluation/metrics.json','offline_results/revised/evaluation/stress_summary.json','offline_results/revised/evaluation/simple_rule_comparison.json','offline_results/revised/benchmark/manifest.json','research_results/decision-review-20261218/summary.json','research_results/decision-review-20261218/outcomes.jsonl','research_results/defense-audit-20261218/honest_vs_defect.json','research_results/report-figures-20261218/outcome_contrasts.csv','research_results/report-figures-20261218/A04_outcome_intervals.pdf','offline_results/revised/figures/06_layer_curves.pdf','offline_results/revised/archive/7b/distances.json']
 result={'status':'PASS','new_model_calls':0,'introduction':{'paragraphs':6,'source_text_and_rendered_pdf_unchanged':True,'text_sha256':sha(HERE/'introduction.txt'),'original_pdf_sha256':sha(HERE/'original.pdf')},'checked':{'full_metric_rows_in_appendix':checked,'count_rows_in_main_text':5,'raw_receiver_records':len(raw),'paired_defect_cases':len(pairs),'paired_transitions':True,'transition_panels_include_zero_and_correct_denominators':True,'tables_with_full_grid':9,'baseline_counts':True,'stress_counts':True,'table7_before_after_separate_columns':True,'text_arrow_symbols':0,'formulas':10,'tables':9,'figures':8,'latex_overflows':0,'unresolved_references':0},'inputs_sha256':{p:sha(ROOT/p) for p in inputs},'article_pdf_sha256':sha(HERE/'article.pdf'),'article_source_sha256':sha(HERE/'article.tex')}
+result['checked'].update({'bibliography_entries':source_count,'cited_sources':sorted(cited),'all_bibliography_entries_cited':True,'cover_has_no_final_qualifier':True})
 (HERE/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-print('PASS: unchanged introduction, frozen data, tables, transitions and PDF layout checks')
+print('PASS: unchanged introduction, frozen data, tables, transitions, 15 cited sources and PDF layout checks')
