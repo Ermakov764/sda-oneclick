@@ -31,6 +31,6 @@ jobs:
           from pathlib import Path
           root=Path('model_weights/20261218')
           request=json.loads((root/'cloud-fragments-request.json').read_text())
-          assert hashlib.sha256((root/'upload-plan.json').read_bytes()).hexdigest()==request['plan_sha256']
+          assert hashlib.sha256((root/'fragment-upload-plan.json').read_bytes()).hexdigest()==request['plan_sha256']
           PY
           python3 tools/upload_planned_weights.py --mode cloud-fragments --model '${{ matrix.model }}'

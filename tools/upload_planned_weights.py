@@ -24,7 +24,8 @@ def main():
  ap.add_argument('--mode',choices=['cloud','local','cloud-fragments'],required=True)
  ap.add_argument('--model')
  args=ap.parse_args()
- plan=json.loads(PLAN.read_text());repo=plan['repository'];tag=plan['release_tag']
+ plan_path=PLAN.with_name('fragment-upload-plan.json') if args.mode=='cloud-fragments' else PLAN
+ plan=json.loads(plan_path.read_text());repo=plan['repository'];tag=plan['release_tag']
  release=next(r for r in api(f'repos/{repo}/releases?per_page=100') if r['tag_name']==tag)
  assets_path=f'repos/{repo}/releases/{release["id"]}/assets?per_page=100'
  assets={a['name']:a for a in api(assets_path)}

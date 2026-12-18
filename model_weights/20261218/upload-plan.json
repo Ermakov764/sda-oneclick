@@ -37,8 +37,7 @@
   "notes": [
     "Unmodified weights, no inference.",
     "Qwen2.5-3B files are incomplete download fragments, not a usable model.",
-    "Complete upstream weights are pinned and checked against local original blob SHA256; the experimental 4B is pinned to its recorded SHA256.",
-    "Partial fragment source prefixes must match SHA256 of the actual local incomplete files before upload; they remain incomplete fragments."
+    "Complete upstream weights are pinned and checked against local original blob SHA256; the experimental 4B is pinned to its recorded SHA256."
   ],
   "files": [
     {
@@ -288,9 +287,7 @@
           "sha256": "363540463994e6074e36169393512cac8e536e65449313e03259421d9282ecb0"
         }
       ],
-      "sha256": "5c08366cefb483ca3c9a61ef55d0c5f425e8c0877c327e7772b40e0c65e72dd2",
-      "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/resolve/aa8e72537993ba99e69dfaafa59ed015b17504d1/model-00001-of-00002.safetensors?download=true",
-      "source_range_end_inclusive": 2517145897
+      "sha256": "5c08366cefb483ca3c9a61ef55d0c5f425e8c0877c327e7772b40e0c65e72dd2"
     },
     {
       "model": "Qwen2.5-3B-Instruct",
@@ -314,9 +311,7 @@
           "sha256": "ee27d45e7a5a48ff04684c93799c54c1ad268bc3e7630564ddbab8004ab25729"
         }
       ],
-      "sha256": "8cc9e3f12c19d974c9ab4c54076eafda899a59ce7fc4e5d938eda5249fd6384c",
-      "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/resolve/aa8e72537993ba99e69dfaafa59ed015b17504d1/model-00002-of-00002.safetensors?download=true",
-      "source_range_end_inclusive": 1297623694
+      "sha256": "8cc9e3f12c19d974c9ab4c54076eafda899a59ce7fc4e5d938eda5249fd6384c"
     },
     {
       "model": "Qwen3-4B-GGUF",
