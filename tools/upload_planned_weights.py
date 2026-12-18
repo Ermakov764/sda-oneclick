@@ -21,7 +21,7 @@ def sha(path):
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
- ap.add_argument('--mode',choices=['cloud','local'],required=True)
+ ap.add_argument('--mode',choices=['cloud','local','cloud-fragments'],required=True)
  ap.add_argument('--model')
  args=ap.parse_args()
  plan=json.loads(PLAN.read_text());repo=plan['repository'];tag=plan['release_tag']
@@ -44,14 +44,18 @@ def main():
     except (subprocess.CalledProcessError,ValueError):
      print('Retry:',attempt+1,name,flush=True)
      if attempt==3:raise
-  selected=[f for f in plan['files'] if (f['incomplete']==(args.mode=='local')) and (not args.model or f['model']==args.model)]
+  selected=[f for f in plan['files'] if (f['incomplete']==(args.mode!='cloud')) and (not args.model or f['model']==args.model)]
   if not selected:raise ValueError('No matching model files')
   for item in selected:
    item=dict(item)
-   if args.mode=='cloud':
+   if args.mode in ('cloud','cloud-fragments'):
     source=temp/'source.weights'
     print('Downloading pinned source:',item['path'],flush=True)
-    subprocess.run(['curl','-fLsS','--connect-timeout','20','--max-time','1200','--retry','4','--retry-all-errors','-o',str(source),item['source_url']],check=True)
+    command=['curl','-fLsS','--connect-timeout','20','--max-time','1200','--retry','4','--retry-all-errors','-o',str(source)]
+    if args.mode=='cloud-fragments':command += ['--range','0-'+str(item['bytes']-1)]
+    subprocess.run(command+[item['source_url']],check=True)
+    if args.mode=='cloud-fragments' and source.stat().st_size>item['bytes']:
+     with source.open('r+b') as f:f.truncate(item['bytes'])
    else:source=ROOT.parent/'.hf-cache/hub'/('models--Qwen--'+item['model'])/'blobs'/Path(item['path']).name
    if source.stat().st_size!=item['bytes'] or sha(source)!=item['sha256']:raise ValueError('Source file checksum mismatch: '+item['path'])
    parts=[];number=0
@@ -66,9 +70,9 @@ def main():
      progress={'mode':args.mode,'model':item['model'],'file':item['path'],'verified_parts_in_file':number,'last_asset':name,'completed_files':len(result)}
      (ROOT/'model_weights/20261218'/('progress-'+args.mode+'.json')).write_text(json.dumps(progress,indent=2)+'\n')
    item['parts']=parts;result.append(item)
-   if args.mode=='cloud':source.unlink()
+   if args.mode in ('cloud','cloud-fragments'):source.unlink()
    print('File preserved:',item['path'],flush=True)
-  name='cloud-result-'+args.model+'.json' if args.mode=='cloud' else 'local-result.json'
+  name='cloud-result-'+args.model+'.json' if args.mode=='cloud' else ('cloud-fragments-result.json' if args.mode=='cloud-fragments' else 'local-result.json')
   output=ROOT/'model_weights/20261218'/name;output.write_text(json.dumps(result,indent=2)+'\n')
   upload(output,sha(output))
   print('TRANSFER FINISHED:',name,flush=True)

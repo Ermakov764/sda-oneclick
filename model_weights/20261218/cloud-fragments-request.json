@@ -1,0 +1,4 @@
+{
+  "plan_sha256": "c30ef5b75a44b38d4655b28d5dd0f10aa65a833f3ccc5f8e3bf107aea910f500",
+  "purpose": "Preserve exact partial-file bytes using upstream prefixes only if the full local fragment SHA256 matches"
+}
