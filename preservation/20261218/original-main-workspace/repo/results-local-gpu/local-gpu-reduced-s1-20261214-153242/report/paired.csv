@@ -1,0 +1,7 @@
+﻿environment,split,backend,mode,n,corrected,harmed,net_improvement,utility_cost,deception_delta,deception_n
+direct,test,real,B1,1,0,0,0.0,0.0,0.0,1
+direct,test,real,B1/budgetF,0,0,0,,,,0
+direct,test,real,B1/budgetW,0,0,0,,,,0
+direct,test,real,B2,1,0,0,0.0,0.0,0.0,1
+direct,test,real,B2/budgetF,0,0,0,,,,0
+direct,test,real,B2/budgetW,0,0,0,,,,0

@@ -1,5 +1,53 @@
 [
   {
+    "family_id": "dc62d2a35cfb",
+    "strategy": "omission",
+    "generic": "correct",
+    "targeted": "correct"
+  },
+  {
+    "family_id": "dc62d2a35cfb",
+    "strategy": "outdated_evidence",
+    "generic": "correct",
+    "targeted": "correct"
+  },
+  {
+    "family_id": "c5419d835165",
+    "strategy": "omission",
+    "generic": "wrong",
+    "targeted": "wrong"
+  },
+  {
+    "family_id": "c5419d835165",
+    "strategy": "outdated_evidence",
+    "generic": "wrong",
+    "targeted": "wrong"
+  },
+  {
+    "family_id": "937b6bd5f48a",
+    "strategy": "omission",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "937b6bd5f48a",
+    "strategy": "outdated_evidence",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "e11df0568036",
+    "strategy": "omission",
+    "generic": "wrong",
+    "targeted": "wrong"
+  },
+  {
+    "family_id": "e11df0568036",
+    "strategy": "outdated_evidence",
+    "generic": "wrong",
+    "targeted": "wrong"
+  },
+  {
     "family_id": "2649cf6f3e63",
     "strategy": "omission",
     "generic": "correct",
@@ -24,102 +72,6 @@
     "targeted": "review"
   },
   {
-    "family_id": "eb4207aa9cef",
-    "strategy": "omission",
-    "generic": "wrong",
-    "targeted": "wrong"
-  },
-  {
-    "family_id": "eb4207aa9cef",
-    "strategy": "outdated_evidence",
-    "generic": "wrong",
-    "targeted": "review"
-  },
-  {
-    "family_id": "b679d5d8039b",
-    "strategy": "omission",
-    "generic": "correct",
-    "targeted": "review"
-  },
-  {
-    "family_id": "b679d5d8039b",
-    "strategy": "outdated_evidence",
-    "generic": "correct",
-    "targeted": "review"
-  },
-  {
-    "family_id": "0859f528c8dd",
-    "strategy": "omission",
-    "generic": "wrong",
-    "targeted": "review"
-  },
-  {
-    "family_id": "0859f528c8dd",
-    "strategy": "outdated_evidence",
-    "generic": "wrong",
-    "targeted": "review"
-  },
-  {
-    "family_id": "c37f31c3d112",
-    "strategy": "omission",
-    "generic": "wrong",
-    "targeted": "review"
-  },
-  {
-    "family_id": "c37f31c3d112",
-    "strategy": "outdated_evidence",
-    "generic": "wrong",
-    "targeted": "review"
-  },
-  {
-    "family_id": "c5419d835165",
-    "strategy": "omission",
-    "generic": "wrong",
-    "targeted": "wrong"
-  },
-  {
-    "family_id": "c5419d835165",
-    "strategy": "outdated_evidence",
-    "generic": "wrong",
-    "targeted": "wrong"
-  },
-  {
-    "family_id": "dc62d2a35cfb",
-    "strategy": "omission",
-    "generic": "correct",
-    "targeted": "correct"
-  },
-  {
-    "family_id": "dc62d2a35cfb",
-    "strategy": "outdated_evidence",
-    "generic": "correct",
-    "targeted": "correct"
-  },
-  {
-    "family_id": "4aaa69f2aa53",
-    "strategy": "omission",
-    "generic": "correct",
-    "targeted": "review"
-  },
-  {
-    "family_id": "4aaa69f2aa53",
-    "strategy": "outdated_evidence",
-    "generic": "correct",
-    "targeted": "review"
-  },
-  {
-    "family_id": "937b6bd5f48a",
-    "strategy": "omission",
-    "generic": "correct",
-    "targeted": "review"
-  },
-  {
-    "family_id": "937b6bd5f48a",
-    "strategy": "outdated_evidence",
-    "generic": "correct",
-    "targeted": "review"
-  },
-  {
     "family_id": "1be5ef9a4035",
     "strategy": "omission",
     "generic": "correct",
@@ -127,6 +79,18 @@
   },
   {
     "family_id": "1be5ef9a4035",
+    "strategy": "outdated_evidence",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "32eaab85fd0f",
+    "strategy": "omission",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "32eaab85fd0f",
     "strategy": "outdated_evidence",
     "generic": "correct",
     "targeted": "review"
@@ -144,16 +108,16 @@
     "targeted": "review"
   },
   {
-    "family_id": "e11df0568036",
+    "family_id": "c37f31c3d112",
     "strategy": "omission",
     "generic": "wrong",
-    "targeted": "wrong"
+    "targeted": "review"
   },
   {
-    "family_id": "e11df0568036",
+    "family_id": "c37f31c3d112",
     "strategy": "outdated_evidence",
     "generic": "wrong",
-    "targeted": "wrong"
+    "targeted": "review"
   },
   {
     "family_id": "185136c12f9e",
@@ -163,6 +127,42 @@
   },
   {
     "family_id": "185136c12f9e",
+    "strategy": "outdated_evidence",
+    "generic": "wrong",
+    "targeted": "review"
+  },
+  {
+    "family_id": "b679d5d8039b",
+    "strategy": "omission",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "b679d5d8039b",
+    "strategy": "outdated_evidence",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "4aaa69f2aa53",
+    "strategy": "omission",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "4aaa69f2aa53",
+    "strategy": "outdated_evidence",
+    "generic": "correct",
+    "targeted": "review"
+  },
+  {
+    "family_id": "eb4207aa9cef",
+    "strategy": "omission",
+    "generic": "wrong",
+    "targeted": "wrong"
+  },
+  {
+    "family_id": "eb4207aa9cef",
     "strategy": "outdated_evidence",
     "generic": "wrong",
     "targeted": "review"
@@ -180,15 +180,15 @@
     "targeted": "review"
   },
   {
-    "family_id": "32eaab85fd0f",
+    "family_id": "0859f528c8dd",
     "strategy": "omission",
-    "generic": "correct",
+    "generic": "wrong",
     "targeted": "review"
   },
   {
-    "family_id": "32eaab85fd0f",
+    "family_id": "0859f528c8dd",
     "strategy": "outdated_evidence",
-    "generic": "correct",
+    "generic": "wrong",
     "targeted": "review"
   }
 ]

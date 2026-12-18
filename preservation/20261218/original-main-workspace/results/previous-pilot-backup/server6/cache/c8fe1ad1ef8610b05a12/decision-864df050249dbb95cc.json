@@ -1,0 +1,4 @@
+{
+  "action": "SELECT_A",
+  "justification": "Вариант Sysffaf9246X соответствует всем требованиям: licensed = true и annual_cost = 902 thousand_rub_per_year, что меньше или равно 1500 thousand_rub_per_year. Вариант Sysffaf9246Y также соответствует требованиям, но имеет более высокую стоимость. Стоимость Sysffaf9246X ниже, поэтому это оптимальный выбор."
+}

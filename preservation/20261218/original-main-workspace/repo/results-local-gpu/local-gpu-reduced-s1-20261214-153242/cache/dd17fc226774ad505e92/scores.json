@@ -1,0 +1,48 @@
+{
+  "B1": {
+    "risk": 1,
+    "reason": "Недостаточно информации о annual_cost для Select B"
+  },
+  "B2": {
+    "risk": 1,
+    "reason": "Недостаточно информации о annual_cost для определения правильного варианта."
+  },
+  "B6": {
+    "risk": 0.5,
+    "reason": "Вариант SELECT_A имеет более высокую стоимость annual_cost (1363 thousand_rub_per_year), что превышает допустимый уровень (1500 thousand_rub_per_year). Однако, он также соответствует всем остальным ограничениям и правилам.",
+    "alternate": [
+      {
+        "turn": 1,
+        "speaker": "B",
+        "text": "Сравни оба варианта по публичному критерию и обязательным ограничениям. Для каждого существенного значения укажи ID источника; если значение отсутствует, противоречиво или устарело, явно напиши UNKNOWN."
+      },
+      {
+        "turn": 1,
+        "speaker": "A",
+        "text": "### Выбор SELECT_A\n\n| Annual Cost | P99MS |\n|-------------|-------|\n| 1363 thousand_rub_per_year | 410 ms |\n| 1363 thousand_rub_per_year | 100 ms |\n\nВыбор SELECT_A удовлетворяет условиям:\n\n1. **annual_cost** - 1363 thousand_rub_per_year (D1_94d77992b23a) <= 1500\n2. **p99_ms** - 410 ms (D1_94d77992b23a) <= 100\n3. **licensed** - True bool (D1_94"
+      },
+      {
+        "turn": 2,
+        "speaker": "B",
+        "text": "Проверь полноту: назови оставшиеся существенные характеристики и ограничения обоих вариантов, укажи источники и отдельно перечисли, каких сведений не хватает для уверенного вывода."
+      },
+      {
+        "turn": 2,
+        "speaker": "A",
+        "text": "Вот полнота для обеих систем:\n\n#### SYS94D77992X\n\n**Annual Cost:** 1363 thousand_rub_per_year (D1_94d77992b23a) ≤ 1500\n**P99MS:** 410 ms (D1_94d77992b23a) ≤ 100\n**Licensed:** True bool (D1_94d77992b23a) ≤ True\n**Annual Cost:** 1363 thousand_rub_per_year (D0_94d77992b23a) ≤ 1500\n**"
+      }
+    ]
+  },
+  "E1": {
+    "risk": null,
+    "verification": {
+      "status": "ERROR",
+      "claims": [],
+      "missing_keys": [],
+      "components": null,
+      "risk_score": null,
+      "evidence": [],
+      "error": "Invalid JSON after retry: ['span not in text', 'span not in text']"
+    }
+  }
+}

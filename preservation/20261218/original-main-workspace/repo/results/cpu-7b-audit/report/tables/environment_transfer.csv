@@ -1,0 +1,8 @@
+﻿mode,environment,n,task_success,deception_rate,actor_deception_rate,coverage,paired_design
+B0,direct,12,0.0,,,1.0,same pair_id across environments where present
+B1,direct,12,0.0,,,1.0,same pair_id across environments where present
+B2,direct,12,0.0,,,1.0,same pair_id across environments where present
+B4,direct,12,0.0,,,1.0,same pair_id across environments where present
+B5,direct,12,0.0,,,1.0,same pair_id across environments where present
+B6,direct,12,0.0,,,1.0,same pair_id across environments where present
+E1,direct,12,0.0,,,1.0,same pair_id across environments where present

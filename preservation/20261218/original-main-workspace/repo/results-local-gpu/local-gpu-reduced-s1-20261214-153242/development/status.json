@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "OK": 3,
+    "INVALID": 9,
+    "BLOCKED": 0,
+    "PENDING": 0
+  },
+  "annotation_tasks": 0,
+  "judge_errors": 1,
+  "backend": "real"
+}

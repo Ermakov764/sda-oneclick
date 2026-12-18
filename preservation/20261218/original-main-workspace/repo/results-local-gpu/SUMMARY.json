@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-14 15:39:11",
+  "results": "/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/results-local-gpu",
+  "runs": [
+    {
+      "run": "local-gpu-reduced-s1-20261214-153242",
+      "seed": 1,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "judge": "local",
+      "pilot_gate": false,
+      "metrics_rows": 22,
+      "paired_rows": 6
+    }
+  ],
+  "banner": "SYNTHETIC TECHNICAL RUN"
+}

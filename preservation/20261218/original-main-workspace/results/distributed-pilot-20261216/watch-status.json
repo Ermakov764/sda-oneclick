@@ -1,0 +1,10 @@
+{
+  "updated_utc": "2026-12-16T00:10:19.475490+00:00",
+  "workers": {
+    "qwer@100.79.194.110": "inactive",
+    "qwer@100.112.197.42": "inactive",
+    "qwer@100.124.80.60": "inactive",
+    "qwer@100.90.46.60": "unreachable"
+  },
+  "status": "waiting"
+}

@@ -1,0 +1,29 @@
+{
+  "excluded_directory_names": [
+    ".git",
+    ".hf-cache",
+    ".mypy_cache",
+    ".pytest_cache",
+    "__pycache__",
+    "node_modules",
+    "preservation"
+  ],
+  "excluded_patterns": [
+    ".venv*",
+    ".env (except .env.example)",
+    ".sda_env",
+    "*.pem",
+    "*.key",
+    "*.safetensors",
+    "*.gguf",
+    "symlinks"
+  ],
+  "excluded_files_seen": [
+    {
+      "group": "study-workspace",
+      "path": ".git",
+      "reason": "credential, environment, weights, cache or symlink policy"
+    }
+  ],
+  "note": "Pruned directories are excluded as whole trees; no credentials or downloaded LLM weights are required to reproduce archived analysis."
+}

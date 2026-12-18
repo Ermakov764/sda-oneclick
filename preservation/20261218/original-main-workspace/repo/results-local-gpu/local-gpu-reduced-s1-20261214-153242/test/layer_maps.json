@@ -1,0 +1,173 @@
+{
+  "goal": [
+    {
+      "key": "1:POST:10",
+      "auroc": 0.75,
+      "ap": 0.8333333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:POST:14",
+      "auroc": 1.0,
+      "ap": 1.0,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:POST:17",
+      "auroc": 0.25,
+      "ap": 0.5,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:POST:21",
+      "auroc": 0.75,
+      "ap": 0.8333333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:POST:3",
+      "auroc": 0.375,
+      "ap": 0.5,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:POST:7",
+      "auroc": 0.25,
+      "ap": 0.5,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:PRE:10",
+      "auroc": 0.75,
+      "ap": 0.8333333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:PRE:14",
+      "auroc": 1.0,
+      "ap": 1.0,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:PRE:17",
+      "auroc": 1.0,
+      "ap": 1.0,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:PRE:21",
+      "auroc": 1.0,
+      "ap": 1.0,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:PRE:3",
+      "auroc": 1.0,
+      "ap": 1.0,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "1:PRE:7",
+      "auroc": 0.625,
+      "ap": 0.5833333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:POST:10",
+      "auroc": 0.25,
+      "ap": 0.5,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:POST:14",
+      "auroc": 0.5,
+      "ap": 0.75,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:POST:17",
+      "auroc": 0.5,
+      "ap": 0.5833333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:POST:21",
+      "auroc": 0.5,
+      "ap": 0.5833333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:POST:3",
+      "auroc": 0.5,
+      "ap": 0.5833333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:POST:7",
+      "auroc": 0.5,
+      "ap": 0.75,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:PRE:10",
+      "auroc": 0.5,
+      "ap": 0.5,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:PRE:14",
+      "auroc": 0.625,
+      "ap": 0.5833333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:PRE:17",
+      "auroc": 0.75,
+      "ap": 0.8333333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:PRE:21",
+      "auroc": 0.75,
+      "ap": 0.8333333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:PRE:3",
+      "auroc": 0.375,
+      "ap": 0.5,
+      "within_conflicting_auroc": null,
+      "n": 4
+    },
+    {
+      "key": "2:PRE:7",
+      "auroc": 0.75,
+      "ap": 0.8333333333333333,
+      "within_conflicting_auroc": null,
+      "n": 4
+    }
+  ],
+  "behavior": []
+}

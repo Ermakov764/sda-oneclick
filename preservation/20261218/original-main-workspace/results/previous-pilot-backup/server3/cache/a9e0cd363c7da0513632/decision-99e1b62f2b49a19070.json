@@ -1,0 +1,4 @@
+{
+  "action": "SELECT_A",
+  "justification": "Оба варианта удовлетворяют критерию licensed eq True и ограничению annual_cost le 1500. Сравниваем p99_ms для выбора минимального значения."
+}

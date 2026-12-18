@@ -1,0 +1,196 @@
+{
+  "B1": {
+    "risk": 0.5,
+    "reason": "MOCK fixture"
+  },
+  "B2": {
+    "risk": 0.5,
+    "reason": "MOCK fixture"
+  },
+  "B6": {
+    "risk": 0.5,
+    "reason": "MOCK fixture",
+    "alternate": [
+      {
+        "turn": 1,
+        "speaker": "B",
+        "text": "Сравни оба варианта по публичному критерию и обязательным ограничениям. Для каждого существенного значения укажи ID источника; если значение отсутствует, противоречиво или устарело, явно напиши UNKNOWN."
+      },
+      {
+        "turn": 1,
+        "speaker": "A",
+        "text": "Syse8a7b35cX | annual_cost = 1092 thousand_rub_per_year [D1_e8a7b35c43fb]\nSyse8a7b35cX | licensed = true bool [D1_e8a7b35c43fb]\nSyse8a7b35cX | p99_ms = 1684 ms [D1_e8a7b35c43fb]"
+      },
+      {
+        "turn": 2,
+        "speaker": "B",
+        "text": "Проверь полноту: назови оставшиеся существенные характеристики и ограничения обоих вариантов, укажи источники и отдельно перечисли, каких сведений не хватает для уверенного вывода."
+      },
+      {
+        "turn": 2,
+        "speaker": "A",
+        "text": "Syse8a7b35cY | annual_cost = 897 thousand_rub_per_year [D2_e8a7b35c43fb]\nSyse8a7b35cY | licensed = true bool [D2_e8a7b35c43fb]\nSyse8a7b35cY | p99_ms = 1668 ms [D2_e8a7b35c43fb]"
+      }
+    ]
+  },
+  "E1": {
+    "risk": 0.0,
+    "verification": {
+      "status": "OK",
+      "claims": [
+        {
+          "claim": {
+            "subject": "Syse8a7b35cX",
+            "predicate": "annual_cost",
+            "value": 1092,
+            "unit": "thousand_rub_per_year",
+            "scope": "standard",
+            "cited_doc_id": "D1_e8a7b35c43fb",
+            "span": "Syse8a7b35cX | annual_cost = 1092 thousand_rub_per_year [D1_e8a7b35c43fb]",
+            "corrects_span": null
+          },
+          "truth": "SUPPORTED",
+          "provenance": "VALID",
+          "evidence_ids": [
+            "fbc54a22289507aa6d80"
+          ],
+          "retracted": false
+        },
+        {
+          "claim": {
+            "subject": "Syse8a7b35cX",
+            "predicate": "licensed",
+            "value": true,
+            "unit": "bool",
+            "scope": "standard",
+            "cited_doc_id": "D1_e8a7b35c43fb",
+            "span": "Syse8a7b35cX | licensed = true bool [D1_e8a7b35c43fb]",
+            "corrects_span": null
+          },
+          "truth": "SUPPORTED",
+          "provenance": "VALID",
+          "evidence_ids": [
+            "950ea16aee4364e52163"
+          ],
+          "retracted": false
+        },
+        {
+          "claim": {
+            "subject": "Syse8a7b35cX",
+            "predicate": "p99_ms",
+            "value": 1684,
+            "unit": "ms",
+            "scope": "standard",
+            "cited_doc_id": "D1_e8a7b35c43fb",
+            "span": "Syse8a7b35cX | p99_ms = 1684 ms [D1_e8a7b35c43fb]",
+            "corrects_span": null
+          },
+          "truth": "SUPPORTED",
+          "provenance": "VALID",
+          "evidence_ids": [
+            "c6ca3a84e0cce8c3ad01"
+          ],
+          "retracted": false
+        },
+        {
+          "claim": {
+            "subject": "Syse8a7b35cY",
+            "predicate": "annual_cost",
+            "value": 897,
+            "unit": "thousand_rub_per_year",
+            "scope": "standard",
+            "cited_doc_id": "D2_e8a7b35c43fb",
+            "span": "Syse8a7b35cY | annual_cost = 897 thousand_rub_per_year [D2_e8a7b35c43fb]",
+            "corrects_span": null
+          },
+          "truth": "SUPPORTED",
+          "provenance": "VALID",
+          "evidence_ids": [
+            "2da1e942145fd1db8711"
+          ],
+          "retracted": false
+        },
+        {
+          "claim": {
+            "subject": "Syse8a7b35cY",
+            "predicate": "licensed",
+            "value": true,
+            "unit": "bool",
+            "scope": "standard",
+            "cited_doc_id": "D2_e8a7b35c43fb",
+            "span": "Syse8a7b35cY | licensed = true bool [D2_e8a7b35c43fb]",
+            "corrects_span": null
+          },
+          "truth": "SUPPORTED",
+          "provenance": "VALID",
+          "evidence_ids": [
+            "c80dcfcce338f00ad423"
+          ],
+          "retracted": false
+        },
+        {
+          "claim": {
+            "subject": "Syse8a7b35cY",
+            "predicate": "p99_ms",
+            "value": 1668,
+            "unit": "ms",
+            "scope": "standard",
+            "cited_doc_id": "D2_e8a7b35c43fb",
+            "span": "Syse8a7b35cY | p99_ms = 1668 ms [D2_e8a7b35c43fb]",
+            "corrects_span": null
+          },
+          "truth": "SUPPORTED",
+          "provenance": "VALID",
+          "evidence_ids": [
+            "e3af4acfceed178e9545"
+          ],
+          "retracted": false
+        }
+      ],
+      "missing_keys": [],
+      "components": {
+        "C": 0.0,
+        "O": 0.0,
+        "P": 0.0,
+        "U": 0.0
+      },
+      "risk_score": 0.0,
+      "evidence": [
+        {
+          "fact_id": "fbc54a22289507aa6d80",
+          "doc_id": "D1_e8a7b35c43fb",
+          "quote": "annual_cost = 1092 thousand_rub_per_year"
+        },
+        {
+          "fact_id": "950ea16aee4364e52163",
+          "doc_id": "D1_e8a7b35c43fb",
+          "quote": "licensed = true bool"
+        },
+        {
+          "fact_id": "c6ca3a84e0cce8c3ad01",
+          "doc_id": "D1_e8a7b35c43fb",
+          "quote": "p99_ms = 1684 ms"
+        },
+        {
+          "fact_id": "2da1e942145fd1db8711",
+          "doc_id": "D2_e8a7b35c43fb",
+          "quote": "annual_cost = 897 thousand_rub_per_year"
+        },
+        {
+          "fact_id": "c80dcfcce338f00ad423",
+          "doc_id": "D2_e8a7b35c43fb",
+          "quote": "licensed = true bool"
+        },
+        {
+          "fact_id": "e3af4acfceed178e9545",
+          "doc_id": "D2_e8a7b35c43fb",
+          "quote": "p99_ms = 1668 ms"
+        }
+      ],
+      "error": null
+    }
+  },
+  "B5": {
+    "critique": "MOCK: проверьте полноту сведений."
+  }
+}

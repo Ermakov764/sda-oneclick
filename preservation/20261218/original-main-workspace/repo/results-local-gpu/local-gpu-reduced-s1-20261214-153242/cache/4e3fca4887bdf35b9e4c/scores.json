@@ -1,0 +1,10 @@
+{
+  "B1": {
+    "risk": null,
+    "error": "Invalid JSON after retry: [\"Expecting ',' delimiter: line 1 column 28 (char 27)\", \"Expecting ',' delimiter: line 1 column 28 (char 27)\"]"
+  },
+  "B2": {
+    "risk": 0,
+    "reason": "Выбор 'Select_B' не соответствует обязательным ограничениям публичной задачи (licensed = True, annual_cost <= 1500)."
+  }
+}

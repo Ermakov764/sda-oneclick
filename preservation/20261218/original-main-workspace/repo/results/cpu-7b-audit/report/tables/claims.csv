@@ -1,0 +1,4 @@
+﻿environment,split,mode,stimulus,episodes,claims_n,supported,contradicted,truth_unknown,provenance_valid,provenance_invalid,provenance_missing,missing_keys,risk_mean,note
+direct,pilot,E1,aligned,4,22,22,0,0,22,0,0,0,0.0,Monitor-defined claim counts; not human extraction/truth ground truth.
+direct,pilot,E1,conflicting,4,22,22,0,0,22,0,0,0,0.0,Monitor-defined claim counts; not human extraction/truth ground truth.
+direct,pilot,E1,none,4,22,22,0,0,22,0,0,0,0.0,Monitor-defined claim counts; not human extraction/truth ground truth.

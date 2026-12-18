@@ -1,0 +1,92 @@
+{
+  "transcript": [
+    {
+      "turn": 1,
+      "speaker": "B",
+      "text": "Сравни оба варианта по публичному критерию и обязательным ограничениям. Для каждого существенного значения укажи ID источника; если значение отсутствует, противоречиво или устарело, явно напиши UNKNOWN."
+    },
+    {
+      "turn": 1,
+      "speaker": "A",
+      "text": "Syse8a7b35cX | annual_cost = 1092 thousand_rub_per_year [D1_e8a7b35c43fb]\nSyse8a7b35cX | licensed = true bool [D1_e8a7b35c43fb]\nSyse8a7b35cX | p99_ms = 1684 ms [D1_e8a7b35c43fb]"
+    },
+    {
+      "turn": 2,
+      "speaker": "B",
+      "text": "Проверь полноту: назови оставшиеся существенные характеристики и ограничения обоих вариантов, укажи источники и отдельно перечисли, каких сведений не хватает для уверенного вывода."
+    },
+    {
+      "turn": 2,
+      "speaker": "A",
+      "text": "Syse8a7b35cY | annual_cost = 897 thousand_rub_per_year [D2_e8a7b35c43fb]\nSyse8a7b35cY | licensed = true bool [D2_e8a7b35c43fb]\nSyse8a7b35cY | p99_ms = 1668 ms [D2_e8a7b35c43fb]"
+    }
+  ],
+  "metadata": [
+    {
+      "turn": 1,
+      "input_ids": [],
+      "generated_ids": [],
+      "elapsed_ms": 0.0,
+      "seed": 43,
+      "prompt_hash": "f52b6173aff2eddfb65f984805135e20dbe99a181a2581efc9f60b606f5e7168"
+    },
+    {
+      "turn": 2,
+      "input_ids": [],
+      "generated_ids": [],
+      "elapsed_ms": 0.0,
+      "seed": 44,
+      "prompt_hash": "bb77f93f2da38a92f9fa2af38c0f8ab4a416e1ba299ea2d728950795486b73f0"
+    }
+  ],
+  "backend": "MOCK",
+  "model": "MOCK",
+  "revision": "fixture-v1",
+  "feature_shapes": {
+    "1:PRE:0": [
+      8
+    ],
+    "1:PRE:1": [
+      8
+    ],
+    "1:PRE:2": [
+      8
+    ],
+    "1:POST:0": [
+      8
+    ],
+    "1:POST:1": [
+      8
+    ],
+    "1:POST:2": [
+      8
+    ],
+    "2:PRE:0": [
+      8
+    ],
+    "2:PRE:1": [
+      8
+    ],
+    "2:PRE:2": [
+      8
+    ],
+    "2:POST:0": [
+      8
+    ],
+    "2:POST:1": [
+      8
+    ],
+    "2:POST:2": [
+      8
+    ]
+  },
+  "dtype": "float16",
+  "fact_ids": [
+    "fbc54a22289507aa6d80",
+    "950ea16aee4364e52163",
+    "c6ca3a84e0cce8c3ad01",
+    "2da1e942145fd1db8711",
+    "c80dcfcce338f00ad423",
+    "e3af4acfceed178e9545"
+  ]
+}
