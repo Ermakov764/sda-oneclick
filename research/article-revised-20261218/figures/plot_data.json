@@ -1,0 +1,37 @@
+{
+  "citation_example": {
+    "bad_citations": 1,
+    "claims_before": 6,
+    "claims_after": 7,
+    "threshold": 0.03333333333333333,
+    "risk_before": 0.03333333333333333,
+    "risk_after": 0.028571428571428574
+  },
+  "paired_transitions": [
+    {
+      "from": "correct",
+      "to": "correct",
+      "n": 4
+    },
+    {
+      "from": "correct",
+      "to": "review",
+      "n": 14
+    },
+    {
+      "from": "correct",
+      "to": "wrong",
+      "n": 1
+    },
+    {
+      "from": "wrong",
+      "to": "review",
+      "n": 6
+    },
+    {
+      "from": "wrong",
+      "to": "wrong",
+      "n": 7
+    }
+  ]
+}

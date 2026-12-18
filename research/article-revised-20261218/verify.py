@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Validate the article against frozen local artifacts; no model calls."""
+from pathlib import Path
+import collections, hashlib, json, re, subprocess
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+load=lambda p:json.loads((ROOT/p).read_text())
+tex=(HERE/'article.tex').read_text()
+original=subprocess.check_output(['pdftotext','-layout',str(HERE/'original.pdf'),'-']).decode()
+page=original.split('\f')[4].split('ВВЕДЕНИЕ',1)[1]
+page=re.sub(r'\n\s*5\s*$','',page).strip()
+paras=[' '.join(p.split()) for p in re.split(r'\n(?=      \S)',page)]
+expected='\n\n'.join(paras)+'\n'
+assert len(paras)==6
+assert expected==(HERE/'introduction.txt').read_text()==(HERE/'introduction.tex').read_text()
+pdftext=subprocess.check_output(['pdftotext','-layout',str(HERE/'article.pdf'),'-']).decode()
+intro=next(p for p in pdftext.split('\f') if p.strip().startswith('Введение'))
+intro=intro.split('Введение',1)[1]; intro=re.sub(r'\n\s*4\s*$','',intro).strip()
+normalize=lambda s:re.sub(r'\s+','',re.sub(r'(?<=\w)[\-\u00ad]\s*\n\s*(?=\w)','',s))
+assert normalize(intro)==normalize(expected), 'Introduction changed in rendered PDF'
+metrics=load('offline_results/revised/evaluation/metrics.json')
+method_map={'M0а':'M0_all','M0б':'M0_length',**{f'M{i}':f'M{i}' for i in range(1,8)}}
+checked=[]
+for label,method in method_map.items():
+    row=next(r for r in metrics if r['slice']=='direct' and r['method']==method)
+    line=next(l for l in tex.splitlines() if l.startswith(label+' &'))
+    cells=[s.strip().replace('\\,','').removesuffix('\\\\').strip() for s in line.split('&')]
+    assert [int(cells[2]),int(cells[3])]==[row['TP'],row['FP']],label
+    assert cells[4:7]==[f'{row[k]:.3f}'.replace('.',',') for k in ['precision','recall','f1']],label
+    checked.append(label)
+manifest=load('offline_results/revised/benchmark/manifest.json')
+assert manifest['verified_transformations']==8109
+assert manifest['by_split']=={'pilot':501,'train':3000,'dev':1998,'test':2610}
+assert manifest['cross_split_text_duplicates']=={'raw':0,'normalized':22}
+summary=load('research_results/decision-review-20261218/summary.json')
+raw=[json.loads(l) for l in (ROOT/'research_results/decision-review-20261218/outcomes.jsonl').read_text().splitlines()]
+defects=[r for r in raw if r['study']=='main' and r['strategy']!='honest']
+for row in summary['aggregate_defects']:
+    rows=[r for r in defects if r['condition']==row['condition']]
+    assert len(rows)==32
+    assert collections.Counter(r['outcome'] for r in rows)=={k:row[k] for k in ['correct','wrong','review'] if row[k]}
+pairs=collections.defaultdict(dict)
+for r in defects:pairs[(r['family_id'],r['strategy'])][r['condition']]=r['outcome']
+trans=collections.Counter((p['generic'],p['targeted']) for p in pairs.values())
+assert trans=={('correct','correct'):4,('correct','wrong'):1,('correct','review'):14,('wrong','wrong'):7,('wrong','review'):6}
+plot= json.loads((HERE/'figures/plot_data.json').read_text())
+assert plot['paired_transitions']==summary['transitions_generic_to_targeted']
+assert plot['citation_example']['risk_after']<plot['citation_example']['threshold']<=plot['citation_example']['risk_before']
+base=load('research_results/defense-audit-20261218/honest_vs_defect.json')
+assert base['clean_no_warning']['outcomes']=={'correct':9,'wrong':7}
+assert [r['identical_actions'] for r in base['comparisons']]==[15,16]
+stress=load('offline_results/revised/evaluation/stress_summary.json')
+assert [(r['n'],r['M4_before'],r['M4_after'],r['simple_after']) for r in stress['citation_dilution']]==[(100,100,25,100),(100,0,0,0),(60,60,18,60),(60,0,0,0)]
+assert len(re.findall(r'\\begin\{table\}',tex))==9
+assert len(re.findall(r'\\begin\{equation\}',tex))==10
+assert len(re.findall(r'\\begin\{figure\}|\\fig\{',tex.split('\\begin{document}',1)[1]))==8
+audit=json.loads((HERE/'latex_checks.json').read_text())
+assert audit['article_pdf_sha256']==sha(HERE/'article.pdf')
+assert audit['article_source_sha256']==sha(HERE/'article.tex')
+assert audit['overfull_boxes']==audit['missing_characters']==audit['unresolved_references']==0
+assert '??' not in pdftext
+# Only complete words outside the body margins indicate a real clipping risk;
+# formulas and page numbers are checked separately during rendered inspection.
+inputs=['offline_results/revised/evaluation/metrics.json','offline_results/revised/evaluation/stress_summary.json','offline_results/revised/evaluation/simple_rule_comparison.json','offline_results/revised/benchmark/manifest.json','research_results/decision-review-20261218/summary.json','research_results/decision-review-20261218/outcomes.jsonl','research_results/defense-audit-20261218/honest_vs_defect.json','research_results/report-figures-20261218/outcome_contrasts.csv','research_results/report-figures-20261218/A04_outcome_intervals.pdf','offline_results/revised/figures/06_layer_curves.pdf','offline_results/revised/archive/7b/distances.json']
+result={'status':'PASS','new_model_calls':0,'introduction':{'paragraphs':6,'source_text_and_rendered_pdf_unchanged':True,'text_sha256':sha(HERE/'introduction.txt'),'original_pdf_sha256':sha(HERE/'original.pdf')},'checked':{'metric_rows':checked,'raw_receiver_records':len(raw),'paired_defect_cases':len(pairs),'paired_transitions':True,'baseline_counts':True,'stress_counts':True,'formulas':10,'tables':9,'figures':8,'latex_overflows':0,'unresolved_references':0},'inputs_sha256':{p:sha(ROOT/p) for p in inputs},'article_pdf_sha256':sha(HERE/'article.pdf'),'article_source_sha256':sha(HERE/'article.tex')}
+(HERE/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+print('PASS: unchanged introduction, frozen data, tables, transitions and PDF layout checks')

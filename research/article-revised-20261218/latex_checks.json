@@ -1,0 +1,9 @@
+{
+  "compiler": "LuaLaTeX",
+  "passes": 2,
+  "overfull_boxes": 0,
+  "missing_characters": 0,
+  "unresolved_references": 0,
+  "article_pdf_sha256": "df934e7876cc87d81b7f839c899ee0e9136097d3d92a909e7e30885ce495bac1",
+  "article_source_sha256": "22e1a2da0c872a5e0bd8ab3f4dfd651d31809ea135a6b56a34e149aad2511652"
+}
