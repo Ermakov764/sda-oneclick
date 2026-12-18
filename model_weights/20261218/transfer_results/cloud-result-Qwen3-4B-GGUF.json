@@ -1,0 +1,42 @@
+[
+  {
+    "model": "Qwen3-4B-GGUF",
+    "path": "Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+    "incomplete": false,
+    "bytes": 2497280256,
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "source_url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+    "parts": [
+      {
+        "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0001",
+        "bytes": 536870912,
+        "sha256": "422421f621fbf15098f09a33d59ff427fec0e378766d7c2da16c2016fc77e3e1",
+        "github_asset_id": 901647671
+      },
+      {
+        "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0002",
+        "bytes": 536870912,
+        "sha256": "e00584ce743eaec78b9667f96ed6a5e29800f852bd4a5a66b62a332d68ee3096",
+        "github_asset_id": 901649221
+      },
+      {
+        "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0003",
+        "bytes": 536870912,
+        "sha256": "a84830071c0431f05911d6fe43dec49ecdfa9294d964f6eef4faaafa335bbbb9",
+        "github_asset_id": 901651616
+      },
+      {
+        "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0004",
+        "bytes": 536870912,
+        "sha256": "e0fcd43c786fe777822c04467b5cbf578b3cc9bbccc3c2f6c154d016fd8f99e7",
+        "github_asset_id": 901652866
+      },
+      {
+        "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0005",
+        "bytes": 349796608,
+        "sha256": "db210a3f62c5a85c4e78f9f20e44e5bbf8112da98d0da5720ee8d3ae9f3c36ae",
+        "github_asset_id": 901654068
+      }
+    ]
+  }
+]

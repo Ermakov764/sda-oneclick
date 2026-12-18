@@ -1,0 +1,12 @@
+{
+  "test_type": "isolated fixture; no model inference or full-weight re-download",
+  "restore_script": "tools/restore_model_weights.py",
+  "checks": {
+    "byte_exact_two_part_reassembly": true,
+    "metadata_config_restored": true,
+    "corrupted_part_rejected_before_success": true
+  },
+  "fixture_bytes": 25,
+  "fixture_sha256": "df0baa531d412f95636f5eb06863561bbe440be13e5ff61879bd6405be11df00",
+  "scope": "Actual release parts are independently verified against GitHub SHA256; the fixture validates restoration behavior, not model quality."
+}

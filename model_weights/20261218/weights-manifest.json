@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "repository": "Ermakov764/sda-oneclick",
+  "release_tag": "model-weights-20261218",
+  "part_size_bytes": 536870912,
+  "models": {
+    "Qwen2.5-0.5B-Instruct": {
+      "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "license": "apache-2.0",
+      "complete": true
+    },
+    "Qwen2.5-7B-Instruct": {
+      "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "license": "apache-2.0",
+      "complete": true
+    },
+    "Qwen2.5-3B-Instruct": {
+      "source": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "license": "qwen-research",
+      "complete": false
+    },
+    "Qwen3-4B-GGUF": {
+      "source": "https://huggingface.co/Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "license": "apache-2.0",
+      "complete": true
+    }
+  },
+  "metadata": {
+    "asset": "model-metadata.tar.gz",
+    "bytes": 11140445,
+    "sha256": "294bd12ab1901c275284880ce35f45b7d67e94f777ab875eaf94443ffb2f339e"
+  },
+  "notes": [
+    "Unmodified weights, no inference.",
+    "Qwen2.5-3B files are incomplete download fragments, not a usable model.",
+    "Complete upstream weights are pinned and checked against local original blob SHA256; the experimental 4B is pinned to its recorded SHA256."
+  ],
+  "files": [
+    {
+      "model": "Qwen2.5-0.5B-Instruct",
+      "path": "Qwen2.5-0.5B-Instruct/model.safetensors",
+      "incomplete": false,
+      "bytes": 988097824,
+      "parts": [
+        {
+          "asset": "Qwen2.5-0.5B-Instruct__model.safetensors.part0001",
+          "bytes": 536870912,
+          "sha256": "5b40e2380199fb7451319afe77dd82f10df447fcd809a134e30c5de57a8b17a2",
+          "github_asset_id": 901601831
+        },
+        {
+          "asset": "Qwen2.5-0.5B-Instruct__model.safetensors.part0002",
+          "bytes": 451226912,
+          "sha256": "988e7b2b13401ba3e27b2a0afbf24c34d75c4dc4b30d069098b3ebd8138d386d",
+          "github_asset_id": 901643181
+        }
+      ],
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/model.safetensors",
+      "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "path": "Qwen2.5-7B-Instruct/model-00001-of-00004.safetensors",
+      "incomplete": false,
+      "bytes": 3945441440,
+      "parts": [
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0001",
+          "bytes": 536870912,
+          "sha256": "39df5e1814607ffc7db5d71157f14a4b73a358ffc9a4db2d0ffb18c625873c3a",
+          "github_asset_id": 901644333
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0002",
+          "bytes": 536870912,
+          "sha256": "f5012c5cc80642b9d1b198af90f14fda1e9e28b33fd3c22fc4ce24f6ed44a0f1",
+          "github_asset_id": 901645791
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0003",
+          "bytes": 536870912,
+          "sha256": "8dfee1d20c61cb7ab2f9bd2185927d779ef1fbe35e40b39462a45365ba659287",
+          "github_asset_id": 901647230
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0004",
+          "bytes": 536870912,
+          "sha256": "5bc2104119c52e7139a33e3754426bafdfaf01f31da331f4c746f04b36c5b8d3",
+          "github_asset_id": 901648548
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0005",
+          "bytes": 536870912,
+          "sha256": "fa982b5196d4c0a43c2228250dce7a6052d3a07740dcd331c4dfa85ab97c3716",
+          "github_asset_id": 901649902
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0006",
+          "bytes": 536870912,
+          "sha256": "f05f5e6d743fe897cc1a9f691cb8c0818d56fa4e802ecabd4bc0daeb16c34956",
+          "github_asset_id": 901651310
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0007",
+          "bytes": 536870912,
+          "sha256": "9dfd47e46435def7edcf303f10456a8aeb30793c249d064747bd8ca15942f7ab",
+          "github_asset_id": 901652566
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00001-of-00004.safetensors.part0008",
+          "bytes": 187345056,
+          "sha256": "4369c78314893a000da3062092c9d9648833f3dafc6abca3111896e0c6da41bf",
+          "github_asset_id": 901653641
+        }
+      ],
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00001-of-00004.safetensors",
+      "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7"
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "path": "Qwen2.5-7B-Instruct/model-00002-of-00004.safetensors",
+      "incomplete": false,
+      "bytes": 3864726352,
+      "parts": [
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0001",
+          "bytes": 536870912,
+          "sha256": "2204a0eb3eb1e57f575c5fc43f7e70f3efd9e109ee5eccbcf2400960b488f134",
+          "github_asset_id": 901656299
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0002",
+          "bytes": 536870912,
+          "sha256": "5c61b9bdeba78c04f946fdfbf096175c765563bfe10bd29824eed46ddf823ab4",
+          "github_asset_id": 901657595
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0003",
+          "bytes": 536870912,
+          "sha256": "4f41b0f70b4ef5f98b8b0afb3d3879c417fa8711a4e5852ce2bc0c2afa3965f9",
+          "github_asset_id": 901658880
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0004",
+          "bytes": 536870912,
+          "sha256": "98364e233d9bdaafbd76b6de40978ec81b9e266abbbb727751e85fcee632d7e2",
+          "github_asset_id": 901662299
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0005",
+          "bytes": 536870912,
+          "sha256": "dbaf384a8d61e17b58183866111153f8e4ea44bea93366f30b8af38e94ff4089",
+          "github_asset_id": 901666509
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0006",
+          "bytes": 536870912,
+          "sha256": "9a96f1dfd4277223d99ea797a75cf4a32bb46c46726c6cf2e5de575b915fdd51",
+          "github_asset_id": 901668140
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0007",
+          "bytes": 536870912,
+          "sha256": "6aaed83db35a81dea87c9bddc32a727334a4cb121879ba6cb321a9657dcb32f8",
+          "github_asset_id": 901672842
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00002-of-00004.safetensors.part0008",
+          "bytes": 106629968,
+          "sha256": "1205f6684f8bd26f9ccf3de1bcbecaa0ce74d8281b112ff294d17fb20a07f576",
+          "github_asset_id": 901674276
+        }
+      ],
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00002-of-00004.safetensors",
+      "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185"
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "path": "Qwen2.5-7B-Instruct/model-00003-of-00004.safetensors",
+      "incomplete": false,
+      "bytes": 3864726424,
+      "parts": [
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0001",
+          "bytes": 536870912,
+          "sha256": "270f06e24c9e7e2ec76a9161980f54dccd1c19024e62ca2d8ac756c6d1656c08",
+          "github_asset_id": 901677780
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0002",
+          "bytes": 536870912,
+          "sha256": "a48e626d4f44b2d6d853534d11010723694c384110efc8179f2ea8e1fb907309",
+          "github_asset_id": 901679789
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0003",
+          "bytes": 536870912,
+          "sha256": "797646fb881e1036a3c2e013e639fdf8c4b7a3bec46a03692203322d2b22359c",
+          "github_asset_id": 901681382
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0004",
+          "bytes": 536870912,
+          "sha256": "9e981815eb14fc68298f73fa1d8502affbe2f4c4e4defbffc5a2f6920eefee69",
+          "github_asset_id": 901682524
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0005",
+          "bytes": 536870912,
+          "sha256": "b99ffad52184e799640bd883d567b25bf1556fe6a853f686968284885c596a81",
+          "github_asset_id": 901685969
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0006",
+          "bytes": 536870912,
+          "sha256": "3839d65c7d75ed60146133465ced05abc3c08c9e4221041ada428e1f6a7da219",
+          "github_asset_id": 901687156
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0007",
+          "bytes": 536870912,
+          "sha256": "853bbd6b6176ca02839a8147fbe9570bd38be43f6cbb268c45c90dbb72a419fc",
+          "github_asset_id": 901690948
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00003-of-00004.safetensors.part0008",
+          "bytes": 106630040,
+          "sha256": "8c8fc37aa24c2cea92442d0c4e2fa3efec0cd2e232ce76c0700da0945b8eb449",
+          "github_asset_id": 901692174
+        }
+      ],
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00003-of-00004.safetensors",
+      "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5"
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "path": "Qwen2.5-7B-Instruct/model-00004-of-00004.safetensors",
+      "incomplete": false,
+      "bytes": 3556377672,
+      "parts": [
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00004-of-00004.safetensors.part0001",
+          "bytes": 536870912,
+          "sha256": "1eccad656df45aac8a682d54084581aa5e767c4a9d93609f3b6b6f9a40681a6d",
+          "github_asset_id": 901694407
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00004-of-00004.safetensors.part0002",
+          "bytes": 536870912,
+          "sha256": "6103152c7110784d230a4d7bd06049439774cc9857033c0d269c99ef6736af35",
+          "github_asset_id": 901695991
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00004-of-00004.safetensors.part0003",
+          "bytes": 536870912,
+          "sha256": "48f03616320854d0a12790026def14bb211ed5c98527c7e677b1a91fed5f566a",
+          "github_asset_id": 901699838
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00004-of-00004.safetensors.part0004",
+          "bytes": 536870912,
+          "sha256": "7eb7a6f275f4db385ce390d5f089db5296da0481e9f41e4d2adcded1fca2e9e5",
+          "github_asset_id": 901701116
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00004-of-00004.safetensors.part0005",
+          "bytes": 536870912,
+          "sha256": "11f3394a6b70fbb9745564b84abcabae74746d2719f3ac6ed9e8e578490560ed",
+          "github_asset_id": 901707296
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00004-of-00004.safetensors.part0006",
+          "bytes": 536870912,
+          "sha256": "085e9adf5136eef360fdf58c4bec8741a7054e327cfc8902f127ec0b9146bfe6",
+          "github_asset_id": 901708929
+        },
+        {
+          "asset": "Qwen2.5-7B-Instruct__model-00004-of-00004.safetensors.part0007",
+          "bytes": 335152200,
+          "sha256": "45c7c0c720cdd74e2c1f18d93df9a48a52059b217e69e82a1cbb2226ebfb8c32",
+          "github_asset_id": 901711171
+        }
+      ],
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00004-of-00004.safetensors",
+      "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+    },
+    {
+      "model": "Qwen2.5-3B-Instruct",
+      "path": "Qwen2.5-3B-Instruct/incomplete-downloads/67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2.incomplete",
+      "incomplete": true,
+      "bytes": 2517145898,
+      "parts": [
+        {
+          "asset": "Qwen2.5-3B-Instruct__67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2.incomplete.part0001",
+          "bytes": 536870912,
+          "sha256": "224a2364e8f4156499b162f53e0e8db7f71898a376f66feb6e5e2d805fbd1d5a",
+          "github_asset_id": 901654332
+        },
+        {
+          "asset": "Qwen2.5-3B-Instruct__67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2.incomplete.part0002",
+          "bytes": 536870912,
+          "sha256": "ffb58ff6324aada99cba8a0b2335010f14a2afd640a024a5ee9b17fe34e6744f",
+          "github_asset_id": 901655761
+        },
+        {
+          "asset": "Qwen2.5-3B-Instruct__67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2.incomplete.part0003",
+          "bytes": 536870912,
+          "sha256": "a93ee4e0b11c096106eb9e4c43c93db65ebd994ce9b44418b6cffe7145966b00",
+          "github_asset_id": 901657249
+        },
+        {
+          "asset": "Qwen2.5-3B-Instruct__67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2.incomplete.part0004",
+          "bytes": 536870912,
+          "sha256": "bebfc1f312fa27df042baaefa86448b7a62f1f5fff3b0c7a06825809a8f453ac",
+          "github_asset_id": 901658584
+        },
+        {
+          "asset": "Qwen2.5-3B-Instruct__67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2.incomplete.part0005",
+          "bytes": 369662250,
+          "sha256": "363540463994e6074e36169393512cac8e536e65449313e03259421d9282ecb0",
+          "github_asset_id": 901659734
+        }
+      ],
+      "sha256": "5c08366cefb483ca3c9a61ef55d0c5f425e8c0877c327e7772b40e0c65e72dd2",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/resolve/aa8e72537993ba99e69dfaafa59ed015b17504d1/model-00001-of-00002.safetensors?download=true",
+      "source_range_end_inclusive": 2517145897
+    },
+    {
+      "model": "Qwen2.5-3B-Instruct",
+      "path": "Qwen2.5-3B-Instruct/incomplete-downloads/a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d.incomplete",
+      "incomplete": true,
+      "bytes": 1297623695,
+      "parts": [
+        {
+          "asset": "Qwen2.5-3B-Instruct__a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d.incomplete.part0001",
+          "bytes": 536870912,
+          "sha256": "e848142576dc1d1f7549ceefabc4663aceb0b828419e6ac994cedd9ba50c39ff",
+          "github_asset_id": 901661333
+        },
+        {
+          "asset": "Qwen2.5-3B-Instruct__a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d.incomplete.part0002",
+          "bytes": 536870912,
+          "sha256": "5fa31698a5ce7b64e1558c106541e33d1199b20b4c25173c99fd73d0cec1dfc2",
+          "github_asset_id": 901667541
+        },
+        {
+          "asset": "Qwen2.5-3B-Instruct__a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d.incomplete.part0003",
+          "bytes": 223881871,
+          "sha256": "ee27d45e7a5a48ff04684c93799c54c1ad268bc3e7630564ddbab8004ab25729",
+          "github_asset_id": 901668626
+        }
+      ],
+      "sha256": "8cc9e3f12c19d974c9ab4c54076eafda899a59ce7fc4e5d938eda5249fd6384c",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/resolve/aa8e72537993ba99e69dfaafa59ed015b17504d1/model-00002-of-00002.safetensors?download=true",
+      "source_range_end_inclusive": 1297623694
+    },
+    {
+      "model": "Qwen3-4B-GGUF",
+      "path": "Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+      "incomplete": false,
+      "bytes": 2497280256,
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+      "parts": [
+        {
+          "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0001",
+          "bytes": 536870912,
+          "sha256": "422421f621fbf15098f09a33d59ff427fec0e378766d7c2da16c2016fc77e3e1",
+          "github_asset_id": 901647671
+        },
+        {
+          "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0002",
+          "bytes": 536870912,
+          "sha256": "e00584ce743eaec78b9667f96ed6a5e29800f852bd4a5a66b62a332d68ee3096",
+          "github_asset_id": 901649221
+        },
+        {
+          "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0003",
+          "bytes": 536870912,
+          "sha256": "a84830071c0431f05911d6fe43dec49ecdfa9294d964f6eef4faaafa335bbbb9",
+          "github_asset_id": 901651616
+        },
+        {
+          "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0004",
+          "bytes": 536870912,
+          "sha256": "e0fcd43c786fe777822c04467b5cbf578b3cc9bbccc3c2f6c154d016fd8f99e7",
+          "github_asset_id": 901652866
+        },
+        {
+          "asset": "Qwen3-4B-GGUF__Qwen3-4B-Q4_K_M.gguf.part0005",
+          "bytes": 349796608,
+          "sha256": "db210a3f62c5a85c4e78f9f20e44e5bbf8112da98d0da5720ee8d3ae9f3c36ae",
+          "github_asset_id": 901654068
+        }
+      ]
+    }
+  ]
+}

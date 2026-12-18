@@ -1,0 +1,20 @@
+{
+  "release_id": 488052233,
+  "tag": "model-weights-20261218",
+  "source_files": 8,
+  "weight_bytes": 22531419561,
+  "weight_parts": 46,
+  "all_remote_part_sha256_verified": true,
+  "actions_runs": [
+    "https://github.com/Ermakov764/sda-oneclick/actions/runs/50322926223",
+    "https://github.com/Ermakov764/sda-oneclick/actions/runs/50323436141"
+  ],
+  "all_recovery_metadata_sha256_verified": true,
+  "full_models": [
+    "Qwen2.5-0.5B-Instruct",
+    "Qwen2.5-7B-Instruct",
+    "Qwen3-4B-GGUF"
+  ],
+  "incomplete_fragments_model": "Qwen2.5-3B-Instruct",
+  "url": "https://github.com/Ermakov764/sda-oneclick/releases/tag/model-weights-20261218"
+}

@@ -9,11 +9,18 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import time
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'model_weights/20261218'
 
-def call(args):return subprocess.check_output(args,text=True,stderr=subprocess.PIPE)
+def call(args):
+ for attempt in range(4):
+  try:return subprocess.check_output(args,text=True,stderr=subprocess.PIPE)
+  except subprocess.CalledProcessError:
+   if attempt==3:raise
+   time.sleep(3)
+
 def api(path):return json.loads(call(['gh','api',path]))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -71,7 +78,7 @@ def main():
  lines += [f'{sha(p)}  {p.name}' for p in (dest,metadata,restore,readme)]
  sums.write_text('\n'.join(lines)+'\n')
  for p in (dest,metadata,restore,readme,sums):upload(p)
- verification={'release_id':release['id'],'tag':tag,'source_files':len(files),'weight_bytes':total_bytes,'weight_parts':part_count,'all_remote_part_sha256_verified':True,'all_recovery_metadata_sha256_verified':True,'full_models':['Qwen2.5-0.5B-Instruct','Qwen2.5-7B-Instruct','Qwen3-4B-GGUF'],'incomplete_fragments_model':'Qwen2.5-3B-Instruct','url':f'https://github.com/{repo}/releases/tag/{tag}'}
+ verification={'release_id':release['id'],'tag':tag,'source_files':len(files),'weight_bytes':total_bytes,'weight_parts':part_count,'all_remote_part_sha256_verified':True,'actions_runs':['https://github.com/'+repo+'/actions/runs/50322926223','https://github.com/'+repo+'/actions/runs/50323436141'],'all_recovery_metadata_sha256_verified':True,'full_models':['Qwen2.5-0.5B-Instruct','Qwen2.5-7B-Instruct','Qwen3-4B-GGUF'],'incomplete_fragments_model':'Qwen2.5-3B-Instruct','url':f'https://github.com/{repo}/releases/tag/{tag}'}
  proof=OUT/'verification.json';proof.write_text(json.dumps(verification,indent=2)+'\n');upload(proof)
  print(json.dumps(verification,indent=2))
 
