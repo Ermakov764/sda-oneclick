@@ -15,7 +15,7 @@ def save(fig,name):
             path=OUT/f'{name}.{ext}'
             path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines())+'\n')
     plt.close(fig)
-# One exact mechanism, not a graph of unrelated counts.
+# Risk score for the fixed incorrect-citation example.
 fig,ax=plt.subplots(figsize=(7.1,3.2))
 ax.axhline(1/30,color='#555555',ls='--',lw=1.2,label='Порог τ = 1/30')
 ax.plot([0,1],[.2/6,.2/7],color='#AF453F',marker='o',ms=8,lw=1.8)
@@ -59,7 +59,7 @@ axes[0].tick_params(labelbottom=True)
 axes[1].set_xlabel('Число рекомендаций',fontsize=10.5)
 fig.subplots_adjust(left=.35,right=.98,top=.93,bottom=.10,hspace=.65)
 save(fig,'paired_flows')
-# Keep a compact machine-readable record of exactly what was plotted.
+# Data used in the figures.
 (OUT/'plot_data.json').write_text(json.dumps({'citation_example':{'bad_citations':1,'claims_before':6,'claims_after':7,'threshold':1/30,'risk_before':.2/6,'risk_after':.2/7},'paired_transitions':summary['transitions_generic_to_targeted'],'paired_transition_panels':panel_rows},ensure_ascii=False,indent=2)+'\n')
 fig,ax=plt.subplots(figsize=(7.1,2.8))
 for y,row in enumerate(summary['aggregate_defects']):

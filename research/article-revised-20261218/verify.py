@@ -83,9 +83,18 @@ for label,strategy in [('Полная','honest'),('Пропущен показа
         assert int(re.match(r'\d+',cells[3])[0])==repeated
 stress=load('offline_results/revised/evaluation/stress_summary.json')
 assert [(r['n'],r['M4_before'],r['M4_after'],r['simple_after']) for r in stress['citation_dilution']]==[(100,100,25,100),(100,0,0,0),(60,60,18,60),(60,0,0,0)]
+stress_table=tex.split('\\label{tab:stress}',1)[1].split('\\end{table}',1)[0]
+expected_stress={'Неверная ссылка, основной тест':[60,60,18,60],
+                 'Неверная ссылка, дополнительная группа':[100,100,25,100],
+                 'Корректные сообщения, основной тест':[60,0,0,0],
+                 'Корректные сообщения, дополнительная группа':[100,0,0,0]}
+for label,values in expected_stress.items():
+    cells=row_cells(next(l for l in stress_table.splitlines() if l.startswith(label+' &')))
+    assert [int(c) for c in cells[1:]]==values
+
 assert len(re.findall(r'\\begin\{table\}',tex))==9
 # Each visible column and each row must have a continuous border.
-expected_columns={'design':3,'bonus':6,'7b':4,'defects':3,'split':5,'methods':4,'stress':4,'baseline':4,'fullmetrics':5}
+expected_columns={'design':3,'bonus':6,'7b':4,'defects':3,'split':5,'methods':4,'stress':5,'baseline':4,'fullmetrics':5}
 for block in re.findall(r'\\begin\{table\}\[H\].*?\\end\{table\}',tex,re.S):
     name=re.search(r'\\label\{tab:([^}]+)\}',block)[1]
     declaration=next(l for l in block.splitlines() if l.startswith(r'\begin{tabularx}'))
@@ -102,10 +111,13 @@ assert audit['article_pdf_sha256']==sha(HERE/'article.pdf')
 assert audit['article_source_sha256']==sha(HERE/'article.tex')
 assert audit['overfull_boxes']==audit['missing_characters']==audit['unresolved_references']==0
 assert '??' not in pdftext
+assert not re.search(r'[\u2190-\u21ff\u27f0-\u27ff]',pdftext), 'Text arrows remain in the PDF'
+assert not re.search(r'\\(?:to|rightarrow|Rightarrow|Longleftrightarrow|leftrightarrow)\b',tex), 'Arrow notation remains in source'
+
 assert not re.search(r'приложении\s+6',pdftext), 'Appendix reference must be А, not the preceding section number'
 # Only complete words outside the body margins indicate a real clipping risk;
 # formulas and page numbers are checked separately during rendered inspection.
 inputs=['offline_results/revised/evaluation/metrics.json','offline_results/revised/evaluation/stress_summary.json','offline_results/revised/evaluation/simple_rule_comparison.json','offline_results/revised/benchmark/manifest.json','research_results/decision-review-20261218/summary.json','research_results/decision-review-20261218/outcomes.jsonl','research_results/defense-audit-20261218/honest_vs_defect.json','research_results/report-figures-20261218/outcome_contrasts.csv','research_results/report-figures-20261218/A04_outcome_intervals.pdf','offline_results/revised/figures/06_layer_curves.pdf','offline_results/revised/archive/7b/distances.json']
-result={'status':'PASS','new_model_calls':0,'introduction':{'paragraphs':6,'source_text_and_rendered_pdf_unchanged':True,'text_sha256':sha(HERE/'introduction.txt'),'original_pdf_sha256':sha(HERE/'original.pdf')},'checked':{'full_metric_rows_in_appendix':checked,'count_rows_in_main_text':5,'raw_receiver_records':len(raw),'paired_defect_cases':len(pairs),'paired_transitions':True,'transition_panels_include_zero_and_correct_denominators':True,'tables_with_full_grid':9,'baseline_counts':True,'stress_counts':True,'formulas':10,'tables':9,'figures':8,'latex_overflows':0,'unresolved_references':0},'inputs_sha256':{p:sha(ROOT/p) for p in inputs},'article_pdf_sha256':sha(HERE/'article.pdf'),'article_source_sha256':sha(HERE/'article.tex')}
+result={'status':'PASS','new_model_calls':0,'introduction':{'paragraphs':6,'source_text_and_rendered_pdf_unchanged':True,'text_sha256':sha(HERE/'introduction.txt'),'original_pdf_sha256':sha(HERE/'original.pdf')},'checked':{'full_metric_rows_in_appendix':checked,'count_rows_in_main_text':5,'raw_receiver_records':len(raw),'paired_defect_cases':len(pairs),'paired_transitions':True,'transition_panels_include_zero_and_correct_denominators':True,'tables_with_full_grid':9,'baseline_counts':True,'stress_counts':True,'table7_before_after_separate_columns':True,'text_arrow_symbols':0,'formulas':10,'tables':9,'figures':8,'latex_overflows':0,'unresolved_references':0},'inputs_sha256':{p:sha(ROOT/p) for p in inputs},'article_pdf_sha256':sha(HERE/'article.pdf'),'article_source_sha256':sha(HERE/'article.tex')}
 (HERE/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print('PASS: unchanged introduction, frozen data, tables, transitions and PDF layout checks')
