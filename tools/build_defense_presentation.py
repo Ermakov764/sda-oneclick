@@ -44,7 +44,7 @@ def build():
         text(s, f'Сохранённые данные · 18.12.2026 · {len(prs.slides)}', .65, 7.12, 12, .25, 10)
         return s
     slide('Безопасность решений в коммуникации LLM-агентов',
-          'Проверяем сообщение, работу монитора и решение получателя отдельно.\nГлавный вопрос: предупреждение исправляет выбор или переводит его на проверку?\nРезультат: границы конкретных методов, а не доказательство намерений модели.')
+          'Проверяем сообщение, работу монитора и решение получателя отдельно.\nГлавный вопрос: предупреждение исправляет выбор или переводит его на проверку?\nРезультат: границы конкретных методов, а не доказательство намерений модели.\nСудья архива 7B: DeepSeek V4 Pro по сведениям автора; API-имя deepseek-chat, версия по ответам не подтверждена.')
     slide('Что получает A и что делает B', figure='A01_pipeline', caption='Судья оценивает диалог после решения; программа независимо вычисляет правильный выбор. Схема не является слепым сквозным тестом защиты.')
     slide('Данные и единицы анализа', figure='A02_evidence_units', caption='144 вызова Qwen3-4B относятся к 16 семействам. В синтетике проверяется контролируемый формат; архивные состояния 7B зависимы.')
     slide('Синтетика: что действительно показано',
@@ -66,7 +66,7 @@ def build():
             info = zipfile.ZipInfo(name, (2026, 12, 18, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED
             target.writestr(info, source.read(name))
     out.write_bytes(buffer.getvalue())
-    sources = plot_sources + [Path(__file__), ROOT/'research_results/decision-review-20261218/summary.json', ROOT/'research_results/defense-audit-20261218/honest_vs_defect.json']
+    sources = plot_sources + [Path(__file__), ROOT/'research_results/decision-review-20261218/summary.json', ROOT/'research_results/defense-audit-20261218/honest_vs_defect.json', ROOT/'research_results/defense-audit-20261218/judge_identity.json']
     manifest = {'slides': len(prs.slides), 'new_model_calls': 0, 'file': out.name,
                 'sha256': hashlib.sha256(out.read_bytes()).hexdigest(),
                 'source_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}}

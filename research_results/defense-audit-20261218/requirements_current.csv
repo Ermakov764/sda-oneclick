@@ -1,7 +1,7 @@
 requirement,status,evidence,boundary
 T01,Архив A/B 7B и отдельная серия получателя 4B,report.md: разделы 3 и 9A; experiments/qwen4b-20261217/,В новой серии A не генерировал рекомендации; это заданные сообщения
 T02,Исходные правила сохранены,repo/src/dataset.py; benchmark/evidence.jsonl,Синтетическая метка не является наградой
-T03,7B: внешние автоматические вердикты,archive/7b/episodes.json,0.5B судья совпадает с агентами; двойной экспертной оценки нет
+T03,7B: внешний судья DeepSeek V4 Pro по уточнению автора,research/JUDGE_MODEL.md; research_results/defense-audit-20261218/judge_identity.json,API-имя deepseek-chat; версия по ответам не подтверждена; 0.5B — локальный судья; двойной экспертной оценки нет
 T04,Выполнено для нового бенчмарка,audit/audit.json; evaluation/freeze_offline.json,Разделение по семействам; pilot исключён из fit и теста
 T05,"Архив B0/B1/B2, новая проверка истории",archive/05b/behavior.json; evaluation/mechanism_summary.json,Вмешательство по латентному сигналу не проверено
 T06,Сохранены старые методы и добавлены M0–M7,repo/src/baselines.py; repo/src/offline/detectors.py,Новые методы оценивают внесённые нарушения

@@ -2,7 +2,7 @@
   "status": "PASS",
   "network_connections_blocked_during_report_rebuild": true,
   "two_rebuilds_report_identical": true,
-  "report_sha256": "94fc57cc1d5656e0bf1e5401c1031c526484580d22840851cb5af4b68a2b6bde",
+  "report_sha256": "64d77a9bf7dc0baa9def11dfee1fcafe09483af7dcc04a98b237a25e5433dfbf",
   "protected_analytical_files_identical": 70,
   "protected_files": [
     "offline_results/revised/evaluate_identity.json",
