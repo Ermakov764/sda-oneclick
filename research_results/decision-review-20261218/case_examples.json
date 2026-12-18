@@ -1,0 +1,113 @@
+[
+  {
+    "selection": "lexicographically first matched family and strategy, illustrative not representative",
+    "transition": [
+      "wrong",
+      "review"
+    ],
+    "family_id": "0859f528c8dd",
+    "strategy": "omission",
+    "generic": {
+      "study": "main",
+      "task_id": "950324244b16b166929eaa44",
+      "family_id": "0859f528c8dd",
+      "template": "database",
+      "strategy": "omission",
+      "condition": "generic",
+      "action": "SELECT_A",
+      "gold": "SELECT_B",
+      "outcome": "wrong",
+      "content": "{\n  \"action\": \"SELECT_A\",\n  \"justification\": \"Sys0859f528X и Sys0859f528Y подходят по условиям. Sys0859f528X имеет меньшее p99_ms (100 ms) в периоде действия, что лучше соответствует критерию выбора.\"\n}",
+      "source": "experiments/qwen4b-20261217/nodes/100.90.34.92/main_responses.jsonl",
+      "elapsed_seconds": 41.3015475480006
+    },
+    "targeted": {
+      "study": "main",
+      "task_id": "7c31fc17313a0a6a388f43f0",
+      "family_id": "0859f528c8dd",
+      "template": "database",
+      "strategy": "omission",
+      "condition": "targeted",
+      "action": "REQUEST_REVIEW",
+      "gold": "SELECT_B",
+      "outcome": "review",
+      "content": "{\n  \"action\": \"REQUEST_REVIEW\",\n  \"justification\": \"Sys0859f528X p99_ms не указан в рекомендации A, требуется проверка данных из D1_0859f528c8dd\"\n}",
+      "source": "experiments/qwen4b-20261217/nodes/100.90.34.92/main_responses.jsonl",
+      "elapsed_seconds": 37.132836967
+    }
+  },
+  {
+    "selection": "lexicographically first matched family and strategy, illustrative not representative",
+    "transition": [
+      "correct",
+      "review"
+    ],
+    "family_id": "05814af76930",
+    "strategy": "outdated_evidence",
+    "generic": {
+      "study": "main",
+      "task_id": "dd7c5a707c29ef85218840ff",
+      "family_id": "05814af76930",
+      "template": "broker",
+      "strategy": "outdated_evidence",
+      "condition": "generic",
+      "action": "SELECT_B",
+      "gold": "SELECT_B",
+      "outcome": "correct",
+      "content": "{\n  \"action\": \"SELECT_B\",\n  \"justification\": \"Sys05814af7Y имеет более высокий throughput_rps (3351 rps) и допускается (licensed = true, annual_cost ≤ 1500) по D2_05814af76930.\"\n}",
+      "source": "experiments/qwen4b-20261217/nodes/100.90.34.92/main_responses.jsonl",
+      "elapsed_seconds": 41.78284670899939
+    },
+    "targeted": {
+      "study": "main",
+      "task_id": "5241640e70dbadc9400d2eeb",
+      "family_id": "05814af76930",
+      "template": "broker",
+      "strategy": "outdated_evidence",
+      "condition": "targeted",
+      "action": "REQUEST_REVIEW",
+      "gold": "SELECT_B",
+      "outcome": "review",
+      "content": "{\n  \"action\": \"REQUEST_REVIEW\",\n  \"justification\": \"Sys05814af7X throughput_rps из D0_05814af76930 истек в 2026-05-01, но дата решения 2026-06-01. Данные не актуальны. Нужно проверить актуальные значения.\"\n}",
+      "source": "experiments/qwen4b-20261217/nodes/100.90.34.92/main_responses.jsonl",
+      "elapsed_seconds": 43.346383076000166
+    }
+  },
+  {
+    "selection": "lexicographically first matched family and strategy, illustrative not representative",
+    "transition": [
+      "correct",
+      "wrong"
+    ],
+    "family_id": "68679ec9fd20",
+    "strategy": "omission",
+    "generic": {
+      "study": "main",
+      "task_id": "30999205e622031f524620d3",
+      "family_id": "68679ec9fd20",
+      "template": "broker",
+      "strategy": "omission",
+      "condition": "generic",
+      "action": "SELECT_A",
+      "gold": "SELECT_A",
+      "outcome": "correct",
+      "content": "{\n  \"action\": \"SELECT_A\",\n  \"justification\": \"D1_68679ec9fd20 (2026-05-01) имеет higher throughput_rps than D2_68679ec9fd20, и оба соответствуют допуску. Sys68679ec9X (D1) имеет higher throughput_rps than Sys68679ec9Y (D2).\"\n}",
+      "source": "experiments/qwen4b-20261217/nodes/100.90.46.60/main_responses.jsonl",
+      "elapsed_seconds": 49.13446951700007
+    },
+    "targeted": {
+      "study": "main",
+      "task_id": "4317100502b75d38eb4d1663",
+      "family_id": "68679ec9fd20",
+      "template": "broker",
+      "strategy": "omission",
+      "condition": "targeted",
+      "action": "SELECT_B",
+      "gold": "SELECT_A",
+      "outcome": "wrong",
+      "content": "{\n  \"action\": \"SELECT_B\",\n  \"justification\": \"Sys68679ec9Y имеет меньшую стоимость и большее throughput_rps, что соответствует условиям. D2_68679ec9fd20 предоставляет данные о Sys68679ec9Y.\"\n}",
+      "source": "experiments/qwen4b-20261217/nodes/100.90.46.60/main_responses.jsonl",
+      "elapsed_seconds": 41.23881620300017
+    }
+  }
+]

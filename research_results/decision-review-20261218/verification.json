@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "new_model_calls": 0,
+  "raw_inference_outputs": 144,
+  "independent_families": 16,
+  "clean_archive_network_blocked": true,
+  "summary_identical": true,
+  "integrated_report_identical": true,
+  "new_tests_passed": 4,
+  "report_and_case_links_checked": 66,
+  "missing_links": [],
+  "existing_primary_error_estimate_preserved": true,
+  "user_existing_transition_file_not_edited_by_this_change": true
+}
