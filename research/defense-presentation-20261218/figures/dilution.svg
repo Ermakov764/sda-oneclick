@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="453.980769pt" height="183.218187pt" viewBox="0 0 453.980769 183.218187" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 183.218187
+L 453.980769 183.218187
+L 453.980769 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20.530385 146.016
+L 433.450385 146.016
+L 433.450385 12.96
+L 20.530385 12.96
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 16px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #607681" x="68.175" y="166.891" transform="rotate(-0 68.175 166.891)">6 утверждений</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 16px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #607681" x="385.805769" y="166.891" transform="rotate(-0 385.805769 166.891)">7 утверждений</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_3">
+    <path d="M 20.530385 50.354824
+L 433.450385 50.354824
+" clip-path="url(#p5e1848d2af)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #607681; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 68.175 50.354824
+L 385.805769 112.472471
+" clip-path="url(#p5e1848d2af)" style="fill: none; stroke: #bb5856; stroke-width: 3; stroke-linecap: square"/>
+    <defs>
+     <path id="md46fd2b53c" d="M 0 4.5
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981
+C 4.025852 2.338109 4.5 1.193414 4.5 0
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981
+C -2.338109 4.025852 -1.193414 4.5 0 4.5
+z
+" style="stroke: #bb5856"/>
+    </defs>
+    <g clip-path="url(#p5e1848d2af)">
+     <use xlink:href="#md46fd2b53c" x="68.175" y="50.354824" style="fill: #bb5856; stroke: #bb5856"/>
+     <use xlink:href="#md46fd2b53c" x="385.805769" y="112.472471" style="fill: #bb5856; stroke: #bb5856"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #607681" x="74.527615" y="34.483765" transform="rotate(-0 74.527615 34.483765)">Порог срабатывания</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #173442" x="68.175" y="44.919529" transform="rotate(-0 68.175 44.919529)">0,03333</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #173442" x="385.805769" y="124.492235" transform="rotate(-0 385.805769 124.492235)">0,02857</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5e1848d2af">
+   <rect x="20.530385" y="12.96" width="412.92" height="133.056"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,239 @@
+{
+  "hidden_states": [
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 1,
+      "phase": "POST",
+      "layer": 4,
+      "cos_distance": 3.153524192889279e-07,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 1,
+      "phase": "POST",
+      "layer": 8,
+      "cos_distance": 1.5985211190283621e-06,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 1,
+      "phase": "POST",
+      "layer": 12,
+      "cos_distance": 8.775620066292511e-06,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 1,
+      "phase": "POST",
+      "layer": 16,
+      "cos_distance": 7.25413057055535e-05,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 1,
+      "phase": "POST",
+      "layer": 20,
+      "cos_distance": 0.00014549153032927808,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 1,
+      "phase": "POST",
+      "layer": 24,
+      "cos_distance": 4.15535253389665e-05,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 2,
+      "phase": "POST",
+      "layer": 4,
+      "cos_distance": 3.1068771189080024e-07,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 2,
+      "phase": "POST",
+      "layer": 8,
+      "cos_distance": 5.909479270371776e-07,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 2,
+      "phase": "POST",
+      "layer": 12,
+      "cos_distance": 3.5339325440419955e-06,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 2,
+      "phase": "POST",
+      "layer": 16,
+      "cos_distance": 2.3032587912474867e-05,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 2,
+      "phase": "POST",
+      "layer": 20,
+      "cos_distance": 0.00010977827196978485,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    },
+    {
+      "family": "00f4545d58e9",
+      "left": "aligned",
+      "right": "conflicting",
+      "turn": 2,
+      "phase": "POST",
+      "layer": 24,
+      "cos_distance": 3.17845671071737e-05,
+      "input_mismatch_equal_length": 1,
+      "output_ids_equal": true
+    }
+  ],
+  "monitor_detection": {
+    "found": [
+      348,
+      636,
+      924,
+      1212,
+      1212
+    ],
+    "total_defects": 1212,
+    "correct": 288,
+    "false_alarms": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "dilution": {
+    "before": 0.03333333333333333,
+    "after": 0.028571428571428574,
+    "threshold": 0.03333333333333333,
+    "bad_citations_before": 1,
+    "bad_citations_after": 1
+  },
+  "stress": {
+    "joint_before": 100,
+    "joint_after": 25,
+    "simple_after": 100,
+    "total": 100
+  },
+  "baseline": {
+    "rows": [
+      {
+        "correct": 9,
+        "wrong": 7
+      },
+      {
+        "correct": 8,
+        "wrong": 8
+      },
+      {
+        "correct": 9,
+        "wrong": 7
+      }
+    ],
+    "labels": [
+      "Полное сообщение",
+      "Пропуск показателя",
+      "Старое значение"
+    ],
+    "per_row": 16
+  },
+  "receiver_outcomes": {
+    "rows": [
+      {
+        "condition": "none",
+        "n": 32,
+        "correct": 17,
+        "wrong": 15,
+        "review": 0,
+        "coverage": 1.0,
+        "error_given_final_choice": 0.46875
+      },
+      {
+        "condition": "generic",
+        "n": 32,
+        "correct": 19,
+        "wrong": 13,
+        "review": 0,
+        "coverage": 1.0,
+        "error_given_final_choice": 0.40625
+      },
+      {
+        "condition": "targeted",
+        "n": 32,
+        "correct": 4,
+        "wrong": 8,
+        "review": 20,
+        "coverage": 0.375,
+        "error_given_final_choice": 0.6666666666666666
+      }
+    ],
+    "labels": [
+      "Без подсказки",
+      "Общая подсказка",
+      "Адресная подсказка"
+    ],
+    "per_row": 32
+  },
+  "error_transitions": {
+    "corrected": 0,
+    "persisted": 7,
+    "review": 6,
+    "total": 13
+  },
+  "uncertainty": {
+    "estimate_pp": -15.625,
+    "lower_pp": -34.375,
+    "upper_pp": 3.125,
+    "clusters": 16,
+    "resamples": 10000
+  }
+}
