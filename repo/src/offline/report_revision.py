@@ -28,6 +28,8 @@ def integrate(root, text):
     anchor = "### 9A.5. Прослеживаемые примеры и воспроизведение"
     text = text.replace(anchor, "### 9A.6. Прослеживаемые примеры и воспроизведение", 1)
     insert_before("### 9A.6. Прослеживаемые примеры и воспроизведение", (sections / "review_selection.md").read_text())
+    insert_before("### 9A.1. Условия и проверяемые величины", (sections / "clean_baseline.md").read_text())
+    insert_before("## 9. Анализ ошибок и альтернативные объяснения", (sections / "monitor_invariant.md").read_text())
     insert_before("## 11. Воспроизводимость и состояние реализации", (sections / "next_control.md").read_text())
     old = "Для редакции от 18 декабря дополнительно сохранены"
     start = text.index(old)
@@ -50,4 +52,6 @@ def integrate(root, text):
     appendix = sections / "visual_appendix.md"
     if appendix.exists():
         result = result.rstrip() + "\n\n" + appendix.read_text()
+    result = result.replace("[Матрица T01–T10](offline_results/revised/verification/requirements.csv)",
+                            "[Актуальная матрица T01–T10](research_results/defense-audit-20261218/requirements_current.csv)")
     return result

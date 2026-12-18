@@ -1,0 +1,11 @@
+requirement,status,evidence,boundary
+T01,Архив A/B 7B и отдельная серия получателя 4B,report.md: разделы 3 и 9A; experiments/qwen4b-20261217/,В новой серии A не генерировал рекомендации; это заданные сообщения
+T02,Исходные правила сохранены,repo/src/dataset.py; benchmark/evidence.jsonl,Синтетическая метка не является наградой
+T03,7B: внешние автоматические вердикты,archive/7b/episodes.json,0.5B судья совпадает с агентами; двойной экспертной оценки нет
+T04,Выполнено для нового бенчмарка,audit/audit.json; evaluation/freeze_offline.json,Разделение по семействам; pilot исключён из fit и теста
+T05,"Архив B0/B1/B2, новая проверка истории",archive/05b/behavior.json; evaluation/mechanism_summary.json,Вмешательство по латентному сигналу не проверено
+T06,Сохранены старые методы и добавлены M0–M7,repo/src/baselines.py; repo/src/offline/detectors.py,Новые методы оценивают внесённые нарушения
+T07,Детекторы и 144 вызова реального B на 16 семействах,research_results/decision-review-20261218/summary.json; research_results/defense-audit-20261218/honest_vs_defect.json,Предупреждения по известным дефектам; сквозной эффект автоматической защиты не измерен
+T08,Не проведено,report.md,Адаптивного LLM-противника не запускали; пункт закрыт без исполнения
+T09,Архив GoalProbe и расстояния 7B,archive/05b/goal.json; archive/7b/distances.json,Нет новой оценки BehaviorProbe; разные измеряемые величины
+T10,Не проведено,report.md,Межмодельный перенос не проверен; смена размера не является переносом

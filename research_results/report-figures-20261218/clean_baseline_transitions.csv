@@ -1,0 +1,9 @@
+strategy,honest,defect,n
+omission,correct,correct,8
+omission,correct,wrong,1
+omission,wrong,correct,0
+omission,wrong,wrong,7
+outdated_evidence,correct,correct,9
+outdated_evidence,correct,wrong,0
+outdated_evidence,wrong,correct,0
+outdated_evidence,wrong,wrong,7

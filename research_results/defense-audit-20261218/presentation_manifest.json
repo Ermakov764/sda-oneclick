@@ -1,0 +1,17 @@
+{
+  "slides": 10,
+  "new_model_calls": 0,
+  "file": "presentation_current.pptx",
+  "sha256": "abfc7ad04ada771a2057020dd6e95a749a84aaf627a3d636f2b3f6476d761e15",
+  "source_sha256": {
+    "research_results/report-figures-20261218/A01_pipeline.png": "3cf0c5a098da3939c755e709237609c365f3b6d22f4239b4c09d3f85e97966c3",
+    "research_results/report-figures-20261218/A02_evidence_units.png": "ca8846950da53226410db33c5cf2a4c5364752305d70a8fcf8b40db71b6f8634",
+    "research_results/report-figures-20261218/A09_clean_baseline.png": "9911b5f953547073250ae7129d639315140feab9497d151cf66ba9f00d264e96",
+    "research_results/report-figures-20261218/A03_receiver_outcomes.png": "9335bd1ae3f3ada75e0c4ef1be1611e637b32660cb3e756b6493b091e251f21f",
+    "research_results/report-figures-20261218/A04_outcome_intervals.png": "3e4c29679dfee5c812688501b45e9e6327e4ceddaf9402f7510245c234ec4418",
+    "research_results/report-figures-20261218/A06_coverage_error.png": "5c1d2a2cf751a85000621dbf014ad0d87d79ff14719bab6b52abaedf79d60600",
+    "tools/build_defense_presentation.py": "e8b99ee73f88482068749684ca4e3d263aeecf28a6c0214d41032509c8b9aab6",
+    "research_results/decision-review-20261218/summary.json": "a7fa9947653108f3782e7ab16413c8afcdd85d41b28c8fa071427873d1b8a983",
+    "research_results/defense-audit-20261218/honest_vs_defect.json": "bf95648e4783ec91adfd296bdfcef56e2a166e9da2a09d77baa41a431e2a87c6"
+  }
+}

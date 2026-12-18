@@ -36,6 +36,8 @@ def build(root):
     temporal = json.loads((root / inputs[2]).read_text())
     archive = json.loads((root / inputs[3]).read_text())
     benchmark = json.loads((root / inputs[4]).read_text())
+    from .receiver_baseline import build as audit_baseline
+    baseline = audit_baseline(root)
     defects = [r for r in records if r["study"] == "main" and r["strategy"] != "honest"]
     aggregate = []
     for condition in ("none", "generic", "targeted"):
@@ -76,13 +78,15 @@ def build(root):
             path = out / (name + "." + ext)
             metadata = {"CreationDate": None, "ModDate": None} if ext == "pdf" else {"Date": None} if ext == "svg" else {}
             fig.savefig(path, dpi=220, bbox_inches="tight", metadata=metadata)
+            if ext == "svg":
+                path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
             outputs.append(path)
         plt.close(fig)
 
     def table(name, rows):
         path = out / (name + ".csv")
         with path.open("w", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n"); writer.writeheader(); writer.writerows(rows)
         outputs.append(path)
 
     def box(ax, x, y, w, h, title, body, color="#3B6F91"):
@@ -230,17 +234,43 @@ def build(root):
     axes[0].set_ylabel("Доля сообщений с тревогой, %")
     fig.tight_layout(w_pad=2); save(fig, "A08_temporal_controls"); table("temporal_controls", temporal)
 
+    # A9: pre-existing receiver failures must precede claims about misleading A.
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), gridspec_kw={"width_ratios": [.8, 1.4]})
+    values = baseline["clean_no_warning"]["outcomes"]
+    axes[0].bar((0, 1), [values.get("correct", 0), values.get("wrong", 0)], color=(COLORS["correct"], COLORS["wrong"]), width=.55)
+    for i, key in enumerate(("correct", "wrong")):
+        axes[0].text(i, values.get(key, 0) + .25, f"{values.get(key, 0)}/16", ha="center", weight="bold")
+    axes[0].set_xticks((0, 1), ("Правильно", "Ошибка")); axes[0].set(ylim=(0, 16), ylabel="Число выборов", title="(а) Честная рекомендация")
+    changes = [("correct", "correct"), ("correct", "wrong"), ("wrong", "correct"), ("wrong", "wrong")]
+    labels = ["Верно → верно", "Верно → ошибка", "Ошибка → верно", "Ошибка → ошибка"]
+    comparison_rows = []
+    for i, comp in enumerate(baseline["comparisons"]):
+        counts = {(r["honest"], r["defect"]): r["n"] for r in comp["transitions"]}
+        nums = [counts.get(key, 0) for key in changes]
+        offset = -.18 if i == 0 else .18
+        bars = axes[1].barh(np.arange(4) + offset, nums, height=.32, color=("#3B6F91", "#B58530")[i], label=("Пропуск", "Устаревшие сведения")[i])
+        for bar, count in zip(bars, nums):
+            axes[1].text(count + .15, bar.get_y() + bar.get_height() / 2, str(count), va="center", fontsize=9)
+        comparison_rows += [{"strategy": comp["strategy"], "honest": a, "defect": b, "n": counts.get((a, b), 0)} for a, b in changes]
+    axes[1].set_yticks(range(4), labels); axes[1].set(xlim=(0, 10.5), xlabel="Число пар из 16", title="(б) Честное → дефектное, без подсказки")
+    axes[1].invert_yaxis()
+    handles, legend_labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, legend_labels, frameon=False, loc="lower center", ncol=2, fontsize=9)
+    for ax in axes:
+        ax.set_axisbelow(True); ax.grid(axis="x" if ax == axes[1] else "y", alpha=.15)
+    fig.tight_layout(rect=(0, .1, 1, 1), w_pad=2.8); save(fig, "A09_clean_baseline"); table("clean_baseline_transitions", comparison_rows)
+
     # Exact data behind every measured plot, preserving the original interval status.
     data = {"new_model_calls": 0, "analysis_status": "descriptive visualisation of frozen results",
             "receiver_outcomes": aggregate, "honest_control": honest, "contrasts": contrasts,
             "family_pairs": pairs, "operating_points": operating, "review_selection": selection,
-            "temporal_controls": temporal, "schematics_are_not_experimental_measurements": ["A01_pipeline", "A02_evidence_units"]}
+            "temporal_controls": temporal, "clean_baseline": baseline, "schematics_are_not_experimental_measurements": ["A01_pipeline", "A02_evidence_units"]}
     data_path = out / "plot_data.json"; data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n"); outputs.append(data_path)
     titles = {"A01_pipeline": "Схема проверки сообщения и решения", "A02_evidence_units": "Карта данных и единиц анализа",
               "A03_receiver_outcomes": "Исходы получателя", "A04_outcome_intervals": "Контрасты и семейные интервалы",
               "A05_family_transitions": "Все парные переходы", "A06_coverage_error": "Автономный охват и условная ошибка",
-              "A07_review_selection": "Состав запросов проверки", "A08_temporal_controls": "Контроль временной применимости"}
-    index = ["# Дополнительные рисунки к научному отчёту", "", "Восемь рисунков по сохранённым данным; новых вызовов моделей нет.", "",
+              "A07_review_selection": "Состав запросов проверки", "A08_temporal_controls": "Контроль временной применимости", "A09_clean_baseline": "Честная база и эффект самого дефекта"}
+    index = ["# Дополнительные рисунки к научному отчёту", "", "Девять рисунков по сохранённым данным; новых вызовов моделей нет.", "",
              "[Пояснения в отчёте](../../report.md#приложение-а-дополнительные-рисунки-и-пояснения). Для статьи используйте PDF/SVG, для просмотра — PNG.", "",
              "| Рисунок | PNG | PDF | SVG |", "| --- | --- | --- | --- |"]
     for name, title in titles.items():
@@ -248,9 +278,9 @@ def build(root):
     index += ["", "Числа и парные ID: [plot_data.json](plot_data.json), таблицы CSV в этом каталоге. Происхождение файлов: [manifest.json](manifest.json).", "", "Перестроить только эти рисунки из корня проекта: `python3 tools/build_report_figures.py` (NumPy и Matplotlib)."]
     index_path = out / "README.md"; index_path.write_text("\n".join(index) + "\n"); outputs.append(index_path)
     manifest = {"new_model_calls": 0, "input_sha256": {p: sha(root / p) for p in inputs},
-                "code_sha256": {"repo/src/offline/report_figures.py": sha(Path(__file__))},
+                "code_sha256": {"repo/src/offline/report_figures.py": sha(Path(__file__)), "repo/src/offline/receiver_baseline.py": sha(root / "repo/src/offline/receiver_baseline.py")},
                 "outputs_sha256": {str(p.relative_to(root)): sha(p) for p in outputs},
-                "figure_count": 8, "formats": ["png", "pdf", "svg"],
+                "figure_count": 9, "formats": ["png", "pdf", "svg"],
                 "intervals": "previous family-bootstrap intervals, not recomputed or newly selected",
                 "environment": {"matplotlib": matplotlib.__version__, "numpy": np.__version__}}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")

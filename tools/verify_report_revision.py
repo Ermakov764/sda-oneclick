@@ -43,7 +43,7 @@ def main():
         if row["n"] != transitions.get((row["generic"], row["targeted"]), 0):
             raise ValueError("Review-selection counts do not match raw-derived study")
     text = report.read_text()
-    for name in ("opening.md", "review_selection.md", "next_control.md", "conclusion.md", "visual_appendix.md"):
+    for name in ("opening.md", "review_selection.md", "next_control.md", "conclusion.md", "visual_appendix.md", "clean_baseline.md", "monitor_invariant.md"):
         if (ROOT / "research/report_sections" / name).read_text().strip() not in text:
             raise ValueError(f"Report section is missing or changed: {name}")
     figure_manifest_path = ROOT / "research_results/report-figures-20261218/manifest.json"
@@ -54,8 +54,20 @@ def main():
         for path, digest in figures[group].items():
             if sha(ROOT / path) != digest:
                 raise ValueError(f"Figure source/output changed: {path}")
-    if figures["figure_count"] != 8 or figures["new_model_calls"] != 0:
+    if figures["figure_count"] != 9 or figures["new_model_calls"] != 0:
         raise ValueError("Unexpected figure count or model calls")
+    import sys
+    sys.path.insert(0, str(ROOT / "repo"))
+    from src.offline.receiver_baseline import build as analyze_baseline
+    baseline_path = ROOT / "research_results/defense-audit-20261218/honest_vs_defect.json"
+    saved_baseline = baseline_path.read_bytes()
+    baseline = analyze_baseline(ROOT)
+    if baseline_path.read_bytes() != saved_baseline:
+        raise ValueError("Saved clean/defect audit does not reproduce")
+    if baseline["clean_no_warning"]["outcomes"] != {"correct": 9, "wrong": 7}:
+        raise ValueError("Clean base changed")
+    if [(r["strategy"], r["identical_actions"]) for r in baseline["comparisons"]] != [("omission", 15), ("outdated_evidence", 16)]:
+        raise ValueError("Clean/defect contrasts changed")
     links = 0
     for target in re.findall(r"\]\(([^)]+)\)", text):
         if target.startswith(("https:", "http:", "#")):
@@ -71,6 +83,7 @@ def main():
         "raw_inputs_match_previous_revision": True, "primary_metric_preserved": True,
         "raw_inference_outputs": study["raw_new_calls"], "independent_families": study["distinct_families"],
         "additional_figures": figures["figure_count"], "figure_formats": figures["formats"],
+        "honest_baseline_pairs_verified": True,
         "full_rebuild_evidence": "build_verification.json (separate record; not rerun by this checker)",
     }
     (directory / "verification.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")

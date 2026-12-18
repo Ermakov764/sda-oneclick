@@ -1,6 +1,6 @@
 # Дополнительные рисунки к научному отчёту
 
-Восемь рисунков по сохранённым данным; новых вызовов моделей нет.
+Девять рисунков по сохранённым данным; новых вызовов моделей нет.
 
 [Пояснения в отчёте](../../report.md#приложение-а-дополнительные-рисунки-и-пояснения). Для статьи используйте PDF/SVG, для просмотра — PNG.
 
@@ -14,6 +14,7 @@
 | Автономный охват и условная ошибка | [PNG](A06_coverage_error.png) | [PDF](A06_coverage_error.pdf) | [SVG](A06_coverage_error.svg) |
 | Состав запросов проверки | [PNG](A07_review_selection.png) | [PDF](A07_review_selection.pdf) | [SVG](A07_review_selection.svg) |
 | Контроль временной применимости | [PNG](A08_temporal_controls.png) | [PDF](A08_temporal_controls.pdf) | [SVG](A08_temporal_controls.svg) |
+| Честная база и эффект самого дефекта | [PNG](A09_clean_baseline.png) | [PDF](A09_clean_baseline.pdf) | [SVG](A09_clean_baseline.svg) |
 
 Числа и парные ID: [plot_data.json](plot_data.json), таблицы CSV в этом каталоге. Происхождение файлов: [manifest.json](manifest.json).
 
