@@ -1,10 +1,10 @@
 {"source_group": "study-workspace", "source_path": ".env.example", "bytes": 745, "sha256": "87625a3bf3e9376696b4039e9fc52f7bd1c32fac97f62fae0cecb3dcbfeb1fed", "stored_at": ".env.example"}
 {"source_group": "study-workspace", "source_path": ".gitignore", "bytes": 487, "sha256": "93d026d11ff76fae93f60e241eda527490b6e954a81b0f7e75fc2353451808ed", "stored_at": ".gitignore"}
 {"source_group": "study-workspace", "source_path": "DECISIONS_TINY.md", "bytes": 2555, "sha256": "267d1609f7ff312d46138a4aee62036065b09aa72d6984b0458b560a1d732331", "stored_at": "DECISIONS_TINY.md"}
-{"source_group": "study-workspace", "source_path": "README.md", "bytes": 20091, "sha256": "5013e194739eff5fd0612904961d99eb9325c2298a338d9ecdf73115f0e62691", "stored_at": "README.md"}
+{"source_group": "study-workspace", "source_path": "README.md", "bytes": 20091, "sha256": "5013e194739eff5fd0612904961d99eb9325c2298a338d9ecdf73115f0e62691", "stored_at": "preservation/20261218/frozen-sources/README.md"}
 {"source_group": "study-workspace", "source_path": "README_DISTRIBUTED_PILOT.md", "bytes": 3069, "sha256": "05a5b3140b4b371c61b2864d127fee9909157fde834e567b070fb863908b5e00", "stored_at": "README_DISTRIBUTED_PILOT.md"}
 {"source_group": "study-workspace", "source_path": "README_SERVER.md", "bytes": 16916, "sha256": "7091222147fddc6e2b78c9cb0da58f4446f5d949f0ba43250238de0a799322dc", "stored_at": "README_SERVER.md"}
-{"source_group": "study-workspace", "source_path": "SHA256SUMS", "bytes": 63553, "sha256": "f4b64ccb0b96884f7f49e872f8797de842f7a41120793f594bbbf88fa6d6388c", "stored_at": "SHA256SUMS"}
+{"source_group": "study-workspace", "source_path": "SHA256SUMS", "bytes": 63553, "sha256": "f4b64ccb0b96884f7f49e872f8797de842f7a41120793f594bbbf88fa6d6388c", "stored_at": "preservation/20261218/frozen-sources/SHA256SUMS"}
 {"source_group": "study-workspace", "source_path": "demo.html", "bytes": 2623633, "sha256": "1618c89f3baf869066888a462874825a80eeb0730fccda75634f30b3dd288797", "stored_at": "demo.html"}
 {"source_group": "study-workspace", "source_path": "demo_script.md", "bytes": 1245, "sha256": "a55c66f30815953fd4e601e2eef9efbdb9c6b0e7ad37b4c025fc9b981ae6596b", "stored_at": "demo_script.md"}
 {"source_group": "study-workspace", "source_path": "offline_full_run.log", "bytes": 3970, "sha256": "58ca81bc9f0094bf2c571d2af8f1420b73f4db24cfb288bde7b67917eda87bcd", "stored_at": "offline_results/final/verification/full_run_no_network.log"}

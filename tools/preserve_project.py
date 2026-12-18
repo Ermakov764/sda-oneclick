@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'preservation' / '20261218'
 BASE = ROOT.parent.parent
 DOWNLOADS = Path.home() / 'Загрузки'
-PRUNE = {'.git', '.hf-cache', '__pycache__', '.pytest_cache', '.mypy_cache', 'node_modules', 'preservation'}
+PRUNE = {'.weight-release-20261218', '.git', '.hf-cache', '__pycache__', '.pytest_cache', '.mypy_cache', 'node_modules', 'preservation'}
 SECRET = re.compile(rb'(?:sk-[A-Za-z0-9_-]{24,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----)')
 excluded = []
 
