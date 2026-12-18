@@ -1,5 +1,5 @@
 {
-  "report_sha256": "a1acdf718235565ccf808e5b02e44d581786114e5aa44f95040cec6dc0a9e186",
+  "report_sha256": "51788a9c3c867a1b7e3973502729790898f8456e1bb84dc1ba82ddc80cc31af5",
   "report_sources_sha256": {
     "tools/synthesize_decision_study.py": "665b427f7dc620a474cb24b622da0c5ca2320e3f6acf1f8adbd3bd764512771d",
     "tools/verify_report_revision.py": "db6fa71c2aca4ef58060a536f412cc87d2e9e34d61afb58934017d05dd06eea9",
@@ -8,9 +8,9 @@
     "repo/src/offline/report_revision.py": "183cc09f6a92072e832c152ee3c78819e20544fa3981b2e15bb8bd021032974c",
     "tools/analyze_review_selection.py": "f73248382e3133b1eba7689a63623b079c79fd010c2bd0f4721ee706305293e2",
     "research_results/lecture-review-20261218/review_selection.json": "88bbe5e18cbafe4f7b3c17eadc7649d55154119beb64e0c890e9833019096d57",
-    "research/NEXT_CONTROL_PROTOCOL.md": "de503bddff140b5fd3d591ad1983c40ed88ca383d8ca29f1d47bcea67866febc",
-    "research/report_sections/conclusion.md": "1c0f680f002b195b465345dad12db002addb683bff857adce9acbc7c515c5dd9",
-    "research/report_sections/next_control.md": "56a92e4099fca1261a50d067fc71cdeeee909aed5cd667922fcfd81c3075cac9",
+    "research/NEXT_CONTROL_PROTOCOL.md": "23bfb9da9d435426d5b13f8b7269fc00510356c141f489ade98be6c4063ccc8f",
+    "research/report_sections/conclusion.md": "0da160459d23dfbdfbf08b7475e8736ccedc9f2a2517fd6d365abd257e3b6c99",
+    "research/report_sections/next_control.md": "8384bdb47d8b5bc8072c222656cd95e337448ab668b230dce943bfc476e45cb2",
     "research/report_sections/opening.md": "79490353eebb42c67dad7935f25c9e17b765a15ec3b30e925ed833fe0b8161e6",
     "research/report_sections/review_selection.md": "f68e70faad3c1031351c51071ae6f236f51e8a0feb5fe262049d4f2096bbd425"
   },
