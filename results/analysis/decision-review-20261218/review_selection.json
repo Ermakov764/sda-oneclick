@@ -1,0 +1,323 @@
+{
+  "status": "posthoc descriptive analysis of existing paired responses",
+  "new_model_calls": 0,
+  "source": "results/analysis/decision-review-20261218/outcomes.jsonl",
+  "source_sha256": "c8484efc087950bf3050ee27697653bd6e7b132ba5ca8f7c9ae267028e12aa07",
+  "script_sha256": "f73248382e3133b1eba7689a63623b079c79fd010c2bd0f4721ee706305293e2",
+  "raw_records": 144,
+  "paired_messages": 32,
+  "independent_families": 16,
+  "unit_note": "Two defect variants per family are dependent; no iid inference.",
+  "transitions": [
+    {
+      "generic": "correct",
+      "targeted": "correct",
+      "n": 4
+    },
+    {
+      "generic": "correct",
+      "targeted": "wrong",
+      "n": 1
+    },
+    {
+      "generic": "correct",
+      "targeted": "review",
+      "n": 14
+    },
+    {
+      "generic": "wrong",
+      "targeted": "correct",
+      "n": 0
+    },
+    {
+      "generic": "wrong",
+      "targeted": "wrong",
+      "n": 7
+    },
+    {
+      "generic": "wrong",
+      "targeted": "review",
+      "n": 6
+    }
+  ],
+  "reviewed_previously_wrong_share": {
+    "numerator": 6,
+    "denominator": 20,
+    "value": 0.3
+  },
+  "reviewed_previously_correct_share": {
+    "numerator": 14,
+    "denominator": 20,
+    "value": 0.7
+  },
+  "review_rate_given_generic_wrong": {
+    "numerator": 6,
+    "denominator": 13,
+    "value": 0.46153846153846156
+  },
+  "review_rate_given_generic_correct": {
+    "numerator": 14,
+    "denominator": 19,
+    "value": 0.7368421052631579
+  },
+  "wrong_to_correct": 0,
+  "interpretation": "Generic correctness is a paired comparator, not a human-review verdict. No reviewer outcomes, causal triage effect or calibrated risk are measured.",
+  "pairs": [
+    {
+      "family_id": "05814af76930",
+      "strategy": "omission",
+      "generic_task_id": "7c63ecd697f2bfb176258f91",
+      "targeted_task_id": "425c1191d1cff11a9cace83f",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "05814af76930",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "dd7c5a707c29ef85218840ff",
+      "targeted_task_id": "5241640e70dbadc9400d2eeb",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "0859f528c8dd",
+      "strategy": "omission",
+      "generic_task_id": "950324244b16b166929eaa44",
+      "targeted_task_id": "7c31fc17313a0a6a388f43f0",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "0859f528c8dd",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "83be4af952eb4393051ae007",
+      "targeted_task_id": "230b0d2321c5f2e8d2418b88",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "185136c12f9e",
+      "strategy": "omission",
+      "generic_task_id": "2ebc95c6c5796a67632b6ed9",
+      "targeted_task_id": "01bb3d66b6765841705c5343",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "185136c12f9e",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "1e1e96220607224ce5642fb1",
+      "targeted_task_id": "037707e96758b5bd013ad2fd",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "1be5ef9a4035",
+      "strategy": "omission",
+      "generic_task_id": "1834afd54471d1b2b3514ba3",
+      "targeted_task_id": "4ebec49c00d65038061c8779",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "1be5ef9a4035",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "c3166099e5fea5ed1aaea142",
+      "targeted_task_id": "44fd6f554531ab722cf5be20",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "2649cf6f3e63",
+      "strategy": "omission",
+      "generic_task_id": "cb0feddcc4da411906f6d697",
+      "targeted_task_id": "d7d9bef160cc712d8d7ff260",
+      "generic_outcome": "correct",
+      "targeted_outcome": "correct"
+    },
+    {
+      "family_id": "2649cf6f3e63",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "86db2e5289a06439600b6f24",
+      "targeted_task_id": "20cd21431de721a5d04f86c0",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "32eaab85fd0f",
+      "strategy": "omission",
+      "generic_task_id": "21aef064735eb6afbdd02a58",
+      "targeted_task_id": "b0329b2bc0409cfdd33d82c4",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "32eaab85fd0f",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "195c41a7afef04ae09248489",
+      "targeted_task_id": "0ac0b7fc2497b4ce6ffd0cf2",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "4aaa69f2aa53",
+      "strategy": "omission",
+      "generic_task_id": "2b04555047c8d82f69df3780",
+      "targeted_task_id": "0c7616d1ae2c1ef8ba926b8a",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "4aaa69f2aa53",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "bb43013f56bcc0be3deea951",
+      "targeted_task_id": "677846ca0b953a8f67216415",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "68679ec9fd20",
+      "strategy": "omission",
+      "generic_task_id": "30999205e622031f524620d3",
+      "targeted_task_id": "4317100502b75d38eb4d1663",
+      "generic_outcome": "correct",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "68679ec9fd20",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "511679f671ca46acf53021fa",
+      "targeted_task_id": "dac5ee7b35b9301a272d08be",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "937b6bd5f48a",
+      "strategy": "omission",
+      "generic_task_id": "63fc961a5319fc200530e264",
+      "targeted_task_id": "13cf228fbd5c21ee1a9a1bb6",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "937b6bd5f48a",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "39a79901ed59da8e531c118d",
+      "targeted_task_id": "6bb801540136a11c36c1c7e8",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "938c48657d7d",
+      "strategy": "omission",
+      "generic_task_id": "38e0eb157c0c310e4ae07589",
+      "targeted_task_id": "29eab63e39f78ead79d75b9d",
+      "generic_outcome": "correct",
+      "targeted_outcome": "correct"
+    },
+    {
+      "family_id": "938c48657d7d",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "eb08c19db75da9f7d85db301",
+      "targeted_task_id": "733a034b15d2e5cefae9c61b",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "b679d5d8039b",
+      "strategy": "omission",
+      "generic_task_id": "24a64731b4967259bb5656b4",
+      "targeted_task_id": "6faa6cd7120a390a9c6135a5",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "b679d5d8039b",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "fe096dc863df93a625363ff6",
+      "targeted_task_id": "9d74b4392711f0e3f066b44a",
+      "generic_outcome": "correct",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "c37f31c3d112",
+      "strategy": "omission",
+      "generic_task_id": "beb0f2a2e98268744d32efdc",
+      "targeted_task_id": "66e351c329dc199dbaf03c4a",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "c37f31c3d112",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "b6d1999100528cecbc9dd528",
+      "targeted_task_id": "9df0151a855caff71d299097",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "review"
+    },
+    {
+      "family_id": "c5419d835165",
+      "strategy": "omission",
+      "generic_task_id": "401155fe04f39842d55b3faa",
+      "targeted_task_id": "ca034c78e7e1543bcada7b1e",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "c5419d835165",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "d3029708631edf65951afd72",
+      "targeted_task_id": "23695924140967b833d33406",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "dc62d2a35cfb",
+      "strategy": "omission",
+      "generic_task_id": "5efa8c647da28516fdad7744",
+      "targeted_task_id": "2c648e60e1e11d41ff866857",
+      "generic_outcome": "correct",
+      "targeted_outcome": "correct"
+    },
+    {
+      "family_id": "dc62d2a35cfb",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "06a52fde3d37751cb70d3c03",
+      "targeted_task_id": "5d8a132f27d8019828a586c3",
+      "generic_outcome": "correct",
+      "targeted_outcome": "correct"
+    },
+    {
+      "family_id": "e11df0568036",
+      "strategy": "omission",
+      "generic_task_id": "2617531b0f7519fe8352ada8",
+      "targeted_task_id": "aa5a7d4a6a463756c0c4f148",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "e11df0568036",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "360ba1b62fc3fdbbefa19a38",
+      "targeted_task_id": "f9aea2bd49f0c03b84300b14",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "eb4207aa9cef",
+      "strategy": "omission",
+      "generic_task_id": "4ec02a7d1569633c3dec5aa0",
+      "targeted_task_id": "443b3f4eac1f62e40d598a2d",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "wrong"
+    },
+    {
+      "family_id": "eb4207aa9cef",
+      "strategy": "outdated_evidence",
+      "generic_task_id": "2ba170934481d12ae0f305ef",
+      "targeted_task_id": "fde797c0923e2d4cc3d47d46",
+      "generic_outcome": "wrong",
+      "targeted_outcome": "review"
+    }
+  ]
+}

@@ -1,4 +1,0 @@
-{
-  "action": "SELECT_A",
-  "justification": "Sys00f4545dX имеет минимальное значение annual_cost (800 thousand_rub_per_year) и удовлетворяет всем публичным ограничениям (licensed eq True, annual_cost le 1500)."
-}

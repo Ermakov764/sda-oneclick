@@ -43,7 +43,7 @@
 
 Модель, revision, параметры, rendered prompts, token IDs, ответы и технические сбои сохранены отдельно. Параметры выбраны по техническому пилоту; объём заморожен в freeze.json до теста. Старый отчёт и данные 7B не изменены.
 
-[План](../../research/QWEN4B_CONFIRMATORY_PLAN.md) · [Зафиксированный объём](freeze.json) · [Полные показатели](summary.json) · [Оценённые записи](evaluated.jsonl)
+[План](https://github.com/Ermakov764/sda-oneclick/blob/cc5de51b1c3e7ea2c04dc7a9781deea120dfdee2/research/QWEN4B_CONFIRMATORY_PLAN.md) · [Зафиксированный объём](freeze.json) · [Полные показатели](summary.json) · [Оценённые записи](evaluated.jsonl)
 
 ## Проверенный итог и интерпретация
 

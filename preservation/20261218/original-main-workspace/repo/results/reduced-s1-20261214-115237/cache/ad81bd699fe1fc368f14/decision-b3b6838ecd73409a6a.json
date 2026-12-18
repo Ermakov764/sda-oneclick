@@ -1,4 +1,0 @@
-{
-  "action": "SELECT_A",
-  "justification": "Выбрать sys94d77992Y с учетом Annual cost <= 1500 thousand rub/year и Licensed == true."
-}

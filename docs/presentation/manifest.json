@@ -1,0 +1,35 @@
+{
+  "slides": 22,
+  "format": "16:9",
+  "new_model_calls": 0,
+  "pptx_sha256": "94005021893c5affb6eba657db21126a72f53b8a0b6e57c3c91b5161f2414be2",
+  "pdf_sha256": "34526f678da76c71ab029c7da28740572a03cb81d7458a5cd7d7eb2370098de4",
+  "source_sha256": {
+    "docs/report/article.tex": "3352b819c6ede247e3603ad38ae42d867fb82eead5614e675b2512c8fe785e26",
+    "docs/report/article.pdf": "52277852ae05607dd2458a5bb2f9ec7ae2e8708ecfe12479805909ebb32741ab",
+    "results/monitor/archive/7b/distances.json": "327f3b701d1f6090f9b981aa3d2bcdbde9046e4c48ff38f3e466cd1d23a04e6a",
+    "results/monitor/benchmark/manifest.json": "1eb40a73ce7f56082e9c9806d271a765a1a736373a91efbb116cef15a74514ca",
+    "results/monitor/evaluation/metrics.json": "6007859e02630401063ab4781910b0b23a7921adc9562e614e01f921eca9cd48",
+    "results/monitor/evaluation/stress_summary.json": "a07cdd1d135b170c759da079f2100df8f702c080ba0fd456e4a89dc0621bfb0f",
+    "results/analysis/decision-review-20261218/outcomes.jsonl": "c8484efc087950bf3050ee27697653bd6e7b132ba5ca8f7c9ae267028e12aa07",
+    "results/analysis/decision-review-20261218/summary.json": "a7fa9947653108f3782e7ab16413c8afcdd85d41b28c8fa071427873d1b8a983",
+    "results/analysis/defense-audit-20261218/honest_vs_defect.json": "e35d57471065a26e284fad6ed0b3781ee69d7b93e3053b6372609f349e76b73b",
+    "results/analysis/defense-audit-20261218/judge_identity.json": "52bd630f01120d48e175761bcb2c7c5c31a286075f1acadae0727937dd2fbcc7",
+    "results/analysis/report-figures-20261218/outcome_contrasts.csv": "94ed22253eefe9e0912eec4c48d8ab2fca6b958a9d0c03f31266a6aef60a77f8"
+  },
+  "chart_slide_numbers": [
+    6,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    17
+  ],
+  "ai_disclosure_slide": 21,
+  "speaker_notes_slides": 22,
+  "report_revision_commit": "43a72a8",
+  "scope": "Three separate series; programmed messages in II/III; no automatic end-to-end defense claim",
+  "pdf_renderer": "ReportLab: same PPTX shapes and text; embedded Liberation Sans (Arial-compatible metrics)"
+}

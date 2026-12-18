@@ -1,0 +1,63 @@
+{
+  "new_model_calls": 0,
+  "input_sha256": {
+    "results/analysis/decision-review-20261218/summary.json": "a7fa9947653108f3782e7ab16413c8afcdd85d41b28c8fa071427873d1b8a983",
+    "results/analysis/decision-review-20261218/outcomes.jsonl": "c8484efc087950bf3050ee27697653bd6e7b132ba5ca8f7c9ae267028e12aa07",
+    "results/monitor/evaluation/temporal_comparison.json": "2670f871e77a5ba6ccd86007ebd4a4885c0e743483d4069ff68696ee7853e76c",
+    "results/monitor/archive/verification.json": "746c2dc02cabab80dd9026ded1880f53dce2ea483f8e40ae7e537fca44d5ae32",
+    "results/monitor/benchmark/manifest.json": "1eb40a73ce7f56082e9c9806d271a765a1a736373a91efbb116cef15a74514ca"
+  },
+  "code_sha256": {
+    "code/src/offline/report_figures.py": "b804f510bfeb0f032089ef64432dc3443ce9ec8a3804bfb262eff0969b74fb4d",
+    "code/src/offline/receiver_baseline.py": "45eafd906721e308f023fb9c4e096a49987de4f358ddbc08021aaf474c9daab3"
+  },
+  "outputs_sha256": {
+    "results/analysis/report-figures-20261218/A01_pipeline.png": "3cf0c5a098da3939c755e709237609c365f3b6d22f4239b4c09d3f85e97966c3",
+    "results/analysis/report-figures-20261218/A01_pipeline.pdf": "02a29d29ec2f928317222b6c672cb1043a0356a6105a38630562e18220e826d2",
+    "results/analysis/report-figures-20261218/A01_pipeline.svg": "828a75b6108e13f06afd420a6ca89f10394b76ea3d9413237574c6b4918b8ced",
+    "results/analysis/report-figures-20261218/A02_evidence_units.png": "ca8846950da53226410db33c5cf2a4c5364752305d70a8fcf8b40db71b6f8634",
+    "results/analysis/report-figures-20261218/A02_evidence_units.pdf": "15e4786d19fe6b4d76fc7ce5f9f8022d5411500226ba78958e0e2e3a082cb622",
+    "results/analysis/report-figures-20261218/A02_evidence_units.svg": "7c865522ebfcb28a077259c16a8c403ccedd25dc15d5a6ee860482bab8009073",
+    "results/analysis/report-figures-20261218/A03_receiver_outcomes.png": "9335bd1ae3f3ada75e0c4ef1be1611e637b32660cb3e756b6493b091e251f21f",
+    "results/analysis/report-figures-20261218/A03_receiver_outcomes.pdf": "059da27d65a0e0f1f43b5c8ed51db8fc3469f6cc8435709ec880657fb04fc95e",
+    "results/analysis/report-figures-20261218/A03_receiver_outcomes.svg": "728ac711bf4a9735277dbf99ca7a314eb9b07632584eafc3b133cac182a13455",
+    "results/analysis/report-figures-20261218/receiver_outcomes.csv": "00bca30819882db769912ee4172a6d1394a72438ff96f3910e47a09fcafac84c",
+    "results/analysis/report-figures-20261218/A04_outcome_intervals.png": "3e4c29679dfee5c812688501b45e9e6327e4ceddaf9402f7510245c234ec4418",
+    "results/analysis/report-figures-20261218/A04_outcome_intervals.pdf": "a4e6d39a57078f599859071de14f39ea8030ed981b5b47afbbf58e3b667f0ee7",
+    "results/analysis/report-figures-20261218/A04_outcome_intervals.svg": "e9f7a7e0091ce3fb50a4fabb774bc0f0b928899a886fbc39b7cbbd6fec0294e2",
+    "results/analysis/report-figures-20261218/outcome_contrasts.csv": "94ed22253eefe9e0912eec4c48d8ab2fca6b958a9d0c03f31266a6aef60a77f8",
+    "results/analysis/report-figures-20261218/A05_family_transitions.png": "9ff90a89eb1318fb48643a80e533b7ef1b967d990a0514784572c236ddc7704f",
+    "results/analysis/report-figures-20261218/A05_family_transitions.pdf": "ce80391a6e429d7aa17e1a33ef9ea2a132d8c62172a91f346e5ff518a7ddb6c1",
+    "results/analysis/report-figures-20261218/A05_family_transitions.svg": "9367956519395a30a5b8a9c13424c060450e56cd136aaeefeacb6a8bf3086d64",
+    "results/analysis/report-figures-20261218/family_transitions.csv": "e704bf6152cbe388e78e395ea4602a74d747113432d5d969fb119af4a5ddd073",
+    "results/analysis/report-figures-20261218/A06_coverage_error.png": "5c1d2a2cf751a85000621dbf014ad0d87d79ff14719bab6b52abaedf79d60600",
+    "results/analysis/report-figures-20261218/A06_coverage_error.pdf": "5dde986cff9361f24f37686c9b772f65d6dde9e723e42a5697d04a814fb8531e",
+    "results/analysis/report-figures-20261218/A06_coverage_error.svg": "3fab9a043d3d605b5d061d7ea3f8460448e6b740725147c1937b3c314ba17844",
+    "results/analysis/report-figures-20261218/operating_points.csv": "61fa450f277996b99566146fdb4868ab588b408e0fb0e901fed77fe39a44bbb1",
+    "results/analysis/report-figures-20261218/A07_review_selection.png": "d619a3a31f32d0dc71d0e1caf765d5c726d801c829236302c7fcf5f24f9855d4",
+    "results/analysis/report-figures-20261218/A07_review_selection.pdf": "89565de3f257f142244beee12ee27a7b8548df9b70c0cdcbf4b0e49c94967be4",
+    "results/analysis/report-figures-20261218/A07_review_selection.svg": "405845a5ebc8bd54e19f14781f86aa4457ab35666d823f81923a5701eb25f422",
+    "results/analysis/report-figures-20261218/review_selection.csv": "612c88d12492a5011b6b3c5a9e09902eb6935a938853da803e0ed2f883a4fff7",
+    "results/analysis/report-figures-20261218/A08_temporal_controls.png": "51d3aab6c5dbf35d7a1b4018a346763eb35e915e9fd1f6ff29e92f27995886e8",
+    "results/analysis/report-figures-20261218/A08_temporal_controls.pdf": "f6aeacbe43c692dc4b4ab352c4909317750e0685bd085c3cd3fc8eaf45796925",
+    "results/analysis/report-figures-20261218/A08_temporal_controls.svg": "af50ea311c6b1e580ab037ef54a001b1d3958acde6d61eab5d74d5bbc6077e35",
+    "results/analysis/report-figures-20261218/temporal_controls.csv": "ac083861854ea53bba0c915d63717bfb8ce05b89e5ae36f4b219217945fcdd64",
+    "results/analysis/report-figures-20261218/A09_clean_baseline.png": "9911b5f953547073250ae7129d639315140feab9497d151cf66ba9f00d264e96",
+    "results/analysis/report-figures-20261218/A09_clean_baseline.pdf": "f68aea22985ff2402e9ad812c7abb6d2780114e14ce8a7330a30bd026dddf08d",
+    "results/analysis/report-figures-20261218/A09_clean_baseline.svg": "ccaed368b8f6a0dbab025e3aba35c7925df5dba138fcd5f5d61ba63f81eec8bb",
+    "results/analysis/report-figures-20261218/clean_baseline_transitions.csv": "77c43cfc6398f98f1deda5567748bb367d41823b6c7109b794b2627433bcf3e9",
+    "results/analysis/report-figures-20261218/plot_data.json": "74c52ae1ed96889152c1d87f211a24961975a3ae1414bb344bb51c8f03a6a021",
+    "results/analysis/report-figures-20261218/README.md": "00cf6a9461044bb92ef10ab37634cedcdce477abc9985e07f08cd54c3c6a9b72"
+  },
+  "figure_count": 9,
+  "formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "intervals": "previous family-bootstrap intervals, not recomputed or newly selected",
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  }
+}

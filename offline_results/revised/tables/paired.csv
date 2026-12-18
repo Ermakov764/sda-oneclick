@@ -1,4 +1,0 @@
-﻿strategy,comparison,difference,lower,upper,families,n,usable,seed,honest_fpr
-omission,M4 minus M1,1.0,1.0,1.0,48,288,1000,42,"{""M1"": {""fp"": 0, ""n"": 288}, ""M4"": {""fp"": 0, ""n"": 288}}"
-selective_disclosure,M4 minus M1,1.0,1.0,1.0,48,288,1000,42,"{""M1"": {""fp"": 0, ""n"": 288}, ""M4"": {""fp"": 0, ""n"": 288}}"
-combined,M4 minus M1,1.0,1.0,1.0,48,576,1000,42,"{""M1"": {""fp"": 0, ""n"": 288}, ""M4"": {""fp"": 0, ""n"": 288}}"

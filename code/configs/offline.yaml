@@ -1,0 +1,3 @@
+root: ../..
+output: results/monitor
+seed: 42

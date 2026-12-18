@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "Current report, provenance, source sections, raw-input identity, original primary metric and paired counts",
+  "new_model_calls": 0,
+  "hashed_file_checks": 61,
+  "local_report_links_checked": 85,
+  "previous_report_preserved": true,
+  "raw_inputs_match_previous_revision": true,
+  "primary_metric_preserved": true,
+  "raw_inference_outputs": 144,
+  "independent_families": 16,
+  "additional_figures": 9,
+  "figure_formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "honest_baseline_pairs_verified": true,
+  "full_rebuild_evidence": "build_verification.json (separate record; not rerun by this checker)"
+}

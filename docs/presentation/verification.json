@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "slides": 22,
+  "pdf_pages": 22,
+  "speaker_notes_slides": 22,
+  "chart_slides": 8,
+  "charts_have_microconclusions": true,
+  "ai_disclosure_slide": 21,
+  "source_hashes_checked": 11,
+  "raw_receiver_records": 144,
+  "paired_defect_cases": 32,
+  "text_overflows": 0,
+  "all_pptx_text_present_in_pdf": true,
+  "numeric_traceability_checked": true,
+  "pdf_renderer": "ReportLab: same PPTX shapes and text; embedded Liberation Sans (Arial-compatible metrics)",
+  "new_model_calls": 0,
+  "pptx_sha256": "94005021893c5affb6eba657db21126a72f53b8a0b6e57c3c91b5161f2414be2",
+  "pdf_sha256": "34526f678da76c71ab029c7da28740572a03cb81d7458a5cd7d7eb2370098de4"
+}

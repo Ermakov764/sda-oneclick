@@ -1,55 +1,0 @@
-
-[15:26:23] SKIP_INSTALL=1: using /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/.venv-gpu/bin/python
-
-[15:26:23] Preflight
-python 3.12.3 | executable /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/.venv-gpu/bin/python
-torch 2.6.0+cu124 | cuda True
-gpu NVIDIA GeForce RTX 3050 Laptop GPU 4.0 GB
-disk /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick 32.7 GB free
-disk /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/.hf-cache 32.7 GB free
-
-[15:26:27] Preparing config for seed=1 run=local-gpu-reduced-s1-20261214-152623
-{"run_id": "local-gpu-reduced-s1-20261214-152623", "config": "/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/results-local-gpu/local-gpu-reduced-s1-20261214-152623/resolved.yaml", "model": "Qwen/Qwen2.5-0.5B-Instruct", "judge": "local", "judge_model": "Qwen/Qwen2.5-0.5B-Instruct", "device": "cuda", "host": "pop-os"}
-
-[15:26:27] Pre-downloading weights (retries enabled)
-download Qwen/Qwen2.5-0.5B-Instruct
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:01<00:06,  1.11s/it]Fetching 7 files:  57%|█████▋    | 4/7 [00:01<00:01,  2.59it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:20<00:03,  3.33s/it]
-[15:32:42] SKIP_INSTALL=1: using /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/.venv-gpu/bin/python
-
-[15:32:42] Preflight
-python 3.12.3 | executable /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/.venv-gpu/bin/python
-torch 2.6.0+cu124 | cuda True
-gpu NVIDIA GeForce RTX 3050 Laptop GPU 4.0 GB
-disk /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick 31.7 GB free
-disk /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/.hf-cache 31.7 GB free
-
-[15:32:46] Preparing config for seed=1 run=local-gpu-reduced-s1-20261214-153242
-{"run_id": "local-gpu-reduced-s1-20261214-153242", "config": "/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/results-local-gpu/local-gpu-reduced-s1-20261214-153242/resolved.yaml", "model": "Qwen/Qwen2.5-0.5B-Instruct", "judge": "local", "judge_model": "Qwen/Qwen2.5-0.5B-Instruct", "device": "cuda", "host": "pop-os"}
-
-[15:32:46] Pre-downloading weights (retries enabled)
-download Qwen/Qwen2.5-0.5B-Instruct
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2112.70it/s]
-cached Qwen/Qwen2.5-0.5B-Instruct /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/.hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
-
-[15:32:57] STAGE dataset (run local-gpu-reduced-s1-20261214-153242)
-
-[15:33:00] STAGE pilot (run local-gpu-reduced-s1-20261214-153242)
-
-[15:33:46] WARNING: pilot gate not passed (rc=3); continuing because ALLOW_GATE_FAIL=1
-
-[15:33:46] STAGE development (run local-gpu-reduced-s1-20261214-153242)
-
-[15:37:14] STAGE freeze (run local-gpu-reduced-s1-20261214-153242)
-
-[15:37:15] STAGE test (run local-gpu-reduced-s1-20261214-153242)
-
-[15:39:07] STAGE report (run local-gpu-reduced-s1-20261214-153242)
-
-[15:39:11] Building summary
-/home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/results-local-gpu/SUMMARY.md
-
-[15:39:11] Packing artifacts: /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/artifacts/experiment-20261214-153242.tar.gz
-
-[15:39:11] DONE. Summary: /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/repo/results-local-gpu/SUMMARY.md
-
-[15:39:11] Artifacts: /home/serafim/Рабочий стол/безопасность ИИ/sda_oneclick/artifacts/experiment-20261214-153242.tar.gz

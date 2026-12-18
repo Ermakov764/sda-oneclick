@@ -1,2 +1,0 @@
-﻿environment,split,mode,episodes,valid,duration_total_ms,duration_mean_ms,duration_max_ms,judge_records,reviewed,tokens,vram_mb,api_cost,note
-direct,pilot,B0,6,4,2247943.824501999,374657.30408366653,615734.9658990006,4,0,NA,NA,NA,Runner logs wall time and judge presence; token/VRAM/cost accounting is not implemented.

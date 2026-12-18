@@ -16,11 +16,10 @@ __pycache__/
 
 # Downloaded weights and generated experiment outputs
 .hf-cache/
-.publish-results/
-artifacts/
+.publish-artifacts/
 results/
-repo/results/
-repo/.venv/
+code/results/
+code/.venv/
 *.tar.gz
 *.npz
 *.joblib
@@ -30,3 +29,11 @@ repo/.venv/
 offline_results/v3_1*/
 offline_full_run.log
 offline_results_revised.log
+
+# Retired bundles and snapshots remain available in Git history.
+deliverables/
+preservation/
+recovery/
+experiment-results/
+offline_results/final/
+лекции/

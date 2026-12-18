@@ -1,7 +1,0 @@
-{
-  "status": "PASS",
-  "all_stages_ran_from_extracted_zip": true,
-  "network_connections_blocked": true,
-  "frozen_model_reused": true,
-  "note": "Clean unpacked copy used existing saved results and verified identities; no installation or LLM calls."
-}
